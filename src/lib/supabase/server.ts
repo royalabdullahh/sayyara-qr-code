@@ -47,6 +47,11 @@ export async function userClient() {
 /**
  * Bypasses RLS entirely. Only for Server Actions and the worker, and only
  * after the caller's role has been checked. Never pass this to a component.
+ *
+ * Deliberately untyped: it reaches tables the public types do not model
+ * (discount codes, audit logs, outbox) and writes through SQL functions.
+ * Every query here states the shape it expects with `.overrideTypes` or a
+ * local type, which is checked at the call site.
  */
 export function adminClient() {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -55,7 +60,7 @@ export function adminClient() {
       'SUPABASE_SERVICE_ROLE_KEY is missing. Add it to .env.local; it is required for orders and any write.',
     );
   }
-  return createClient<Database>(url(), key, {
+  return createClient(url(), key, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }

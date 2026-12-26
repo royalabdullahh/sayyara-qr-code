@@ -61,7 +61,7 @@ export function TagSticker({
 }) {
   return (
     <div className={cn('relative', className)} role="img" aria-label={label}>
-      <div className="rounded-[18px] bg-white p-3 shadow-[0_10px_30px_-10px_rgb(0_0_0_/_0.35)] ring-1 ring-black/5">
+      <div className="rounded-[14px] bg-white p-2 shadow-[0_10px_30px_-10px_rgb(0_0_0_/_0.35)] ring-1 ring-black/5">
         <div className="flex items-center justify-center gap-1.5 pb-2">
           <LogoMark className="size-4 text-navy-900" />
           <span dir="ltr" className="text-[11px] font-extrabold tracking-tight text-navy-900">
@@ -69,7 +69,7 @@ export function TagSticker({
           </span>
         </div>
         <QrPattern className="w-full rounded-[6px]" />
-        <p className="pt-2 text-center text-[9px] font-semibold tracking-wide text-ink-muted">
+        <p className="whitespace-nowrap pt-2 text-center text-[8px] font-semibold tracking-wide text-ink-muted">
           {caption ?? 'SCAN TO CONTACT'}
         </p>
       </div>

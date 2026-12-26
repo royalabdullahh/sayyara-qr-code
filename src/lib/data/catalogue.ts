@@ -173,8 +173,21 @@ export async function zoneForCity(city: string): Promise<ShippingZoneRow | null>
   return zones.find((z) => z.cities.includes(key)) ?? zones.find((z) => z.cities.length === 0) ?? null;
 }
 
+/** The review fields the public is allowed to read. */
+export type PublicReview = {
+  id: string;
+  product_id: string;
+  display_name: string;
+  rating: number;
+  body: string | null;
+  locale: 'ar' | 'en';
+  status: string;
+  is_featured: boolean;
+  created_at: string;
+};
+
 /** Approved reviews. Returns [] when there are none, so the section hides. */
-export const getReviews = cache(async (productId?: string) => {
+export const getReviews = cache(async (productId?: string): Promise<PublicReview[]> => {
   if (!hasSupabase()) return [];
   try {
     let q = publicClient()
@@ -184,7 +197,7 @@ export const getReviews = cache(async (productId?: string) => {
       .order('created_at', { ascending: false })
       .limit(12);
     if (productId) q = q.eq('product_id', productId);
-    const { data, error } = await q;
+    const { data, error } = await q.overrideTypes<PublicReview[]>();
     if (error) throw error;
     return data ?? [];
   } catch {
