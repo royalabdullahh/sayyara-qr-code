@@ -1,5 +1,11 @@
-import 'dotenv/config';
+import { config as loadEnv } from 'dotenv';
 import { createClient } from '@supabase/supabase-js';
+
+// The worker is a plain Node process, so it does not get Next.js's env
+// loading. .env.local holds the real values and wins over .env.
+loadEnv({ path: '.env.local' });
+loadEnv();
+
 import { mockWhatsApp, mockSms, mockEmail } from './providers/mock';
 
 /**
