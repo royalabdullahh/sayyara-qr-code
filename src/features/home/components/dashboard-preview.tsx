@@ -16,7 +16,11 @@ export async function DashboardPreview() {
 
   return (
     <Section id="dashboard" tone="surface">
-      <SectionHeader title={t('title')} subtitle={t('subtitle')} />
+      <SectionHeader
+        eyebrow={locale === 'ar' ? 'لوحة التحكم' : 'Dashboard'}
+        title={t('title')}
+        subtitle={t('subtitle')}
+      />
 
       <div className="mx-auto max-w-4xl overflow-hidden rounded-[22px] border border-line bg-white shadow-[0_18px_48px_-12px_rgb(12_27_47_/_0.14)]">
         <div className="flex items-center gap-1.5 border-b border-line bg-surface/60 px-4 py-3">

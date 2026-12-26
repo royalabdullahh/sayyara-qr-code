@@ -13,7 +13,11 @@ export function Accordion({ items, className }: { items: AccordionItem[]; classN
   const [open, setOpen] = useState<string | null>(items[0]?.id ?? null);
 
   return (
-    <div className={cn('divide-y divide-line overflow-hidden rounded-[22px] border border-line bg-white', className)}>
+    <div className={cn(
+        'divide-y divide-line/70 overflow-hidden rounded-[24px] border border-line/80 bg-white/80 backdrop-blur-sm',
+        'shadow-[var(--shadow-soft)]',
+        className,
+      )}>
       {items.map((item) => {
         const isOpen = open === item.id;
         return (
@@ -25,15 +29,16 @@ export function Accordion({ items, className }: { items: AccordionItem[]; classN
                 aria-controls={`panel-${item.id}`}
                 onClick={() => setOpen(isOpen ? null : item.id)}
                 className={cn(
-                  'flex w-full items-center justify-between gap-4 px-5 py-4 text-start md:px-6',
-                  'text-[15px] font-semibold text-navy-900 transition-colors hover:bg-surface/60',
+                  'flex w-full items-center justify-between gap-4 px-5 py-5 text-start md:px-6',
+                  'text-[15px] font-semibold text-navy-900 transition-colors hover:bg-surface/70',
+                  isOpen && 'bg-surface/50',
                 )}
               >
                 <span>{item.question}</span>
                 <ChevronDown
                   aria-hidden
                   className={cn(
-                    'size-5 shrink-0 text-ink-muted transition-transform duration-220',
+                    'size-5 shrink-0 text-ink-muted transition-transform duration-300',
                     isOpen && 'rotate-180',
                   )}
                 />

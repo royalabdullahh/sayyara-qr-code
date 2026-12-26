@@ -41,8 +41,8 @@ export async function ProductCard({
   return (
     <article
       className={cn(
-        'group relative flex flex-col overflow-hidden rounded-[22px] border border-line bg-white',
-        'transition-all duration-220 hover:-translate-y-1 hover:shadow-[0_18px_48px_-12px_rgb(12_27_47_/_0.18)]',
+        'ring-gradient group relative flex flex-col overflow-hidden rounded-[24px] bg-white',
+        'shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-float)]',
         className,
       )}
     >

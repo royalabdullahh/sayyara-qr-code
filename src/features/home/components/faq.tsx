@@ -17,8 +17,8 @@ export async function FaqBlock() {
     <Section id="faq" tone="surface">
       <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <span className="grid size-12 place-items-center rounded-full bg-navy-900">
-            <HelpCircle className="size-6 text-gold-500" aria-hidden />
+          <span className="grid size-14 place-items-center rounded-2xl bg-[linear-gradient(135deg,#17304f,#0a1728)] shadow-[var(--shadow-lift)]">
+            <HelpCircle className="size-7 text-gold-500" aria-hidden />
           </span>
           <h2 className="mt-5 text-[26px] leading-tight text-navy-900 md:text-[34px]">
             {t('title')}

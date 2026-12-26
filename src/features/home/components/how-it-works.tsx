@@ -29,12 +29,12 @@ function Step({
   side: 'start' | 'end';
   reached: boolean;
 }) {
-  const { ref, visible } = useReveal<HTMLLIElement>();
+  const { ref, state } = useReveal<HTMLLIElement>();
 
   return (
     <li
       ref={ref}
-      data-visible={visible}
+      data-reveal={state === 'idle' ? undefined : state}
       className={cn(
         'reveal relative grid items-center gap-6 md:grid-cols-[1fr_auto_1fr] md:gap-0',
       )}

@@ -16,11 +16,12 @@ export function Reveal({
   delay?: number;
   as?: 'div' | 'li' | 'section' | 'article';
 }) {
-  const { ref, visible } = useReveal<HTMLDivElement>();
+  const { ref, state } = useReveal<HTMLDivElement>();
+
   return (
     <Tag
       ref={ref as never}
-      data-visible={visible}
+      data-reveal={state === 'idle' ? undefined : state}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
       className={cn('reveal', className)}
     >

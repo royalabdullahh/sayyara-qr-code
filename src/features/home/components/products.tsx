@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, getLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { ArrowRight } from 'lucide-react';
 import { Section, SectionHeader } from '@/components/ui/section';
@@ -10,12 +10,17 @@ import { getProducts } from '@/lib/data/catalogue';
 /** The four single tags. Packs get their own section below. */
 export async function Products() {
   const t = await getTranslations('products');
+  const locale = (await getLocale()) as 'ar' | 'en';
   const all = await getProducts();
   const singles = all.filter((p) => p.kind === 'single').slice(0, 4);
 
   return (
     <Section id="products">
-      <SectionHeader title={t('title')} subtitle={t('subtitle')} />
+      <SectionHeader
+        eyebrow={locale === 'ar' ? 'المنتجات' : 'Products'}
+        title={t('title')}
+        subtitle={t('subtitle')}
+      />
 
       {singles.length ? (
         <>

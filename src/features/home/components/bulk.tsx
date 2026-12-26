@@ -10,8 +10,10 @@ export async function BulkBlock() {
   return (
     <Section id="bulk">
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="flex flex-col gap-4 rounded-[22px] border border-line bg-surface/70 p-7 md:p-9">
-          <Building2 className="size-8 text-navy-700" strokeWidth={2} aria-hidden />
+        <div className="ring-gradient flex flex-col gap-4 rounded-[26px] bg-gradient-to-br from-white to-surface p-7 transition-all duration-400 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] md:p-9">
+          <span className="grid size-12 place-items-center rounded-2xl bg-navy-900/[0.06] text-navy-700">
+            <Building2 className="size-6" strokeWidth={2} aria-hidden />
+          </span>
           <div className="flex-1">
             <h2 className="text-[22px] font-extrabold leading-tight text-navy-900 md:text-[26px]">
               {t('title')}
@@ -26,8 +28,12 @@ export async function BulkBlock() {
           </Button>
         </div>
 
-        <div className="flex flex-col gap-4 rounded-[22px] bg-navy-900 p-7 text-white md:p-9">
-          <Handshake className="size-8 text-gold-500" strokeWidth={2} aria-hidden />
+        <div className="relative flex flex-col gap-4 overflow-hidden rounded-[26px] bg-[linear-gradient(135deg,#17304f,#0a1728)] p-7 text-white transition-all duration-400 hover:-translate-y-1 hover:shadow-[var(--shadow-float)] md:p-9">
+          <span
+            aria-hidden
+            className="absolute -end-10 -top-10 size-40 rounded-full bg-[radial-gradient(circle,rgb(245_212_88_/_0.18),transparent_70%)] blur-2xl"
+          />
+          <Handshake className="relative size-8 text-gold-500" strokeWidth={2} aria-hidden />
           <div className="flex-1">
             <h2 className="text-[22px] font-extrabold leading-tight md:text-[26px]">
               {t('partnerCta')}

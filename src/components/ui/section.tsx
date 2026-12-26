@@ -1,23 +1,61 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 
-/** The heading pair used at the top of every homepage section. */
+/** The heading group used at the top of every section. */
 export function SectionHeader({
+  eyebrow,
   title,
   subtitle,
   align = 'center',
+  tone = 'light',
   className,
 }: {
+  /** Small uppercase label above the title. */
+  eyebrow?: ReactNode;
   title: ReactNode;
   subtitle?: ReactNode;
   align?: 'center' | 'start';
+  tone?: 'light' | 'dark';
   className?: string;
 }) {
   return (
-    <div className={cn('mb-10 md:mb-14', align === 'center' ? 'text-center' : 'text-start', className)}>
-      <h2 className="text-[26px] leading-tight text-navy-900 md:text-[38px]">{title}</h2>
+    <div
+      className={cn(
+        'mb-12 md:mb-16',
+        align === 'center' ? 'mx-auto max-w-2xl text-center' : 'text-start',
+        className,
+      )}
+    >
+      {eyebrow ? (
+        <span
+          className={cn(
+            'inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] backdrop-blur',
+            tone === 'dark'
+              ? 'border border-white/15 bg-white/10 text-gold-400'
+              : 'border border-line bg-white/70 text-ink-muted',
+          )}
+        >
+          {eyebrow}
+        </span>
+      ) : null}
+
+      <h2
+        className={cn(
+          'text-[30px] leading-tight md:text-[42px]',
+          eyebrow && 'mt-4',
+          tone === 'dark' ? 'text-white' : 'text-navy-900',
+        )}
+      >
+        {title}
+      </h2>
+
       {subtitle ? (
-        <p className={cn('mt-2 text-[15px] text-ink-muted md:text-base', align === 'center' && 'mx-auto max-w-xl')}>
+        <p
+          className={cn(
+            'mt-3 text-[16px] md:text-[17px]',
+            tone === 'dark' ? 'text-white/65' : 'text-ink-muted',
+          )}
+        >
           {subtitle}
         </p>
       ) : null}
@@ -40,13 +78,19 @@ export function Section({
     <section
       id={id}
       className={cn(
-        'section',
-        tone === 'surface' && 'bg-surface/60',
-        tone === 'navy' && 'bg-navy-900 text-white',
+        'section relative',
+        tone === 'surface' && 'bg-[linear-gradient(to_bottom,transparent,rgb(244_241_251_/_0.7),transparent)]',
+        tone === 'navy' && 'overflow-hidden bg-navy-950 text-white',
         className,
       )}
     >
-      <div className="container-site">{children}</div>
+      {tone === 'navy' ? (
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[radial-gradient(100%_80%_at_50%_0%,#16304f_0%,#0a1728_55%,#060f1d_100%)]"
+        />
+      ) : null}
+      <div className="container-site relative">{children}</div>
     </section>
   );
 }

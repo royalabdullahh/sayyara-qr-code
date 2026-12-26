@@ -58,10 +58,21 @@ export function LiveDemo({
   const alertText = picked ? messages[picked]?.[locale] : null;
 
   return (
-    <section id="demo" className="section bg-navy-900 text-white">
-      <div className="container-site">
-        <div className="mb-10 text-center md:mb-14">
-          <h2 className="text-[26px] leading-tight md:text-[38px]">{t('title')}</h2>
+    <section id="demo" className="section relative overflow-hidden bg-navy-950 text-white">
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[radial-gradient(100%_80%_at_50%_0%,#16304f_0%,#0a1728_50%,#060f1d_100%)]"
+      />
+      <div
+        aria-hidden
+        className="absolute start-1/2 top-1/3 size-[36rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgb(245_212_88_/_0.10),transparent_65%)] blur-3xl"
+      />
+      <div className="container-site relative">
+        <div className="mb-12 text-center md:mb-16">
+          <span className="glass-dark inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-gold-400">
+            {locale === 'ar' ? 'تجربة حية' : 'Live demo'}
+          </span>
+          <h2 className="mt-4 text-[30px] leading-tight md:text-[42px]">{t('title')}</h2>
           <p className="mx-auto mt-2 max-w-xl text-[15px] text-white/75 md:text-base">
             {t('subtitle')}
           </p>
@@ -103,20 +114,33 @@ export function LiveDemo({
           {/* ---------------- The journey ---------------- */}
           <div
             aria-hidden
-            className="flex items-center justify-center gap-2 md:h-[420px] md:flex-col"
+            className="relative flex items-center justify-center gap-2 md:h-[420px] md:flex-col"
           >
-            <span className="h-px w-10 bg-white/20 md:h-16 md:w-px" />
+            <span className="relative h-px w-14 overflow-hidden bg-white/15 md:h-20 md:w-px">
+              {stage !== 'idle' ? (
+                <span className="absolute inset-0 animate-[shimmer_1.4s_linear_infinite] bg-[linear-gradient(90deg,transparent,var(--color-gold-400),transparent)] bg-[length:200%_100%] md:bg-[linear-gradient(180deg,transparent,var(--color-gold-400),transparent)] md:bg-[length:100%_200%]" />
+              ) : null}
+            </span>
+
             <span
               className={cn(
-                'grid size-11 place-items-center rounded-full border transition-all duration-320',
+                'relative grid size-12 place-items-center rounded-full border transition-all duration-500',
                 stage === 'idle'
                   ? 'border-white/15 bg-white/5 text-white/40'
-                  : 'border-gold-500 bg-gold-500 text-navy-900',
+                  : 'border-gold-500 bg-gold-500 text-navy-900 shadow-[var(--shadow-gold)]',
               )}
             >
+              {stage !== 'idle' ? (
+                <span className="absolute inset-0 animate-[pulse-ring_2s_ease-out_infinite] rounded-full bg-gold-400/40" />
+              ) : null}
               <ShieldCheck className="size-5" />
             </span>
-            <span className="h-px w-10 bg-white/20 md:h-16 md:w-px" />
+
+            <span className="relative h-px w-14 overflow-hidden bg-white/15 md:h-20 md:w-px">
+              {stage === 'replied' ? (
+                <span className="absolute inset-0 animate-[shimmer_1.4s_linear_infinite] bg-[linear-gradient(90deg,transparent,var(--color-gold-400),transparent)] bg-[length:200%_100%] md:bg-[linear-gradient(180deg,transparent,var(--color-gold-400),transparent)] md:bg-[length:100%_200%]" />
+              ) : null}
+            </span>
           </div>
 
           {/* ---------------- Owner's phone ---------------- */}
@@ -132,8 +156,10 @@ export function LiveDemo({
                   {/* Incoming alert */}
                   <div
                     className={cn(
-                      'rounded-[16px] border border-white/10 bg-white/5 p-3 transition-all duration-320',
-                      stage === 'sending' ? 'translate-y-1 opacity-60' : 'translate-y-0 opacity-100',
+                      'rounded-[16px] border border-white/10 bg-white/5 p-3 transition-all duration-500',
+                      stage === 'sending'
+                        ? 'translate-y-2 scale-[0.98] opacity-60'
+                        : 'translate-y-0 scale-100 opacity-100',
                     )}
                   >
                     <div className="flex items-center gap-2">
@@ -159,7 +185,7 @@ export function LiveDemo({
 
                   {/* The owner's reply travels back */}
                   {stage === 'replied' ? (
-                    <div className="ms-auto max-w-[85%] rounded-[16px] rounded-ee-sm bg-gold-500 p-3 text-navy-900">
+                    <div className="ms-auto max-w-[85%] animate-[rise_0.45s_var(--ease-spring)_both] rounded-[16px] rounded-ee-sm bg-gold-500 p-3 text-navy-900 shadow-[var(--shadow-gold)]">
                       <p className="text-[10px] font-bold uppercase tracking-wide opacity-70">
                         {t('replyLabel')}
                       </p>

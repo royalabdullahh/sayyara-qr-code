@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, getLocale } from 'next-intl/server';
 import { ShieldCheck, Car, Handshake, Headphones } from 'lucide-react';
 import { Section, SectionHeader } from '@/components/ui/section';
 import { Skyline } from '@/components/brand/skyline';
@@ -12,17 +12,28 @@ const POINTS = [
 
 export async function WhyUs() {
   const t = await getTranslations('why');
+  const locale = (await getLocale()) as 'ar' | 'en';
 
   return (
     <Section id="why">
       <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12">
         <div>
-          <SectionHeader title={t('title')} align="start" className="mb-7 md:mb-9" />
+          <SectionHeader
+            eyebrow={locale === 'ar' ? 'لماذا نحن' : 'Why us'}
+            title={t('title')}
+            align="start"
+            className="mb-8 md:mb-10"
+          />
 
           <ul className="grid gap-3 sm:grid-cols-2">
             {POINTS.map(({ n, Icon }) => (
-              <li key={n} className="rounded-[18px] border border-line bg-surface/70 p-5">
-                <Icon className="size-7 text-navy-700" strokeWidth={2.1} aria-hidden />
+              <li
+                key={n}
+                className="ring-gradient group rounded-[20px] bg-gradient-to-br from-white to-surface/60 p-5 transition-all duration-400 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
+              >
+                <span className="grid size-11 place-items-center rounded-2xl bg-navy-900/[0.06] text-navy-700 transition-transform duration-400 group-hover:scale-110">
+                  <Icon className="size-5" strokeWidth={2.2} aria-hidden />
+                </span>
                 <h3 className="mt-3 text-[15px] font-bold text-navy-900">
                   {t(`point${n}Title` as 'point1Title')}
                 </h3>

@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, getLocale } from 'next-intl/server';
 import { Star } from 'lucide-react';
 import { Section, SectionHeader } from '@/components/ui/section';
 import { Badge } from '@/components/ui/badge';
@@ -12,17 +12,25 @@ import { cn } from '@/lib/utils/cn';
  */
 export async function Reviews() {
   const t = await getTranslations('reviews');
+  const locale = (await getLocale()) as 'ar' | 'en';
   const reviews = await getReviews();
 
   if (!reviews.length) return null;
 
   return (
     <Section id="reviews">
-      <SectionHeader title={t('title')} subtitle={t('subtitle')} />
+      <SectionHeader
+        eyebrow={locale === 'ar' ? 'آراء' : 'Reviews'}
+        title={t('title')}
+        subtitle={t('subtitle')}
+      />
 
       <ul className="grid gap-4 md:grid-cols-3">
         {reviews.slice(0, 6).map((r) => (
-          <li key={r.id} className="rounded-[22px] border border-line bg-white p-5">
+          <li
+            key={r.id}
+            className="ring-gradient rounded-[22px] bg-gradient-to-br from-white to-surface/40 p-6 transition-all duration-400 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]"
+          >
             <div className="flex items-center gap-0.5" aria-label={`${r.rating} / 5`}>
               {Array.from({ length: 5 }, (_, i) => (
                 <Star

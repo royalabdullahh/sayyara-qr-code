@@ -10,7 +10,9 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(
   options: { threshold?: number; rootMargin?: string } = {},
 ) {
   const ref = useRef<T>(null);
-  const [visible, setVisible] = useState(false);
+  // 'idle' before the script runs, so server HTML renders fully visible;
+  // 'armed' once it does; 'shown' when the element scrolls into view.
+  const [state, setState] = useState<'idle' | 'armed' | 'shown'>('idle');
 
   useEffect(() => {
     const el = ref.current;
@@ -24,27 +26,40 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(
     ) {
       let cancelled = false;
       Promise.resolve().then(() => {
-        if (!cancelled) setVisible(true);
+        if (!cancelled) setState('shown');
       });
       return () => {
         cancelled = true;
       };
     }
 
+    let cancelled = false;
+    // Arming is deferred a frame so it never cascades a render, and so
+    // an element already on screen is not hidden and shown again.
+    const armFrame = requestAnimationFrame(() => {
+      if (cancelled) return;
+      const rect = el.getBoundingClientRect();
+      setState(rect.top < window.innerHeight * 0.9 ? 'shown' : 'armed');
+    });
+
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
-          setVisible(true);
+          setState('shown');
           io.disconnect();
         }
       },
       { threshold: options.threshold ?? 0.15, rootMargin: options.rootMargin ?? '0px 0px -10% 0px' },
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(armFrame);
+      io.disconnect();
+    };
   }, [options.threshold, options.rootMargin]);
 
-  return { ref, visible };
+  return { ref, state, visible: state === 'shown' };
 }
 
 /** How far down the page we are, 0 to 1. Used to draw the flow line. */
