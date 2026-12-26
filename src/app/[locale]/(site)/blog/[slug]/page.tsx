@@ -8,6 +8,9 @@ import { getPost, getPosts } from '@/lib/data/blog';
 import { formatDate } from '@/lib/utils/date';
 
 export const revalidate = 300;
+// Articles are added in the admin after the build, so a slug that was not
+// prerendered must still render on demand.
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   const [ar, en] = await Promise.all([getPosts('ar'), getPosts('en')]);

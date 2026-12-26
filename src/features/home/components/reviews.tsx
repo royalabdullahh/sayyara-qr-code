@@ -1,4 +1,4 @@
-import { getTranslations, getLocale } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { Star } from 'lucide-react';
 import { Section, SectionHeader } from '@/components/ui/section';
 import { Badge } from '@/components/ui/badge';
@@ -12,7 +12,6 @@ import { cn } from '@/lib/utils/cn';
  */
 export async function Reviews() {
   const t = await getTranslations('reviews');
-  const locale = (await getLocale()) as 'ar' | 'en';
   const reviews = await getReviews();
 
   if (!reviews.length) return null;

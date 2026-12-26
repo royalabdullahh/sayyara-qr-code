@@ -71,14 +71,17 @@ export function CheckoutForm({
 
   // Delivery cost depends on the city, so it is fetched when one is picked.
   useEffect(() => {
-    if (!form.city) {
-      setQuote(null);
-      return;
-    }
     let cancelled = false;
-    quoteDelivery({ city: form.city }).then((res) => {
-      if (!cancelled) setQuote(res.ok ? res.data : null);
-    });
+    if (!form.city) {
+      // Resolved, not set synchronously, so this never cascades a render.
+      Promise.resolve().then(() => {
+        if (!cancelled) setQuote(null);
+      });
+    } else {
+      quoteDelivery({ city: form.city }).then((res) => {
+        if (!cancelled) setQuote(res.ok ? res.data : null);
+      });
+    }
     return () => {
       cancelled = true;
     };

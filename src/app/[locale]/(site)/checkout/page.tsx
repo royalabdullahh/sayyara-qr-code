@@ -3,7 +3,7 @@ import { redirect } from '@/i18n/routing';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { CheckoutForm } from '@/features/checkout/components/checkout-form';
 import { getCart } from '@/features/cart/cart-store';
-import { getShippingZones, getSettings, t as pick } from '@/lib/data/catalogue';
+import { getShippingZones, getSettings } from '@/lib/data/catalogue';
 
 export const dynamic = 'force-dynamic';
 

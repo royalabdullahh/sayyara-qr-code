@@ -15,7 +15,6 @@ import {
   t as pick,
   lowestPrice,
 } from '@/lib/data/catalogue';
-import { formatPrice } from '@/lib/utils/money';
 import type { I18nText } from '@/lib/supabase/types';
 
 export const revalidate = 60;

@@ -22,11 +22,13 @@ export function Header({ cartCount = 0 }: { cartCount?: number }) {
   const locale = useLocale();
   const pathname = usePathname();
   const intlPathname = useIntlPathname();
-  const [open, setOpen] = useState(false);
+  const [openAt, setOpenAt] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
-  // Close the mobile menu whenever the route changes.
-  useEffect(() => setOpen(false), [pathname]);
+  // The menu is open only while we are still on the page it was opened
+  // from, so navigating closes it without an effect.
+  const open = openAt === pathname;
+  const setOpen = (next: boolean) => setOpenAt(next ? pathname : null);
 
   // Lock scrolling behind the open menu.
   useEffect(() => {
@@ -115,7 +117,7 @@ export function Header({ cartCount = 0 }: { cartCount?: number }) {
 
             <button
               type="button"
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => setOpen(!open)}
               aria-label={open ? t('close') : t('menu')}
               aria-expanded={open}
               className="grid size-11 place-items-center rounded-full text-navy-900 transition-colors hover:bg-surface lg:hidden"

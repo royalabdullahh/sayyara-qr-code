@@ -13,7 +13,9 @@
     "e2e": "playwright test",
     "format": "prettier --write .",
     "check": "pnpm typecheck && pnpm lint && pnpm test",
-    "db:types": "supabase gen types typescript --linked > src/lib/supabase/types.generated.ts"
+    "db:types": "supabase gen types typescript --linked > src/lib/supabase/types.generated.ts",
+    "dev:worker": "tsx watch src/worker/index.ts",
+    "worker": "tsx src/worker/index.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.29",

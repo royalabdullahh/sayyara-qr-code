@@ -1,4 +1,4 @@
-import { setRequestLocale, getLocale } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
 import { Hero } from '@/features/home/components/hero';
