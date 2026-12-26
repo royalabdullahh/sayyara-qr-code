@@ -9,7 +9,6 @@ import { Situations } from '@/features/home/components/situations';
 import { PrivacyBlock } from '@/features/home/components/privacy';
 import { Products } from '@/features/home/components/products';
 import { Packs } from '@/features/home/components/packs';
-import { DashboardPreview } from '@/features/home/components/dashboard-preview';
 import { Reviews } from '@/features/home/components/reviews';
 import { BulkBlock } from '@/features/home/components/bulk';
 import { FaqBlock } from '@/features/home/components/faq';
@@ -50,7 +49,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     privacy: <PrivacyBlock key="privacy" />,
     products: <Products key="products" />,
     packs: <Packs key="packs" />,
-    dashboard_preview: <DashboardPreview key="dashboard_preview" />,
     reviews: <Reviews key="reviews" />,
     bulk: <BulkBlock key="bulk" />,
     faq: <FaqBlock key="faq" />,

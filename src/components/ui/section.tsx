@@ -72,14 +72,16 @@ export function Section({
   id?: string;
   className?: string;
   children: ReactNode;
-  tone?: 'page' | 'surface' | 'navy';
+  tone?: 'page' | 'band' | 'panel' | 'navy';
 }) {
   return (
     <section
       id={id}
       className={cn(
         'section relative',
-        tone === 'surface' && 'bg-[linear-gradient(to_bottom,transparent,rgb(244_241_251_/_0.7),transparent)]',
+        tone === 'band' && 'band-light rule-soft',
+        tone === 'panel' && 'band-panel rule-soft',
+        tone === 'page' && 'rule-soft',
         tone === 'navy' && 'overflow-hidden bg-navy-950 text-white',
         className,
       )}

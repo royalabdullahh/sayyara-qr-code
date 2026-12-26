@@ -15,7 +15,7 @@ export async function Products() {
   const singles = all.filter((p) => p.kind === 'single').slice(0, 4);
 
   return (
-    <Section id="products">
+    <Section id="products" tone="band">
       <SectionHeader
         eyebrow={locale === 'ar' ? 'المنتجات' : 'Products'}
         title={t('title')}

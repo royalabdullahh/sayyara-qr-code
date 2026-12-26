@@ -14,16 +14,16 @@ export async function FaqBlock() {
   if (!faqs.length) return null;
 
   return (
-    <Section id="faq" tone="surface">
+    <Section id="faq" tone="panel">
       <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <span className="grid size-14 place-items-center rounded-2xl bg-[linear-gradient(135deg,#17304f,#0a1728)] shadow-[var(--shadow-lift)]">
             <HelpCircle className="size-7 text-gold-500" aria-hidden />
           </span>
-          <h2 className="mt-5 text-[26px] leading-tight text-navy-900 md:text-[34px]">
+          <h2 className="mt-5 text-[28px] leading-tight text-navy-900 md:text-[36px]">
             {t('title')}
           </h2>
-          <p className="mt-2 text-[15px] text-ink-muted">{t('subtitle')}</p>
+          <p className="mt-2.5 text-[15px] leading-relaxed text-ink-muted">{t('subtitle')}</p>
           <Button asChild variant="outline" className="mt-6">
             <Link href="/faq">
               <span>{t('viewAll')}</span>

@@ -15,7 +15,7 @@ export async function WhyUs() {
   const locale = (await getLocale()) as 'ar' | 'en';
 
   return (
-    <Section id="why">
+    <Section id="why" tone="band">
       <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-12">
         <div>
           <SectionHeader

@@ -5,10 +5,10 @@ import { useScrollProgress, useReveal } from '@/hooks/use-reveal';
 import { cn } from '@/lib/utils/cn';
 
 const STEPS: { n: 1 | 2 | 3 | 4; Icon: LucideIcon; tint: string }[] = [
-  { n: 1, Icon: QrCode, tint: 'from-[#eef3fc] to-white' },
-  { n: 2, Icon: MessageCircle, tint: 'from-[#fdf6e4] to-white' },
-  { n: 3, Icon: BellRing, tint: 'from-[#eaf6f4] to-white' },
-  { n: 4, Icon: CheckCircle2, tint: 'from-[#f2eefb] to-white' },
+  { n: 1, Icon: QrCode, tint: 'from-[#e4ecfb] to-white/80' },
+  { n: 2, Icon: MessageCircle, tint: 'from-[#fdf3dc] to-white/80' },
+  { n: 3, Icon: BellRing, tint: 'from-[#ddf0ee] to-white/80' },
+  { n: 4, Icon: CheckCircle2, tint: 'from-[#e8eaf9] to-white/80' },
 ];
 
 /** One step: a card on one side, a node on the spine. */
@@ -49,7 +49,7 @@ function Step({
       >
         <div
           className={cn(
-            'ring-gradient group relative overflow-hidden rounded-[26px] bg-gradient-to-br p-6 md:p-7',
+            'ring-gradient group relative overflow-hidden rounded-[26px] bg-gradient-to-br p-6 backdrop-blur-sm md:p-7',
             'shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]',
             tint,
           )}
@@ -108,15 +108,15 @@ export function HowItWorks() {
   const offset = LEN * (1 - Math.min(progress * 1.25, 1));
 
   return (
-    <section id="how" className="section bg-dots relative overflow-hidden">
+    <section id="how" className="section bg-dots rule-soft relative overflow-hidden">
       <div
         aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(45rem_30rem_at_50%_0%,rgb(245_212_88_/_0.10),transparent_65%)]"
+        className="absolute inset-0 bg-[radial-gradient(48rem_32rem_at_50%_0%,rgb(47_93_150_/_0.13),transparent_65%)]"
       />
 
       <div className="container-site relative">
         <header className="mx-auto mb-14 max-w-2xl text-center md:mb-20">
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-ink-muted backdrop-blur">
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/80 px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-navy-600 backdrop-blur">
             {locale === 'ar' ? 'الطريقة' : 'The flow'}
           </span>
           <h2 className="mt-4 text-[30px] leading-tight text-navy-900 md:text-[42px]">

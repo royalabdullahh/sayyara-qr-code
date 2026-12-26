@@ -18,7 +18,7 @@ export async function Reviews() {
   if (!reviews.length) return null;
 
   return (
-    <Section id="reviews">
+    <Section id="reviews" tone="band">
       <SectionHeader
         eyebrow={locale === 'ar' ? 'آراء' : 'Reviews'}
         title={t('title')}
