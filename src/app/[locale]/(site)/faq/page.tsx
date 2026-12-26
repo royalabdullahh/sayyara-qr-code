@@ -35,7 +35,9 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
   }, {});
 
   return (
-    <PageShell title={t('title')} lede={t('subtitle')}>
+    <PageShell
+      eyebrow={l === 'ar' ? 'مساعدة' : 'Help'}
+      title={t('title')} lede={t('subtitle')}>
       {faqs.length ? (
         <div className="space-y-8">
           {Object.entries(groups).map(([category, items]) => (

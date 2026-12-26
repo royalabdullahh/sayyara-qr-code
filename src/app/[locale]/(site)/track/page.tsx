@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { setRequestLocale, getTranslations } from 'next-intl/server';
+import { setRequestLocale, getTranslations, getLocale } from 'next-intl/server';
 import { PageShell } from '@/components/layout/page-shell';
 import { TrackForm } from '@/features/checkout/components/track-form';
 
@@ -20,9 +20,12 @@ export async function generateMetadata({
 export default async function TrackPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const l = (await getLocale()) as 'ar' | 'en';
   const t = await getTranslations('track');
   return (
-    <PageShell title={t('title')} lede={t('subtitle')}>
+    <PageShell
+      eyebrow={l === 'ar' ? 'طلبك' : 'Your order'}
+      title={t('title')} lede={t('subtitle')}>
       <TrackForm />
     </PageShell>
   );

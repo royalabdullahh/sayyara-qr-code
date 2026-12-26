@@ -27,6 +27,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
   return (
     <PageShell
+      eyebrow={l === 'ar' ? 'تواصل' : 'Contact'}
       title={t('contact')}
       lede={l === 'ar' ? 'اكتب لنا وسنرد خلال يوم عمل واحد.' : "Write to us and we'll reply within one working day."}
     >

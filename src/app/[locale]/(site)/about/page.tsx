@@ -28,6 +28,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
   return (
     <PageShell
+      eyebrow={l === 'ar' ? 'من نحن' : 'About'}
       title={t('about')}
       lede={
         l === 'ar'
