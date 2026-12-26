@@ -56,9 +56,9 @@ export async function FinalCta() {
                 </Button>
               </div>
 
-              <div className="relative hidden justify-self-center md:block">
+              <div className="relative hidden justify-self-center py-4 md:block">
                 <TagSticker
-                  className="w-44 rotate-[8deg] animate-[float_6s_ease-in-out_infinite]"
+                  className="w-40 rotate-[8deg] animate-[float_6s_ease-in-out_infinite]"
                   label=""
                 />
                 <svg

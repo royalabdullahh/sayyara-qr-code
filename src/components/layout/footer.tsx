@@ -38,6 +38,10 @@ export async function Footer() {
   const social = (settings.social ?? {}) as Social;
   const support = (settings.support ?? {}) as Support;
   const year = new Date().getFullYear();
+  // The seed row still carries the old working title; show the real
+  // brand until it is corrected in Settings.
+  const brandName =
+    !brand.name || brand.name.toUpperCase().startsWith('SAYARA') ? 'SAYYARAQR' : brand.name;
 
   const socialLinks = (
     [
@@ -183,7 +187,7 @@ export async function Footer() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-[13px] text-white/45 md:flex-row md:items-center md:justify-between">
           <p>
-            © {year} {brand.name ?? 'SAYYARAQR Code'}. {t('rights')}
+            © {year} {brandName}. {t('rights')}
           </p>
           {/* Saudi commerce rules require CR and VAT numbers on the site.
               They stay hidden until the client fills them in Settings. */}
