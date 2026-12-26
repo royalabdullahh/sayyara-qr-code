@@ -60,16 +60,16 @@ export function TagSticker({
   caption?: string;
 }) {
   return (
-    <div className={cn('relative', className)} role="img" aria-label={label}>
+    <div className={cn('relative [container-type:inline-size]', className)} role="img" aria-label={label}>
       <div className="rounded-[14px] bg-white p-2 shadow-[0_10px_30px_-10px_rgb(0_0_0_/_0.35)] ring-1 ring-black/5">
-        <div className="flex items-center justify-center gap-1.5 pb-2">
-          <LogoMark className="size-4 text-navy-900" />
-          <span dir="ltr" className="text-[11px] font-extrabold tracking-tight text-navy-900">
+        <div className="flex items-center justify-center gap-[0.4em] pb-[0.5em] text-[clamp(7px,9cqw,11px)]">
+          <LogoMark className="size-[1.4em] shrink-0 text-navy-900" />
+          <span dir="ltr" className="font-extrabold leading-none tracking-tight text-navy-900">
             SAYYARA<span className="text-gold-600">QR</span>
           </span>
         </div>
         <QrPattern className="w-full rounded-[6px]" />
-        <p className="whitespace-nowrap pt-2 text-center text-[8px] font-semibold tracking-wide text-ink-muted">
+        <p className="whitespace-nowrap pt-[0.6em] text-center text-[clamp(5px,6cqw,9px)] font-semibold leading-none tracking-wide text-ink-muted">
           {caption ?? 'SCAN TO CONTACT'}
         </p>
       </div>
