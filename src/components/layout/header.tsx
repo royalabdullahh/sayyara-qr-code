@@ -18,7 +18,8 @@ const NAV = [
   { key: 'blog', href: '/blog' },
 ] as const;
 
-export function Header({ cartCount = 0 }: { cartCount?: number }) {
+export function Header() {
+  const [cartCount, setCartCount] = useState(0);
   const t = useTranslations('nav');
   const tc = useTranslations('common');
   const pathname = usePathname();
@@ -39,6 +40,21 @@ export function Header({ cartCount = 0 }: { cartCount?: number }) {
       document.body.style.overflow = '';
     };
   }, [open]);
+
+  // Read once after mount; a stale badge for a moment is better than
+  // making every page dynamic for a number most visitors see as zero.
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/cart-count')
+      .then((r) => (r.ok ? r.json() : { count: 0 }))
+      .then((d: { count?: number }) => {
+        if (!cancelled) setCartCount(d.count ?? 0);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
