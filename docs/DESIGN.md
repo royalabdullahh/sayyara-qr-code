@@ -89,13 +89,47 @@ Empty, Loading skeleton, and Error states.
   Arabic sentence, wrapped so they do not reorder.
 - Prices read `49 ر.س` in Arabic and `SAR 49` in English.
 
-## 6. Motion
+## 6. Depth, gradient and glass
 
-Durations 150ms (hover), 220ms (enter), 320ms (page section).
-Easing `cubic-bezier(.22,.61,.36,1)`. Everything respects
-`prefers-reduced-motion: reduce`, which drops transforms and keeps opacity.
+The page sits on warm paper (`bg-paper`): the cream ground plus a gold
+bloom top-right and a cool one on the left. Sections alternate between
+that paper and a deep navy block, each with its own radial blooms, so the
+page reads as layers rather than a stack of boxes.
 
-## 7. Accessibility floor
+- `glass` — frosted white panel over the paper (trust bar, accordion).
+- `glass-dark` — frosted panel over navy (hero chips, privacy tiles).
+- `ring-gradient` — a hairline gradient border, gold fading to navy.
+- `bg-dots` — the faint dot grid behind the flow section.
+- `text-gradient` — gold gradient fill, for the hero's second line.
+
+Cards carry a soft category tint (`from-[#eef3fc] to-white` and friends)
+rather than flat white, and lift on hover with `--shadow-lift`.
+
+## 7. Motion
+
+Durations 150ms (hover), 300ms (enter), 500ms (card and section).
+Easing `--ease-out-soft`, or `--ease-spring` for a reply arriving.
+
+- `reveal` — content fades and lifts as it scrolls in. It is **visible by
+  default**: the hiding class is applied only once JavaScript has armed
+  it, so a failed script never leaves the page blank.
+- `float` — the hero car and the tag drift gently.
+- `pulse-ring` — an expanding ring on live nodes.
+- `draw` / `stroke-dashoffset` — the flow line grows as the section
+  scrolls past, and each node lights when the line reaches it.
+
+Everything respects `prefers-reduced-motion: reduce`, which forces
+revealed content visible and drops transforms.
+
+## 8. The flow section
+
+"How it works" is a vertical S-curve. The spine is an SVG path with a
+gold → navy → teal gradient, drawn by shortening `stroke-dashoffset`
+against scroll progress. Cards alternate sides on desktop; on a phone the
+spine is straight and every card sits to one side, because a curve has no
+room at 390px. The whole thing mirrors with the writing direction.
+
+## 9. Accessibility floor
 
 - Text contrast ≥ 4.5:1, large text ≥ 3:1. Gold on navy passes; gold on
   white does not and is never used for text.
