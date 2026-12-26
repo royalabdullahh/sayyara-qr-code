@@ -29,7 +29,7 @@ export async function Hero() {
             <span className="mt-1 block text-gold-500">{t('titleLine2')}</span>
           </h1>
 
-          <p className="mt-5 max-w-md text-[17px] leading-relaxed text-white/70 md:text-[18px]">
+          <p className="mt-5 max-w-md text-[17px] leading-relaxed text-white/75 md:text-[18px]">
             {t('subtitle')}
           </p>
 

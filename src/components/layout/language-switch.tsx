@@ -1,6 +1,6 @@
 'use client';
 import { useLocale } from 'next-intl';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils/cn';
 
 /**
@@ -24,13 +24,14 @@ export function LanguageSwitch({
 }) {
   const locale = useLocale();
   const pathname = usePathname();
-  const search = useSearchParams().toString();
   const other = locale === 'ar' ? 'en' : 'ar';
 
-  // "/ar/shop/car-tag" -> "/en/shop/car-tag"
+  // "/ar/shop/car-tag" -> "/en/shop/car-tag". The query string is added at
+  // click time from the live URL: reading it with useSearchParams would
+  // opt every page that renders the header out of static rendering.
   const segments = pathname.split('/');
   segments[1] = other;
-  const href = `${segments.join('/')}${search ? `?${search}` : ''}`;
+  const href = segments.join('/');
 
   return (
     <a
@@ -40,8 +41,13 @@ export function LanguageSwitch({
       className={cn(className)}
       // The cookie is what next-intl reads on the next visit, so it is
       // updated here too; otherwise the choice is forgotten.
-      onClick={() => {
+      // The query string is carried over at click time; reading it during
+      // render with useSearchParams would opt every page that shows the
+      // header out of static rendering.
+      onClick={(e) => {
         document.cookie = `NEXT_LOCALE=${other}; path=/; max-age=31536000; samesite=lax`;
+        const query = window.location.search;
+        if (query) e.currentTarget.href = `${href}${query}`;
       }}
     >
       {label}

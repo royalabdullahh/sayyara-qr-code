@@ -32,7 +32,7 @@ export async function BulkBlock() {
             <h2 className="text-[22px] font-extrabold leading-tight md:text-[26px]">
               {t('partnerCta')}
             </h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-white/65">{t('subtitle')}</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/75">{t('subtitle')}</p>
           </div>
           <Button asChild variant="onDark" className="w-fit">
             <Link href="/partners">

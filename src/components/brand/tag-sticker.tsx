@@ -65,7 +65,10 @@ export function TagSticker({
         <div className="flex items-center justify-center gap-[0.4em] pb-[0.5em] text-[clamp(7px,9cqw,11px)]">
           <LogoMark className="size-[1.4em] shrink-0 text-navy-900" />
           <span dir="ltr" className="font-extrabold leading-none tracking-tight text-navy-900">
-            SAYYARA<span className="text-gold-600">QR</span>
+            SAYYARA
+            <span className="decoration-gold-500 underline decoration-[0.15em] underline-offset-[0.12em]">
+              QR
+            </span>
           </span>
         </div>
         <QrPattern className="w-full rounded-[6px]" />

@@ -20,7 +20,7 @@ export function PhoneFrame({
   return (
     <figure className={cn('flex flex-col items-center gap-3', className)}>
       {label ? (
-        <figcaption className="text-[13px] font-bold uppercase tracking-wide text-ink-muted">
+        <figcaption className="text-[13px] font-bold uppercase tracking-wide text-white/80">
           {label}
         </figcaption>
       ) : null}

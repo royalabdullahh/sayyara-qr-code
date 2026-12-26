@@ -62,7 +62,7 @@ export function LiveDemo({
       <div className="container-site">
         <div className="mb-10 text-center md:mb-14">
           <h2 className="text-[26px] leading-tight md:text-[38px]">{t('title')}</h2>
-          <p className="mx-auto mt-2 max-w-xl text-[15px] text-white/65 md:text-base">
+          <p className="mx-auto mt-2 max-w-xl text-[15px] text-white/75 md:text-base">
             {t('subtitle')}
           </p>
         </div>
@@ -124,8 +124,8 @@ export function LiveDemo({
             <div className="flex h-full flex-col gap-3 p-4">
               {stage === 'idle' ? (
                 <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-                  <BellRing className="size-9 text-white/20" aria-hidden />
-                  <p className="text-[13px] text-white/40">{t('subtitle')}</p>
+                  <BellRing className="size-9 text-white/35" aria-hidden />
+                  <p className="text-[13px] text-white/70">{t('subtitle')}</p>
                 </div>
               ) : (
                 <>
@@ -143,12 +143,12 @@ export function LiveDemo({
                       <span className="text-[11px] font-bold uppercase tracking-wide text-gold-500">
                         SAYYARAQR
                       </span>
-                      <span className="ms-auto text-[10px] text-white/40">
+                      <span className="ms-auto text-[10px] text-white/70">
                         {stage === 'sending' ? t('sending') : t('delivered')}
                       </span>
                     </div>
                     <p className="mt-2 text-[13px] leading-relaxed text-white/90">{alertText}</p>
-                    <div className="mt-2 flex items-center gap-1 text-white/40">
+                    <div className="mt-2 flex items-center gap-1 text-white/70">
                       {stage === 'sending' ? (
                         <Check className="size-3" aria-hidden />
                       ) : (

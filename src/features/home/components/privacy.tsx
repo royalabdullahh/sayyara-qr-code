@@ -40,7 +40,7 @@ export async function PrivacyBlock() {
             <div className="mt-6 space-y-2.5">
               <div className="flex items-center justify-between rounded-[12px] bg-white px-4 py-3 ring-1 ring-line">
                 <span className="text-[13px] font-semibold text-ink-muted">+966 5X XXX XXXX</span>
-                <span className="text-[11px] font-bold uppercase text-danger">
+                <span className="text-[11px] font-bold uppercase text-[#B23333]">
                   {t('point1')}
                 </span>
               </div>

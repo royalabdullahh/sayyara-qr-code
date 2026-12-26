@@ -87,23 +87,23 @@ export function CartView({ cart }: { cart: Cart }) {
               <p className="mt-0.5 text-[13px] text-ink-muted">{line.variantName[locale]}</p>
 
               <div className="mt-3 flex items-center justify-between gap-3">
-                <div className="flex h-9 items-center overflow-hidden rounded-full border border-line">
+                <div className="flex h-11 items-center overflow-hidden rounded-full border border-line">
                   <button
                     type="button"
                     onClick={() => change(line.variantId, line.qty - 1)}
                     disabled={pending || line.qty <= 1}
                     aria-label="-"
-                    className="h-full w-9 font-bold text-navy-900 transition-colors hover:bg-surface disabled:opacity-40"
+                    className="h-full w-11 font-bold text-navy-900 transition-colors hover:bg-surface disabled:opacity-40"
                   >
                     −
                   </button>
-                  <span className="numeric w-9 text-center text-[14px] font-bold">{line.qty}</span>
+                  <span className="numeric w-10 text-center text-[14px] font-bold">{line.qty}</span>
                   <button
                     type="button"
                     onClick={() => change(line.variantId, line.qty + 1)}
                     disabled={pending || line.qty >= Math.min(line.stockQty, 50)}
                     aria-label="+"
-                    className="h-full w-9 font-bold text-navy-900 transition-colors hover:bg-surface disabled:opacity-40"
+                    className="h-full w-11 font-bold text-navy-900 transition-colors hover:bg-surface disabled:opacity-40"
                   >
                     +
                   </button>

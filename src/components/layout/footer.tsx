@@ -40,7 +40,7 @@ export async function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Logo tone="white" />
-            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/60">
+            <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/75">
               {locale === 'ar'
                 ? 'ملصقات ذكية تتيح للناس التواصل معك دون كشف رقم هاتفك.'
                 : 'Smart tags that let people reach you without ever revealing your phone number.'}
@@ -53,12 +53,12 @@ export async function Footer() {
           </div>
 
           <nav aria-label={t('about')}>
-            <ul className="space-y-2.5">
+            <ul>
               {LINKS.slice(0, 4).map((l) => (
                 <li key={l.key}>
                   <Link
                     href={l.href}
-                    className="text-[15px] text-white/70 transition-colors hover:text-gold-500"
+                    className="flex h-11 items-center text-[15px] text-white/75 transition-colors hover:text-gold-500"
                   >
                     {t(l.key)}
                   </Link>
@@ -68,12 +68,12 @@ export async function Footer() {
           </nav>
 
           <nav aria-label={t('terms')}>
-            <ul className="space-y-2.5">
+            <ul>
               {LINKS.slice(4).map((l) => (
                 <li key={l.key}>
                   <Link
                     href={l.href}
-                    className="text-[15px] text-white/70 transition-colors hover:text-gold-500"
+                    className="flex h-11 items-center text-[15px] text-white/75 transition-colors hover:text-gold-500"
                   >
                     {t(l.key)}
                   </Link>
@@ -84,14 +84,14 @@ export async function Footer() {
             {socialLinks.length ? (
               <>
                 <p className="mt-6 text-sm font-semibold text-white/50">{t('followUs')}</p>
-                <ul className="mt-2 flex gap-3">
+                <ul className="mt-1 flex gap-4">
                   {socialLinks.map(([key, label]) => (
                     <li key={key}>
                       <a
                         href={social[key]!}
                         rel="noopener noreferrer me"
                         target="_blank"
-                        className="text-sm text-white/70 transition-colors hover:text-gold-500"
+                        className="flex h-11 items-center text-sm text-white/75 transition-colors hover:text-gold-500"
                       >
                         {label}
                       </a>

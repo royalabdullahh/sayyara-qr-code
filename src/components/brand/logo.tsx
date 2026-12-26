@@ -65,7 +65,18 @@ export function Logo({
             tone === 'white' ? 'text-white' : 'text-navy-900',
           )}
         >
-          SAYYARA<span className="text-gold-500">QR</span>
+          SAYYARA
+          <span
+            className={
+              tone === 'white'
+                ? 'text-gold-500'
+                : // On white, gold fails contrast, so the QR is navy with
+                  // a gold underline carrying the accent instead.
+                  'decoration-gold-500 underline decoration-[3px] underline-offset-[3px]'
+            }
+          >
+            QR
+          </span>
         </span>
       ) : null}
     </span>

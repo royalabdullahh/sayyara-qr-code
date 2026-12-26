@@ -72,7 +72,7 @@ export function Header({ cartCount = 0 }: { cartCount?: number }) {
               <Link
                 key={item.key}
                 href={item.href}
-                className="rounded-full px-3.5 py-2 text-[15px] font-semibold text-navy-800 transition-colors hover:bg-surface hover:text-navy-900"
+                className="flex h-11 items-center rounded-full px-3.5 text-[15px] font-semibold text-navy-800 transition-colors hover:bg-surface hover:text-navy-900"
               >
                 {t(item.key)}
               </Link>
@@ -84,7 +84,7 @@ export function Header({ cartCount = 0 }: { cartCount?: number }) {
             <div className="hidden items-center overflow-hidden rounded-full border border-line text-sm font-semibold sm:flex">
               <LanguageSwitch
                 label={t('switchTo')}
-                className="px-3.5 py-2 text-navy-800 transition-colors hover:bg-surface"
+                className="flex h-11 items-center px-3.5 text-navy-800 transition-colors hover:bg-surface"
               />
             </div>
 
