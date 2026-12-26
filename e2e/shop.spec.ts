@@ -152,7 +152,11 @@ test.describe('tracking and content', () => {
 
   test('legal pages are marked as drafts, not passed off as final', async ({ page }) => {
     await page.goto('/ar/privacy');
-    await expect(page.getByText(/مسودة/)).toBeVisible();
+    // The warning names what still needs a lawyer; "draft" alone also
+    // appears in the lede, so match the sentence, not the word.
+    await expect(page.getByText(/بحاجة إلى مراجعة محامٍ/)).toBeVisible();
+    // And the placeholders a lawyer must replace are really marked up.
+    await expect(page.locator('mark').first()).toBeVisible();
   });
 
   test('an unknown page returns a real 404', async ({ page }) => {
