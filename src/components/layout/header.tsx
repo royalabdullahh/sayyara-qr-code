@@ -1,8 +1,9 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { useTranslations, useLocale } from 'next-intl';
-import { usePathname as useIntlPathname, Link } from '@/i18n/routing';
+import { useTranslations } from 'next-intl';
+import { Link } from '@/i18n/routing';
 import { usePathname } from 'next/navigation';
+import { LanguageSwitch } from './language-switch';
 import { Menu, X, ShoppingBag, ArrowRight } from 'lucide-react';
 import { Logo } from '@/components/brand/logo';
 import { Button } from '@/components/ui/button';
@@ -19,9 +20,7 @@ const NAV = [
 
 export function Header({ cartCount = 0 }: { cartCount?: number }) {
   const t = useTranslations('nav');
-  const locale = useLocale();
   const pathname = usePathname();
-  const intlPathname = useIntlPathname();
   const [openAt, setOpenAt] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
@@ -45,7 +44,6 @@ export function Header({ cartCount = 0 }: { cartCount?: number }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const other = locale === 'ar' ? 'en' : 'ar';
 
   return (
     <>
@@ -82,17 +80,12 @@ export function Header({ cartCount = 0 }: { cartCount?: number }) {
           </nav>
 
           <div className="ms-auto flex items-center gap-2 lg:ms-0">
-            {/* Language switch keeps the current page, which is why it uses
-                the locale-aware pathname rather than a hard-coded "/". */}
+            {/* Switching language keeps you on the page you are reading. */}
             <div className="hidden items-center overflow-hidden rounded-full border border-line text-sm font-semibold sm:flex">
-              <Link
-                href={intlPathname}
-                locale={other}
+              <LanguageSwitch
+                label={t('switchTo')}
                 className="px-3.5 py-2 text-navy-800 transition-colors hover:bg-surface"
-                hrefLang={other}
-              >
-                {t('switchTo')}
-              </Link>
+              />
             </div>
 
             <Link
@@ -144,14 +137,10 @@ export function Header({ cartCount = 0 }: { cartCount?: number }) {
 
             <div className="my-4 h-px bg-line" />
 
-            <Link
-              href={intlPathname}
-              locale={other}
-              hrefLang={other}
-              className="rounded-[14px] px-4 py-3.5 text-lg font-semibold text-navy-900 transition-colors hover:bg-surface"
-            >
-              {t('switchTo')}
-            </Link>
+            <LanguageSwitch
+              label={t('switchTo')}
+              className="block rounded-[14px] px-4 py-3.5 text-lg font-semibold text-navy-900 transition-colors hover:bg-surface"
+            />
 
             <Button asChild size="lg" block className="mt-4">
               <Link href="/shop">

@@ -13,6 +13,17 @@ async function addFirstProductToCart(page: Page, locale: 'ar' | 'en') {
   });
   await expect(add).toBeEnabled();
   await add.click();
+  // The button confirms before the row is readable; wait for that rather
+  // than a fixed pause.
+  await expect(add).toBeEnabled({ timeout: 10_000 });
+  await page.waitForTimeout(600);
+}
+
+/** True when the cart cannot persist, i.e. no service-role key is set. */
+async function cartUnavailable(page: Page): Promise<boolean> {
+  const res = await page.request.get('/api/health');
+  const body = (await res.json()) as { checks?: { serviceRole?: boolean } };
+  return body.checks?.serviceRole !== true;
 }
 
 test.describe('the shop', () => {
@@ -67,14 +78,14 @@ test.describe('the shop', () => {
 
 test.describe('buying a tag', () => {
   test('a tag can be added to the cart and reaches checkout', async ({ page }) => {
+    test.skip(await cartUnavailable(page), 'needs SUPABASE_SERVICE_ROLE_KEY');
+
     await addFirstProductToCart(page, 'ar');
     await page.goto('/ar/cart');
 
-    // Skipped rather than failed when carts are not configured: the test
-    // reports a missing dependency instead of pretending the shop is broken.
-    const empty = page.getByText(/سلتك فارغة/);
-    test.skip(await empty.isVisible(), 'Cart needs SUPABASE_SERVICE_ROLE_KEY');
-
+    // The cart must really hold the line: an empty cart here is a failure,
+    // not a reason to skip.
+    await expect(page.getByText(/سلتك فارغة/)).toBeHidden();
     await expect(page.getByRole('link', { name: /إتمام الطلب/ })).toBeVisible();
     await page.getByRole('link', { name: /إتمام الطلب/ }).click();
     await expect(page).toHaveURL(/\/ar\/checkout/);
@@ -82,9 +93,11 @@ test.describe('buying a tag', () => {
   });
 
   test('checkout refuses to submit without the required details', async ({ page }) => {
+    test.skip(await cartUnavailable(page), 'needs SUPABASE_SERVICE_ROLE_KEY');
+
     await addFirstProductToCart(page, 'ar');
     await page.goto('/ar/checkout');
-    test.skip(!page.url().includes('checkout'), 'Cart needs SUPABASE_SERVICE_ROLE_KEY');
+    await expect(page).toHaveURL(/checkout/);
 
     await page.getByRole('button', { name: /تأكيد الطلب/ }).click();
     // Still on checkout, with the first problem reported.
@@ -93,9 +106,11 @@ test.describe('buying a tag', () => {
   });
 
   test('a bad phone number is rejected before the order is sent', async ({ page }) => {
+    test.skip(await cartUnavailable(page), 'needs SUPABASE_SERVICE_ROLE_KEY');
+
     await addFirstProductToCart(page, 'ar');
     await page.goto('/ar/checkout');
-    test.skip(!page.url().includes('checkout'), 'Cart needs SUPABASE_SERVICE_ROLE_KEY');
+    await expect(page).toHaveURL(/checkout/);
 
     await page.getByLabel(/الاسم الكامل/).fill('أحمد المطيري');
     await page.locator('#phone').fill('0401234567'); // a landline, not a mobile
@@ -122,10 +137,17 @@ test.describe('tracking and content', () => {
 
   test('the FAQ answers open and close', async ({ page }) => {
     await page.goto('/ar/faq');
-    const first = page.getByRole('button', { expanded: true }).first();
+    // Pinned by its control id: a locator keyed on the expanded state
+    // would re-resolve to a different group's open item after the click.
+    const first = page.locator('button[aria-controls]').first();
     await expect(first).toBeVisible();
+
+    const wasOpen = (await first.getAttribute('aria-expanded')) === 'true';
     await first.click();
-    await expect(first).toHaveAttribute('aria-expanded', 'false');
+    await expect(first).toHaveAttribute('aria-expanded', wasOpen ? 'false' : 'true');
+
+    await first.click();
+    await expect(first).toHaveAttribute('aria-expanded', wasOpen ? 'true' : 'false');
   });
 
   test('legal pages are marked as drafts, not passed off as final', async ({ page }) => {
