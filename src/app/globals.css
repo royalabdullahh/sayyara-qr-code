@@ -4,43 +4,80 @@
 /* Design tokens — see docs/DESIGN.md. Sampled from the reference art. */
 /* ------------------------------------------------------------------ */
 @theme {
-  --color-navy-950: #081423;
-  --color-navy-900: #0c1b2f;
-  --color-navy-800: #12203a;
-  --color-navy-700: #17294a;
-  --color-navy-600: #1e3a6b;
-  --color-navy-500: #2b4e8c;
-  --color-navy-100: #dbe3f1;
+  --color-navy-950: #060f1d;
+  --color-navy-900: #0b1a2e;
+  --color-navy-800: #12243f;
+  --color-navy-700: #1a3154;
+  --color-navy-600: #22436f;
+  --color-navy-500: #2f5d96;
+  --color-navy-400: #4a7cb8;
+  --color-navy-100: #dbe4f2;
 
-  --color-gold-700: #c9a434;
-  --color-gold-600: #ddb844;
+  --color-gold-700: #c09a2c;
+  --color-gold-600: #dcb43d;
   --color-gold-500: #f5d458;
-  --color-gold-400: #f8e187;
-  --color-gold-100: #fef7df;
+  --color-gold-400: #fae08a;
+  --color-gold-300: #fdecb8;
+  --color-gold-100: #fef8e4;
 
-  --color-page: #fcfbfd;
-  --color-surface: #f3f4fc;
-  --color-surface-2: #e8eaec;
-  --color-ink: #0c1b2f;
-  --color-ink-muted: #5a6477;
-  --color-line: #e3e6ef;
-  --color-success: #25d366;
+  /* Warm paper ground, taken from the reference art. */
+  --color-page: #fdfaf4;
+  --color-cream: #faf4e8;
+  --color-surface: #f4f1fb;
+  --color-surface-2: #e9e6f2;
+  --color-ink: #0b1a2e;
+  --color-ink-muted: #5c6782;
+  --color-line: #e7e2f0;
+  --color-line-warm: #ece3d4;
+  --color-success: #19b86a;
   --color-danger: #d64545;
+  --color-teal: #1d9c9c;
 
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 22px;
   --radius-xl: 28px;
+  --radius-2xl: 36px;
 
-  --shadow-soft: 0 6px 24px -8px rgb(12 27 47 / 0.12);
-  --shadow-lift: 0 18px 48px -12px rgb(12 27 47 / 0.22);
+  --shadow-soft: 0 6px 24px -8px rgb(11 26 46 / 0.10);
+  --shadow-lift: 0 18px 48px -12px rgb(11 26 46 / 0.18);
+  --shadow-float: 0 30px 70px -20px rgb(11 26 46 / 0.26);
+  --shadow-gold: 0 10px 30px -8px rgb(245 212 88 / 0.5);
 
   --font-sans: var(--font-latin), ui-sans-serif, system-ui, sans-serif;
   --font-arabic: var(--font-arabic), var(--font-latin), sans-serif;
 
   --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   --container-site: 1200px;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-rise: rise 0.7s var(--ease-out-soft) both;
+  --animate-draw: draw 1.6s var(--ease-out-soft) forwards;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+  --animate-shimmer: shimmer 2.6s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  70% { transform: scale(1.6); opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
 }
 
 /* ------------------------------------------------------------------ */
@@ -128,7 +165,6 @@
   }
 }
 
-/* Vertical rhythm between page sections. */
 @utility section {
   padding-block: 4.5rem;
   @media (width >= 768px) {
@@ -150,9 +186,85 @@
   }
 }
 
-@utility surface-card {
-  background: #fff;
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg);
+/* Frosted panel over a light background. */
+@utility glass {
+  background: color-mix(in oklab, white 72%, transparent);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid color-mix(in oklab, white 70%, var(--color-line));
   box-shadow: var(--shadow-soft);
+}
+
+/* Frosted panel over navy. */
+@utility glass-dark {
+  background: color-mix(in oklab, white 9%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  border: 1px solid color-mix(in oklab, white 16%, transparent);
+}
+
+/* A hairline gradient border, drawn with two layers so the fill stays flat. */
+@utility ring-gradient {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      140deg,
+      color-mix(in oklab, var(--color-gold-500) 70%, transparent),
+      transparent 40%,
+      color-mix(in oklab, var(--color-navy-500) 35%, transparent)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* Warm paper ground with a soft gold bloom, as in the reference art. */
+@utility bg-paper {
+  background-color: var(--color-page);
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, rgb(245 212 88 / 0.16), transparent 60%),
+    radial-gradient(50rem 35rem at 0% 20%, rgb(47 93 150 / 0.07), transparent 60%);
+}
+
+/* The faint dot grid behind the flow sections. */
+@utility bg-dots {
+  background-image: radial-gradient(rgb(11 26 46 / 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Text filled with the brand gradient. */
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--color-gold-400), var(--color-gold-500) 45%, var(--color-gold-300));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scroll-reveal: hidden until the element is marked visible. */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+  &[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    transform: none;
+  }
 }

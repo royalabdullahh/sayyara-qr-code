@@ -13,7 +13,7 @@ export function PageShell({
   wide?: boolean;
 }) {
   return (
-    <div className="section">
+    <div className="section pt-[calc(5rem+2.5rem)] md:pt-[calc(5rem+4rem)]">
       <div className="container-site">
         <header className={wide ? 'mb-10' : 'mx-auto mb-10 max-w-2xl'}>
           <h1 className="text-[30px] leading-tight text-navy-900 md:text-[40px]">{title}</h1>
