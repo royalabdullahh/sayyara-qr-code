@@ -6,17 +6,17 @@ import { Badge } from '@/components/ui/badge';
 import { TagSticker } from '@/components/brand/tag-sticker';
 import { Icon } from '@/components/ui/icon';
 import { formatPrice } from '@/lib/utils/money';
-import { t as pick, lowestPrice, type ProductWithVariants } from '@/lib/data/catalogue';
+import { t as pick, lowestPrice, tagCount, type ProductWithVariants } from '@/lib/data/catalogue';
 import { cn } from '@/lib/utils/cn';
 
-/** Which illustration to show for a product, by its category. */
-const CATEGORY_ICON: Record<string, string> = {
-  car: 'car',
-  bike: 'bike',
-  home: 'door',
-  items: 'key',
-  pets: 'paw',
-  packs: 'package',
+/** Illustration and frame tint per category, so cards are distinguishable. */
+const CATEGORY_LOOK: Record<string, { icon: string; frame: string }> = {
+  car: { icon: 'car', frame: 'from-[#e7edf9] to-white' },
+  bike: { icon: 'bike', frame: 'from-[#e9f1ec] to-white' },
+  home: { icon: 'door', frame: 'from-[#f3ede3] to-white' },
+  items: { icon: 'key', frame: 'from-[#eceaf4] to-white' },
+  pets: { icon: 'paw', frame: 'from-[#f6ebe9] to-white' },
+  packs: { icon: 'package', frame: 'from-[#fdf3d8] to-white' },
 };
 
 export async function ProductCard({
@@ -34,6 +34,9 @@ export async function ProductCard({
   const lowest = product.variants.find((v) => v.price_halalas === price);
   const low = inStock && lowest && lowest.stock_qty > 0 && lowest.stock_qty <= lowest.low_stock_at;
   const badge = product.badge ? pick(product.badge, locale) : null;
+  const look = CATEGORY_LOOK[product.category] ?? { icon: 'tag', frame: 'from-surface to-white' };
+  const isPack = product.kind === 'bundle';
+  const packTags = isPack && lowest ? tagCount(lowest.contents ?? []) : 0;
 
   return (
     <article
@@ -55,18 +58,28 @@ export async function ProductCard({
 
       <Link
         href={`/shop/${product.slug}`}
-        className="relative block aspect-[4/3] overflow-hidden bg-[linear-gradient(150deg,var(--color-surface),#fff)]"
+        className={cn(
+          'relative block aspect-[4/3] overflow-hidden bg-gradient-to-br',
+          look.frame,
+        )}
       >
         {/* A drawn product shot: sharp everywhere and needs no photography
-            before launch. Replace with real photos when they exist. */}
+            before launch. Replace with real photos when they exist. The
+            category icon sits behind it so the four cards differ. */}
+        <Icon
+          name={look.icon}
+          className="absolute -bottom-[8%] -start-[6%] size-[52%] text-navy-900/[0.09]"
+          strokeWidth={1.1}
+        />
         <TagSticker
-          className="absolute left-1/2 top-1/2 w-[46%] -translate-x-1/2 -translate-y-1/2 rotate-[-6deg] transition-transform duration-320 group-hover:rotate-0 group-hover:scale-105"
+          className="absolute left-1/2 top-1/2 w-[42%] -translate-x-1/2 -translate-y-1/2 rotate-[-6deg] transition-transform duration-320 group-hover:rotate-0 group-hover:scale-105"
           label=""
         />
-        <Icon
-          name={CATEGORY_ICON[product.category] ?? 'tag'}
-          className="absolute bottom-3 end-3 size-7 text-navy-900/10"
-        />
+        {isPack && packTags ? (
+          <span className="absolute bottom-3 start-3 rounded-full bg-navy-900/90 px-2.5 py-1 text-[11px] font-bold text-white">
+            {packTags} {locale === 'ar' ? 'ملصقات' : 'tags'}
+          </span>
+        ) : null}
       </Link>
 
       <div className="flex flex-1 flex-col gap-3 p-4 text-center md:p-5">
