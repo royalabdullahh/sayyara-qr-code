@@ -1,0 +1,269 @@
+{
+  "brand": {
+    "name": "SAYYARAQR",
+    "tagline": "Your privacy, protected"
+  },
+  "nav": {
+    "products": "Products",
+    "howItWorks": "How it works",
+    "whyUs": "Why us",
+    "reviews": "Reviews",
+    "faq": "FAQ",
+    "blog": "Blog",
+    "orderNow": "Order now",
+    "cart": "Cart",
+    "menu": "Menu",
+    "close": "Close",
+    "switchTo": "عربي"
+  },
+  "hero": {
+    "titleLine1": "Your car. Your privacy.",
+    "titleLine2": "One QR scan.",
+    "subtitle": "Let people contact you about your vehicle without revealing your phone number.",
+    "primaryCta": "Order your tag",
+    "secondaryCta": "Try a demo scan",
+    "imageAlt": "A SAYYARAQR tag on a car windscreen against the Riyadh skyline"
+  },
+  "trust": {
+    "privacy": "Number stays private",
+    "whatsapp": "WhatsApp & SMS",
+    "noApp": "No app needed",
+    "instant": "Instant alerts",
+    "saudi": "Built for Saudi roads"
+  },
+  "how": {
+    "title": "How it works",
+    "subtitle": "Just four simple steps",
+    "step1Title": "Scan the QR code",
+    "step1Body": "Anyone can scan the tag with their phone.",
+    "step2Title": "Choose what you need",
+    "step2Body": "Send a message, call, or report an issue.",
+    "step3Title": "You get notified",
+    "step3Body": "Receive the request or alert instantly.",
+    "step4Title": "Respond easily",
+    "step4Body": "Connect without ever sharing your number."
+  },
+  "demo": {
+    "title": "Try it right here",
+    "subtitle": "Tap a reason and watch the message travel",
+    "scannerLabel": "Their phone",
+    "ownerLabel": "Your phone",
+    "scanTitle": "Contact the car owner",
+    "sending": "Sending…",
+    "delivered": "Delivered",
+    "ownerReply": "Thank you, I'm on my way.",
+    "replyLabel": "Owner's reply",
+    "reset": "Run it again",
+    "noNumber": "No phone number was revealed"
+  },
+  "situations": {
+    "title": "When you need it",
+    "subtitle": "The everyday moments this solves"
+  },
+  "privacy": {
+    "title": "Your number is never revealed",
+    "body": "We never show your phone number to anyone who scans the tag. Every message passes through our servers, and only you decide whether to reply.",
+    "point1": "Nobody ever sees your number",
+    "point2": "You set your quiet hours",
+    "point3": "Block anyone, any time",
+    "point4": "Your data stays in the Kingdom"
+  },
+  "products": {
+    "title": "Our products",
+    "subtitle": "Simple. Reliable. Affordable.",
+    "addToCart": "Add to cart",
+    "viewAll": "View all products",
+    "mostPopular": "Most popular",
+    "bestValue": "Best value",
+    "from": "From",
+    "outOfStock": "Out of stock",
+    "lowStock": "Only {count} left",
+    "inStock": "In stock",
+    "vatIncluded": "VAT included",
+    "contents": "What's in the pack",
+    "empty": "No products in this category yet."
+  },
+  "packs": {
+    "title": "Packs",
+    "subtitle": "Save more when you buy more than one"
+  },
+  "categories": {
+    "all": "All",
+    "car": "Cars",
+    "bike": "Motorbikes",
+    "home": "Home",
+    "items": "Items",
+    "pets": "Pets",
+    "packs": "Packs"
+  },
+  "why": {
+    "title": "Why choose SAYYARAQR?",
+    "point1Title": "Keep your phone private",
+    "point1Body": "Nobody ever sees your real number.",
+    "point2Title": "Avoid parking fines",
+    "point2Body": "Hear about it before it becomes a problem.",
+    "point3Title": "Trusted by thousands",
+    "point3Body": "Drivers in every city in the Kingdom.",
+    "point4Title": "Dedicated support",
+    "point4Body": "A Saudi team that answers in Arabic.",
+    "bannerTitle": "Drive with confidence"
+  },
+  "dashboard": {
+    "title": "A dashboard that stays simple",
+    "subtitle": "Track your tags and alerts in one place",
+    "stat1": "Scans",
+    "stat2": "Alerts",
+    "stat3": "Active tags"
+  },
+  "reviews": {
+    "title": "What our customers say",
+    "subtitle": "Real experiences from drivers across the Kingdom",
+    "previous": "Previous",
+    "next": "Next",
+    "verified": "Verified purchase"
+  },
+  "bulk": {
+    "title": "Bulk and business orders",
+    "subtitle": "Fleets, compounds, delivery companies and clinics.",
+    "cta": "Request a quote",
+    "partnerCta": "Become a partner"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "subtitle": "Quick answers to the things people ask most.",
+    "viewAll": "View all FAQs"
+  },
+  "finalCta": {
+    "title": "Ready to get your tag?",
+    "subtitle": "Join thousands of drivers across Saudi Arabia.",
+    "cta": "Order now"
+  },
+  "footer": {
+    "about": "About us",
+    "contact": "Contact us",
+    "shipping": "Shipping",
+    "returns": "Returns",
+    "privacy": "Privacy policy",
+    "terms": "Terms & conditions",
+    "complaints": "Complaints",
+    "securePayments": "Secure payments",
+    "rights": "All rights reserved.",
+    "cr": "CR",
+    "vat": "VAT",
+    "followUs": "Follow us"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty",
+    "emptyBody": "Add a tag to get started.",
+    "continueShopping": "Continue shopping",
+    "checkout": "Checkout",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "shipping": "Shipping",
+    "codFee": "Cash on delivery fee",
+    "total": "Total",
+    "vatNote": "All prices include VAT",
+    "remove": "Remove",
+    "quantity": "Quantity",
+    "freeShipping": "Free shipping",
+    "discountCode": "Discount code",
+    "apply": "Apply",
+    "codeApplied": "Code applied",
+    "codeInvalid": "That code is not valid or has expired"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "contact": "Contact details",
+    "name": "Full name",
+    "phone": "Mobile number",
+    "email": "Email (optional)",
+    "address": "Delivery address",
+    "city": "City",
+    "district": "District",
+    "street": "Street",
+    "buildingNo": "Building number",
+    "postalCode": "Postal code",
+    "notes": "Notes for the courier (optional)",
+    "delivery": "Delivery",
+    "payment": "Payment",
+    "cod": "Cash on delivery",
+    "codBody": "Pay the courier in cash when your order arrives.",
+    "placeOrder": "Place order",
+    "placing": "Placing your order…",
+    "summary": "Order summary",
+    "estimatedDelivery": "Delivery in {min} to {max} working days",
+    "selectCity": "Choose your city",
+    "agreeNote": "By placing this order you agree to the terms and conditions."
+  },
+  "orderResult": {
+    "thanks": "Thank you!",
+    "received": "We've received your order.",
+    "orderNo": "Order number",
+    "willContact": "We'll contact you on the number you gave us to confirm delivery.",
+    "trackOrder": "Track your order",
+    "backHome": "Back to home"
+  },
+  "track": {
+    "title": "Track your order",
+    "subtitle": "Enter your order number and mobile number.",
+    "orderNo": "Order number",
+    "phone": "Mobile number",
+    "submit": "Show status",
+    "notFound": "We couldn't find an order with those details.",
+    "tooMany": "Too many attempts. Please wait a moment and try again."
+  },
+  "orderStatus": {
+    "pending_payment": "Awaiting payment",
+    "confirmed": "Confirmed",
+    "processing": "Being prepared",
+    "shipped": "Shipped",
+    "delivered": "Delivered",
+    "cancelled": "Cancelled",
+    "returned": "Returned",
+    "refunded": "Refunded"
+  },
+  "scan": {
+    "notActivated": "This tag has not been activated yet.",
+    "notActivatedBody": "If it's yours, activate it from your account.",
+    "retired": "This tag is no longer in use.",
+    "paused": "The owner has paused alerts for now.",
+    "chooseReason": "Why are you getting in touch?",
+    "addNote": "Add a note (optional)",
+    "notePlaceholder": "Write a short message…",
+    "send": "Send",
+    "sending": "Sending…",
+    "sent": "Your message was sent",
+    "sentBody": "The owner has been alerted. Stay on this page to see their reply.",
+    "emergency": "Emergency",
+    "emergencyConfirm": "This is for emergencies only. Do you want to continue?",
+    "privacyNote": "Neither your number nor the owner's is revealed."
+  },
+  "forms": {
+    "required": "This field is required",
+    "invalidPhone": "Enter a valid Saudi mobile number",
+    "invalidEmail": "Enter a valid email address",
+    "tooShort": "That's too short",
+    "tooLong": "That's too long",
+    "send": "Send",
+    "sending": "Sending…",
+    "sent": "Sent, thank you",
+    "error": "Something went wrong. Please try again.",
+    "optional": "Optional"
+  },
+  "common": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "back": "Back",
+    "next": "Next",
+    "currency": "SAR",
+    "skipToContent": "Skip to content"
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "That link is wrong, or the page has been removed.",
+    "serverTitle": "Something went wrong",
+    "serverBody": "Try refreshing the page. If it keeps happening, contact us.",
+    "goHome": "Back to home"
+  }
+}

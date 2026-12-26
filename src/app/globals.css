@@ -1,0 +1,158 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* Design tokens — see docs/DESIGN.md. Sampled from the reference art. */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-navy-950: #081423;
+  --color-navy-900: #0c1b2f;
+  --color-navy-800: #12203a;
+  --color-navy-700: #17294a;
+  --color-navy-600: #1e3a6b;
+  --color-navy-500: #2b4e8c;
+  --color-navy-100: #dbe3f1;
+
+  --color-gold-700: #c9a434;
+  --color-gold-600: #ddb844;
+  --color-gold-500: #f5d458;
+  --color-gold-400: #f8e187;
+  --color-gold-100: #fef7df;
+
+  --color-page: #fcfbfd;
+  --color-surface: #f3f4fc;
+  --color-surface-2: #e8eaec;
+  --color-ink: #0c1b2f;
+  --color-ink-muted: #5a6477;
+  --color-line: #e3e6ef;
+  --color-success: #25d366;
+  --color-danger: #d64545;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  --shadow-soft: 0 6px 24px -8px rgb(12 27 47 / 0.12);
+  --shadow-lift: 0 18px 48px -12px rgb(12 27 47 / 0.22);
+
+  --font-sans: var(--font-latin), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-arabic), var(--font-latin), sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --container-site: 1200px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Arabic needs more height at the same optical size. */
+  html[lang='ar'] body {
+    font-family: var(--font-arabic);
+    line-height: 1.8;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  html[lang='ar'] h1,
+  html[lang='ar'] h2,
+  html[lang='ar'] h3,
+  html[lang='ar'] h4 {
+    letter-spacing: 0; /* Arabic must never be letter-spaced */
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-gold-400);
+    color: var(--color-navy-900);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+@utility container-site {
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--container-site);
+  padding-inline: 1.25rem;
+  @media (width >= 768px) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Vertical rhythm between page sections. */
+@utility section {
+  padding-block: 4.5rem;
+  @media (width >= 768px) {
+    padding-block: 7rem;
+  }
+}
+
+/* Numbers, prices, plates and phones keep LTR order inside Arabic text. */
+@utility numeric {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Directional icons mirror in Arabic; logos and QR codes must not. */
+@utility flip-rtl {
+  &:dir(rtl) {
+    scale: -1 1;
+  }
+}
+
+@utility surface-card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
