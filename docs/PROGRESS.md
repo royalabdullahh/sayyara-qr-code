@@ -36,9 +36,9 @@ processed by the worker, Arabic WhatsApp confirmation sent via the mock provider
 
 | Page | Perf | A11y | Best practices | SEO |
 |---|---|---|---|---|
-| `/ar` | 86 | **100** | **100** | 92 |
-| `/ar/shop/car-tag` | 88 | **100** | **100** | 92 |
-| `/en` | 89 | **100** | **100** | 92 |
+| `/ar` | 83 | **100** | **100** | 92 |
+| `/ar/privacy` | 87 | **100** | **100** | 92 |
+| `/en` | 81 | **100** | **100** | 92 |
 
 CLS 0 and TBT 40–50 ms everywhere. Desktop `/ar` scores **100** on performance.
 Mobile performance is capped by Lighthouse's 4× CPU throttle: LCP is ~3.7 s of
@@ -55,6 +55,10 @@ domain is set.
 | 3 | Hero is one purpose-drawn SVG car scene | CSS boxes read as furniture, not a vehicle |
 | 4 | `adminClient()` is untyped | It reaches tables the public types do not model and writes through SQL functions; each query states its own shape |
 | 5 | Gold is never text on white | It fails contrast at 1.45:1; the logo's QR uses a gold underline instead |
+| 9 | Ground is cool blue, not cream; gold is action only | The page read as "too white"; blue bands now separate sections and gold stays an accent |
+| 10 | Revealed content is visible without JavaScript | The hiding class is applied only after the script arms it, so a failed script never blanks the page |
+| 11 | Cart badge comes from `/api/cart-count` | Reading the cart in the layout made every page dynamic and added ~500ms to the first byte |
+| 12 | Dashboard preview section removed | Asked for; it showed sample figures no real account backed |
 | 6 | Catalogue reads fall back to seed rows | The design stays reviewable if the database is unreachable; the database always wins when it answers |
 | 7 | Legal pages ship as drafts with visible `[placeholders]` | Nobody should publish placeholder legal text by accident |
 | 8 | Language switch is a plain `<a>`, not next-intl's `Link` | On a dynamic route the helper resolves to the route pattern and sent people to the wrong page |
