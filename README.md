@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SAYYARAQR
 
-## Getting Started
+QR tags for cars, motorbikes, homes, belongings and pets. Someone scans the
+sticker, reaches the owner, and neither side ever sees the other's phone
+number.
 
-First, run the development server:
+Arabic first, English second. Right-to-left throughout.
+
+## What is in here
+
+One repo, one deploy, three audiences:
+
+| URL | Who | Login |
+|---|---|---|
+| `/ar` | anyone | no |
+| `/ar/account` | people who bought a tag | every page |
+| `/t/CODE` | anyone who scans a sticker | never |
+| `/ar/admin` | staff | yes, plus MFA |
+
+Plus a worker that sends the messages and runs the timed jobs.
+
+Why one repo, and why `/t/CODE` sits outside the locale segment, is in
+[CLAUDE.md](CLAUDE.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Running it
+
+Needs Node 20+, pnpm and a Supabase project.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+cp .env.example .env.local     # then fill it in
+pnpm dev                       # http://localhost:3000
+pnpm dev:worker                # in a second terminal
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The schema is `supabase/migrations/0001_init.sql`. Run it in the Supabase
+SQL editor; nothing here applies migrations by itself.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Test data
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm admin:create          # the first staff account
+pnpm customer:make-test    # a customer with one tag of every type
+```
 
-## Learn More
+`customer:make-test` prints a sign-in link and the tag codes and PINs. In
+development `/api/dev/signin` signs you in as that customer as often as you
+like; it 404s in production.
 
-To learn more about Next.js, take a look at the following resources:
+## Checks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm check     # typecheck, lint, unit tests
+pnpm e2e       # Playwright, desktop and Pixel 7, both languages
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Where things live
 
-## Deploy on Vercel
+```
+src/app/[locale]/(site)      the public website and shop
+src/app/[locale]/(account)   the customer portal
+src/app/[locale]/admin       the staff dashboard
+src/app/t/[code]             the scan page, its own light layout
+src/features/<area>          feature code
+src/lib                      shared helpers
+src/worker                   the message and job worker
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Rules worth knowing before changing anything
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **The database is live and fixed.** Read the migration; do not invent
+  column names. New SQL goes in a new migration file and is run by hand.
+- **Every page and action is guarded twice** — once in the app, once by RLS
+  or a `security definer` function.
+- **Money is integer halalas.** VAT is extracted from an inclusive total,
+  never added.
+- **Everything outside the app is a mock** — WhatsApp, SMS, email, couriers.
+  No payment provider is connected; cash on delivery only.
+- **Logical properties only** (`ps-`/`pe-`/`ms-`/`me-`), never `left`/`right`.
+- **The legal pages are drafts** with highlighted placeholders. A lawyer
+  replaces them before launch.
+
+State of play, decisions taken and what is still missing:
+[docs/PROGRESS.md](docs/PROGRESS.md).
