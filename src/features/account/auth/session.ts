@@ -2,6 +2,7 @@ import 'server-only';
 import { cache } from 'react';
 import { redirect } from 'next/navigation';
 import { userClient, adminClient } from '@/lib/supabase/server';
+import { isInternalPath } from './internal-path';
 
 /**
  * Who is signed in, for the customer portal.
@@ -109,17 +110,4 @@ export class AccountError extends Error {
   }
 }
 
-/**
- * Only a path on this site is an acceptable redirect target.
- *
- * Rejects absolute URLs, protocol-relative ones (//evil.com, which a browser
- * treats as absolute), and anything with a backslash, which some parsers
- * normalise to a slash.
- */
-export function isInternalPath(value: string): boolean {
-  if (!value.startsWith('/')) return false;
-  if (value.startsWith('//')) return false;
-  if (value.includes('\\')) return false;
-  if (/^\/[a-z][a-z0-9+.-]*:/i.test(value)) return false;
-  return true;
-}
+export { isInternalPath };
