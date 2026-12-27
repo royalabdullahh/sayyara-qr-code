@@ -1,0 +1,101 @@
+/** Every word on the scan page, both languages, in one small file. */
+
+export const SCAN_COPY = {
+  ar: {
+    pickReason: 'ما سبب تواصلك؟',
+    noteLabel: 'رسالة (اختياري)',
+    notePlaceholder: 'اكتب شيئًا قصيرًا…',
+    send: 'إرسال',
+    sending: 'جارٍ الإرسال…',
+    emergency: 'حالة طارئة',
+    emergencyConfirm: 'اضغط مرة أخرى للتأكيد',
+    emergencyLede:
+      'إن كانت هناك خطورة على حياة، اتصل أولًا بالإسعاف ٩٩٧ أو الطوارئ ٩١١. نحن لسنا جهة إسعاف.',
+    callAmbulance: 'اتصال بالإسعاف ٩٩٧',
+    callPolice: 'اتصال بالطوارئ ٩١١',
+    statusNote: 'ملاحظة من المالك',
+    privacy: 'رقمك لا يظهر للمالك، ورقمه لا يظهر لك.',
+
+    sentTitle: 'تم الإرسال',
+    sentLede: 'وصل التنبيه إلى المالك. اترك الصفحة مفتوحة لترى الرد.',
+    statusSent: 'أُرسل',
+    statusDelivered: 'وصل',
+    statusRead: 'قُرئ',
+    waitingReply: 'بانتظار الرد…',
+    addMessage: 'إضافة رسالة',
+    oneMore: 'يمكنك إرسال رسالة واحدة إضافية.',
+    closed: 'انتهت هذه المحادثة.',
+
+    pausedTitle: 'هذا الملصق موقوف مؤقتًا',
+    pausedLede: 'أوقف المالك التنبيهات الآن. حاول لاحقًا.',
+    lostBanner: 'هذا الغرض مُبلّغ عنه كمفقود. شكرًا لتواصلك.',
+    retiredTitle: 'هذا الملصق لم يعد مستخدمًا',
+    retiredLede: 'لا يمكن التواصل عبره.',
+    unknownTitle: 'رمز غير معروف',
+    unknownLede: 'تحقق من الرمز، أو جرّب مسح الملصق مرة أخرى.',
+    notActivatedTitle: 'هذا الملصق غير مُفعّل بعد',
+    notActivatedLede: 'إن كان ملصقك أنت، فعّله الآن.',
+    activate: 'تفعيل الملصق',
+    unavailableTitle: 'التواصل غير متاح الآن',
+    unavailableLede: 'لا يمكن إرسال رسالة عبر هذا الملصق في الوقت الحالي.',
+
+    errors: {
+      invalid_input: 'تحقّق من اختيارك وحاول مرة أخرى.',
+      too_many: 'أرسلت رسائل كثيرة. انتظر قليلًا.',
+      unavailable: 'التواصل غير متاح عبر هذا الملصق الآن.',
+      bad_reason: 'اختر سببًا من القائمة.',
+      turnstile: 'تعذّر التحقق. حدّث الصفحة.',
+      server_error: 'حدث خطأ. حاول مرة أخرى.',
+    } as Record<string, string>,
+  },
+
+  en: {
+    pickReason: 'Why are you getting in touch?',
+    noteLabel: 'Message (optional)',
+    notePlaceholder: 'Write something short…',
+    send: 'Send',
+    sending: 'Sending…',
+    emergency: 'Emergency',
+    emergencyConfirm: 'Press again to confirm',
+    emergencyLede:
+      'If a life is at risk, call the ambulance on 997 or emergency services on 911 first. We are not an emergency service.',
+    callAmbulance: 'Call ambulance 997',
+    callPolice: 'Call emergency 911',
+    statusNote: 'Note from the owner',
+    privacy: 'The owner cannot see your number, and you cannot see theirs.',
+
+    sentTitle: 'Sent',
+    sentLede: 'The owner has been alerted. Keep this page open to see their reply.',
+    statusSent: 'Sent',
+    statusDelivered: 'Delivered',
+    statusRead: 'Read',
+    waitingReply: 'Waiting for a reply…',
+    addMessage: 'Add a message',
+    oneMore: 'You can send one more message.',
+    closed: 'This conversation has ended.',
+
+    pausedTitle: 'This tag is paused',
+    pausedLede: 'The owner has switched alerts off for now. Try later.',
+    lostBanner: 'This item is reported lost. Thank you for getting in touch.',
+    retiredTitle: 'This tag is no longer in use',
+    retiredLede: 'It cannot be used to make contact.',
+    unknownTitle: 'Unknown code',
+    unknownLede: 'Check the code, or try scanning the sticker again.',
+    notActivatedTitle: 'This tag is not activated yet',
+    notActivatedLede: 'If it is yours, activate it now.',
+    activate: 'Activate the tag',
+    unavailableTitle: 'Contact is not available',
+    unavailableLede: 'A message cannot be sent through this tag right now.',
+
+    errors: {
+      invalid_input: 'Check your choice and try again.',
+      too_many: 'You have sent several messages. Wait a little.',
+      unavailable: 'Contact is not available through this tag right now.',
+      bad_reason: 'Pick a reason from the list.',
+      turnstile: 'Could not verify. Refresh the page.',
+      server_error: 'Something went wrong. Try again.',
+    } as Record<string, string>,
+  },
+} as const;
+
+export type ScanLang = keyof typeof SCAN_COPY;
