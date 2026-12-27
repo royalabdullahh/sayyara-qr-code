@@ -87,14 +87,46 @@ export function VisitorThread({
 
   return (
     <div className="space-y-4">
-      <p
-        className="flex items-center gap-2 text-[14px] font-semibold"
-        aria-live="polite"
-        style={{ color: status === 'sent' ? 'var(--color-ink-muted)' : 'var(--color-teal)' }}
-      >
-        <span aria-hidden>✓</span>
-        {statusLabel}
-      </p>
+      {/* Sent → Delivered → Read, as a line the eye can follow. */}
+      <ol className="flex items-center gap-2" aria-live="polite">
+        {(['sent', 'delivered', 'read'] as const).map((step, i) => {
+          const order = { sent: 0, delivered: 1, read: 2 };
+          const reached = order[status] >= i;
+          const label =
+            step === 'read' ? t.statusRead : step === 'delivered' ? t.statusDelivered : t.statusSent;
+          return (
+            <li key={step} className="flex flex-1 items-center gap-2">
+              <span
+                aria-hidden
+                className="flex size-6 shrink-0 items-center justify-center rounded-full text-[12px] font-bold"
+                style={
+                  reached
+                    ? { background: 'var(--color-teal)', color: '#fff' }
+                    : { background: 'var(--color-surface-2)', color: 'var(--color-ink-muted)' }
+                }
+              >
+                ✓
+              </span>
+              <span
+                className="text-[13px] font-semibold"
+                style={{ color: reached ? 'var(--color-navy-900)' : 'var(--color-ink-muted)' }}
+              >
+                {label}
+              </span>
+              {i < 2 ? (
+                <span
+                  aria-hidden
+                  className="h-px flex-1 rounded"
+                  style={{
+                    background: order[status] > i ? 'var(--color-teal)' : 'var(--color-line)',
+                  }}
+                />
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
+      <p className="sr-only">{statusLabel}</p>
 
       <ul className="space-y-2.5">
         {messages.map((m) => {
@@ -106,11 +138,20 @@ export function VisitorThread({
           return (
             <li key={m.id} className={mine ? 'flex justify-end' : 'flex justify-start'}>
               <span
-                className="max-w-[85%] rounded-2xl px-4 py-2.5 text-[15px] leading-relaxed"
+                className="max-w-[85%] px-4 py-2.5 text-[15px] leading-relaxed"
                 style={
                   mine
-                    ? { background: 'var(--color-surface)', color: 'var(--color-navy-900)' }
-                    : { background: 'var(--color-navy-900)', color: '#fff' }
+                    ? {
+                        background: 'var(--color-surface)',
+                        color: 'var(--color-navy-900)',
+                        borderRadius: '18px 18px 6px 18px',
+                      }
+                    : {
+                        background: 'var(--color-navy-900)',
+                        color: '#fff',
+                        borderRadius: '18px 18px 18px 6px',
+                        boxShadow: '0 10px 26px -12px rgb(11 26 46 / .5)',
+                      }
                 }
               >
                 {text}
@@ -121,7 +162,23 @@ export function VisitorThread({
       </ul>
 
       {!ownerReplied && !closed ? (
-        <p className="text-[14px]" style={{ color: 'var(--color-ink-muted)' }}>
+        <p
+          className="flex items-center gap-2 text-[14px]"
+          style={{ color: 'var(--color-ink-muted)' }}
+        >
+          {/* Three dots that breathe, so the page never looks frozen. */}
+          <span aria-hidden className="flex gap-1">
+            {[0, 1, 2].map((i) => (
+              <span
+                key={i}
+                className="size-1.5 rounded-full motion-safe:animate-pulse"
+                style={{
+                  background: 'var(--color-teal)',
+                  animationDelay: `${i * 180}ms`,
+                }}
+              />
+            ))}
+          </span>
           {t.waitingReply}
         </p>
       ) : null}

@@ -218,3 +218,58 @@ that works with JavaScript switched off.
   blocked from running against it, so the end-to-end activation and message
   loop has not been exercised against real rows. Everything up to the
   database call is covered by the 64 passing Playwright tests.
+
+## Design pass: login, portal and scan page
+
+- **Sign-in is a split screen.** A drawn windscreen scene on one side — the
+  product doing its job, as SVG so it costs no request and scales to any
+  panel — and the form on the other. On a phone the artwork is dropped
+  rather than squeezed above the form.
+- **The scan page has a painted header** with the sheet lifted over it, an
+  identity card for what was scanned, reason tiles with their own glyphs in
+  two columns, and a Sent → Delivered → Read line on the reply screen. The
+  header tone follows the state: navy for a normal tag, dark red for one
+  reported lost.
+- **Glyphs are drawn inline** in `src/features/scan/glyph.tsx`, about 400
+  bytes each. The shared `Icon` component pulls in the whole lucide set,
+  which this page cannot afford. Measured after the change: still 180 KB,
+  so the design added nothing to the budget.
+- **The plate is one chip, not two.** `get_public_tag` returns masked digits
+  and letters separately; joining them is what makes it read as a plate.
+
+### `/t/PREVIEW-car` and friends
+
+The active state is what nearly every visitor sees and could not be looked
+at without an activated tag in the database. `/t/PREVIEW-<type>` renders a
+stand-in through the real page code — car, motorcycle, pet, home, paused,
+retired, new. **Development only**: in a production build the prefix is
+treated as an ordinary unknown code, which was tested on the built server.
+
+## Per-type forms: already data-driven, now verified
+
+Nothing about a tag type is hard-coded. `tag_types.fields` drives the owner's
+form and `tag_type_reasons` drives the scan page's buttons, both read from
+the live database:
+
+| Type | Owner fills in | Reasons a stranger sees |
+|---|---|---|
+| car | nickname, make, model, colour, plate | 9 |
+| motorcycle | nickname, make, model, colour, plate | 7 — no window or boot |
+| home | nickname, details | 5 — delivery, visitor, door, water leak |
+| item | nickname, colour, details | 2 |
+| pet | nickname, colour, details | 2 |
+
+The plate input appears only where `fields` contains `plate`. Staff can
+change any of this in the admin without a deploy.
+
+## `pnpm customer:make-test`
+
+Creates a customer with consent already given, one asset and one activated
+tag of **every** type, plus one unactivated car tag for walking the wizard.
+Prints a magic link that signs you in without an SMS, since no SMS provider
+is connected yet.
+
+`pnpm customer:make-test --remove` deletes the account and frees the tags.
+
+It has **not been run against the live database** — that write was blocked,
+correctly, as it is production.

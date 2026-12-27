@@ -28,6 +28,7 @@ const COPY = {
     resend: 'إعادة الإرسال',
     resendIn: (s: number) => `إعادة الإرسال بعد ${s} ثانية`,
     devHint: 'في وضع التطوير: الرمز يظهر في نافذة الطرفية.',
+    why: 'بدون كلمة مرور. نرسل رمزًا لمرة واحدة إلى جوالك، وهو نفس الرقم الذي تصلك عليه تنبيهات ملصقاتك.',
     errors: {
       bad_phone: 'أدخل رقم جوال سعودي يبدأ بـ 5.',
       bad_code: 'الرمز غير صحيح. تحقق منه وحاول مرة أخرى.',
@@ -53,6 +54,7 @@ const COPY = {
     resend: 'Send it again',
     resendIn: (s: number) => `Send again in ${s}s`,
     devHint: 'In development the code appears in your terminal window.',
+    why: 'No password. We send a one-time code to your mobile — the same number your tag alerts arrive on.',
     errors: {
       bad_phone: 'Enter a Saudi mobile number starting with 5.',
       bad_code: 'That code is not right. Check it and try again.',
@@ -134,15 +136,30 @@ export function LoginForm({
 
   return (
     <div className="w-full max-w-[25rem]">
-      <div className="mb-7 text-center">
-        <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-navy-900 text-gold-500">
-          <Icon name="user" className="size-7" />
-        </div>
-        <h1 className="text-2xl font-extrabold text-navy-900">{t.title}</h1>
-        {!sentTo ? <p className="mt-1.5 text-[15px] text-ink-muted">{t.lede}</p> : null}
+      {/* The mark is shown here only on a phone; the art panel carries it
+          on a wide screen, and two would be one too many. */}
+      <div className="mb-7">
+        <span className="mb-5 inline-block text-[17px] font-extrabold tracking-tight text-navy-900 lg:hidden">
+          SAYYARA<span className="text-navy-500">QR</span>
+        </span>
+        <h1 className="text-[28px] font-extrabold leading-tight text-navy-900">
+          {sentTo ? t.codeTitle : t.title}
+        </h1>
+        <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">
+          {sentTo ? (
+            <>
+              {t.codeLede}{' '}
+              <span dir="ltr" className="numeric font-semibold text-navy-900">
+                {sentTo}
+              </span>
+            </>
+          ) : (
+            t.lede
+          )}
+        </p>
       </div>
 
-      <div className="rounded-[22px] border border-line bg-white p-6 shadow-soft md:p-7">
+      <div className="ring-gradient rounded-[24px] border border-line bg-white p-6 shadow-float md:p-8">
         {error ? (
           <p
             role="alert"
@@ -168,18 +185,17 @@ export function LoginForm({
             <Button type="submit" block size="lg" disabled={pending || phone.length < 9}>
               {pending ? '…' : t.send}
             </Button>
+
+            <p className="flex items-start gap-2 border-t border-line pt-4 text-[13px] leading-relaxed text-ink-muted">
+              <Icon name="shield" className="mt-px size-4 shrink-0 text-navy-500" />
+              {t.why}
+            </p>
           </form>
         ) : (
           <div className="space-y-5">
-            <p className="text-[15px] text-ink-muted">
-              {t.codeLede}{' '}
-              <span dir="ltr" className="numeric font-semibold text-navy-900">
-                {sentTo}
-              </span>
-            </p>
-
             {isDev ? (
-              <p className="rounded-xl bg-gold-100 px-3.5 py-3 text-[13px] font-medium text-navy-800">
+              <p className="flex items-start gap-2 rounded-xl bg-gold-100 px-3.5 py-3 text-[13px] font-medium text-navy-800">
+                <Icon name="lightbulb" className="mt-px size-4 shrink-0" />
                 {t.devHint}
               </p>
             ) : null}

@@ -35,17 +35,35 @@ export default async function SentPage({
   if (!session) notFound();
 
   return (
-    <Shell lang={lang} code={code}>
+    <Shell lang={lang} code={code} tone="live">
       <div className="space-y-5">
-        <header>
+        <header className="text-center">
+          <span
+            aria-hidden
+            className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full text-[26px] font-bold"
+            style={{ background: 'rgb(25 184 106 / .14)', color: 'var(--color-success)' }}
+          >
+            ✓
+          </span>
           <h1 className="text-[22px] font-bold" style={{ color: 'var(--color-navy-900)' }}>
             {t.sentTitle}
           </h1>
-          <p className="mt-1.5 text-[15px] leading-relaxed" style={{ color: 'var(--color-ink-muted)' }}>
+          <p
+            className="mx-auto mt-1.5 max-w-xs text-[15px] leading-relaxed"
+            style={{ color: 'var(--color-ink-muted)' }}
+          >
             {t.sentLede}
           </p>
         </header>
 
+        <div
+          className="rounded-3xl p-5"
+          style={{
+            background: '#fff',
+            border: '1px solid var(--color-line)',
+            boxShadow: '0 14px 40px -18px rgb(11 26 46 / .18)',
+          }}
+        >
         <VisitorThread
           sessionId={session.id}
           code={code}
@@ -55,6 +73,7 @@ export default async function SentPage({
           closed={session.closed}
           canAddMessage={session.scannerMessageCount < 2}
         />
+        </div>
 
         <p className="pt-1 text-center text-[13px]" style={{ color: 'var(--color-ink-muted)' }}>
           {t.privacy}

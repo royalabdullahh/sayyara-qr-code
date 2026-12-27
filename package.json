@@ -19,7 +19,8 @@
     "serve": "lsof -ti:3100 | xargs -r kill -9; next start --port 3100",
     "admin:create": "tsx scripts/create-admin.ts",
     "db:seed-perf": "tsx scripts/seed-perf.ts",
-    "tag:make-test": "tsx scripts/make-test-tag.ts"
+    "tag:make-test": "tsx scripts/make-test-tag.ts",
+    "customer:make-test": "tsx scripts/make-test-customer.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.29",

@@ -61,10 +61,45 @@ export default async function AccountHome({
 
   return (
     <div className="space-y-7">
-      <div>
-        <h1 className="text-2xl font-extrabold text-navy-900 md:text-3xl">
-          {t.hello(account.name?.split(' ')[0] ?? null)}
-        </h1>
+      {/* A greeting band, so the portal opens with something warm rather
+          than a bare heading on a white page. */}
+      <div className="relative overflow-hidden rounded-[22px] bg-navy-900 p-6 md:p-7">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(22rem 14rem at 85% -30%, rgb(245 212 88 / .20), transparent 62%),' +
+              'radial-gradient(18rem 12rem at 0% 130%, rgb(29 156 156 / .26), transparent 65%)',
+          }}
+        />
+        <div className="relative flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-extrabold text-white md:text-[30px]">
+              {t.hello(account.name?.split(' ')[0] ?? null)}
+            </h1>
+            {active.length > 0 ? (
+              <p className="mt-1.5 text-[15px] text-white/70">
+                <span className="numeric font-bold text-gold-500">{active.length}</span>{' '}
+                {lang === 'ar'
+                  ? active.length === 1
+                    ? 'ملصق يعمل'
+                    : 'ملصقات تعمل'
+                  : active.length === 1
+                    ? 'tag working'
+                    : 'tags working'}
+              </p>
+            ) : null}
+          </div>
+
+          <Link
+            href={`/${locale}/account/activate`}
+            className="flex h-11 items-center gap-2 rounded-full bg-gold-500 px-5 text-[14px] font-bold text-navy-900 transition-colors hover:bg-gold-600"
+          >
+            <Icon name="qr" className="size-4" />
+            {t.activate}
+          </Link>
+        </div>
       </div>
 
       {needsAsset.length > 0 ? (
