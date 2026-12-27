@@ -80,3 +80,34 @@ domain is set.
 6. **Choose a payment gateway.** `payment_methods` in `site_settings` has only
    `cod: true`; no payment SDK is installed.
 7. **Product photography** to replace `TagSticker` in the cards and gallery.
+
+---
+
+# Admin dashboard
+
+Built against the live schema in `supabase/migrations/0001_init.sql`. No schema
+changes; everything goes through the functions that are already there.
+
+## Decisions taken without asking
+
+- **`docs/ARCHITECTURE.md` did not exist.** The role table it was supposed to
+  hold is written there now, derived from the `staff_role` enum in the schema
+  (`super_admin`, `operations`, `support`, `content`, `finance`).
+- **Admin is Arabic-first, like the site.** `/ar/admin` and `/en/admin`, RTL by
+  default, same language switch.
+- **Performance seeding is a script, not a run.** The only Supabase project
+  configured here is the live one, with a real order in it, so
+  `pnpm db:seed-perf` exists but was never pointed at it.
+- **MFA** is enforced unless `APP_ENV=development`, as asked.
+
+## Steps
+
+- [ ] 1. Staff login and access
+- [ ] 2. Shell
+- [ ] 3. QR tags and printing
+- [ ] 4. Orders
+- [ ] 5. Shop control
+- [ ] 6. People and support
+- [ ] 7. Content
+- [ ] 8. Overview, reports, system
+- [ ] 9. Finish
