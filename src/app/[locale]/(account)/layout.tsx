@@ -4,7 +4,7 @@ import { setRequestLocale } from 'next-intl/server';
 import { Logo } from '@/components/brand/logo';
 import { Icon } from '@/components/ui/icon';
 import { LanguageSwitch } from '@/components/layout/language-switch';
-import { AccountNav, type NavItem } from '@/features/account/components/shell';
+import { AccountNav, AccountTabBar, type NavItem } from '@/features/account/components/shell';
 import { requireAccount } from '@/features/account/auth/session';
 import { SignOutButton } from '@/features/account/components/sign-out';
 
@@ -97,7 +97,7 @@ export default async function AccountLayout({
         <main className="min-w-0">{children}</main>
       </div>
 
-      <AccountNav items={items} locale={locale} />
+      <AccountTabBar items={items} locale={locale} />
     </div>
   );
 }

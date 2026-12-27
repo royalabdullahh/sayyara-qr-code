@@ -105,7 +105,9 @@ export function VisitorThread({
                     : { background: 'var(--color-surface-2)', color: 'var(--color-ink-muted)' }
                 }
               >
-                ✓
+                {/* A tick only once the step has happened: a grey tick still
+                    reads as done, which would be a lie about delivery. */}
+                {reached ? '✓' : i + 1}
               </span>
               <span
                 className="text-[13px] font-semibold"

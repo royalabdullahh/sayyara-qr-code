@@ -155,7 +155,28 @@ async function make() {
     );
   }
 
-  // 3. One asset and one activated tag per type, so every form and every
+  /*
+   * 3. Start from a clean slate.
+   *
+   * Running this twice should leave one set of tags, not two. The tags are
+   * freed and deleted and the assets go with them, so the counts on the
+   * portal home stay honest.
+   */
+  const { data: old } = await sb
+    .from('tags')
+    .select('id')
+    .eq('owner_id', userId)
+    .overrideTypes<{ id: string }[]>();
+
+  const oldIds = (old ?? []).map((t) => t.id);
+  if (oldIds.length) {
+    await sb.from('tag_settings').delete().in('tag_id', oldIds);
+    await sb.from('tags').delete().in('id', oldIds);
+  }
+  await sb.from('assets').delete().eq('owner_id', userId);
+  await sb.from('tags').delete().like('code', `${MARK}%`).is('owner_id', null);
+
+  // 4. One asset and one activated tag per type, so every form and every
   //    scan screen can be seen without making five accounts.
   const { data: types } = await sb
     .from('tag_types')
@@ -219,7 +240,7 @@ async function make() {
     made.push({ type: t.key, code, pin });
   }
 
-  // 4. One tag left unactivated, so the activation wizard can be walked.
+  // 5. One tag left unactivated, so the activation wizard can be walked.
   const spareCode = tagCode();
   const sparePin = String(crypto.randomInt(0, 1_000_000)).padStart(6, '0');
   await sb.from('tags').insert({
@@ -230,12 +251,17 @@ async function make() {
     status: 'printed',
   });
 
-  // 5. A link that signs you in without an SMS.
+  // 6. A link that signs you in without an SMS.
   const site = process.env.SITE_URL ?? 'http://localhost:3000';
+  /*
+   * Supabase returns the session in the URL fragment, which never reaches
+   * the server, so the link points at /auth/catch — a page that reads the
+   * fragment in the browser and turns it into cookies.
+   */
   const { data: link } = await sb.auth.admin.generateLink({
     type: 'magiclink',
     email: EMAIL,
-    options: { redirectTo: `${site}/ar/account` },
+    options: { redirectTo: `${site}/ar/auth/catch` },
   });
 
   const rows = made

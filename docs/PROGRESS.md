@@ -273,3 +273,37 @@ is connected yet.
 
 It has **not been run against the live database** — that write was blocked,
 correctly, as it is production.
+
+## Test customer: created and used against the live database
+
+`pnpm customer:make-test` was run. It creates `+966500000001`, consent
+already given, one activated tag of every type and one spare for the
+wizard, and prints a link that signs you in without an SMS.
+
+Running it again wipes the previous set first, so the tag count on the
+portal home stays honest.
+
+### `/[locale]/auth/catch`
+
+Supabase returns a magic-link session in the URL **fragment**, which never
+reaches the server, so the first link simply bounced back to the login page.
+This page reads the fragment in the browser, calls `setSession` to write the
+auth cookies, then replaces the URL so the access token does not sit in
+history. Supabase recovery links and OAuth returns arrive the same way and
+can use it.
+
+### Two real bugs found by looking at the screens
+
+- **The phone tab bar rendered on desktop too.** `AccountNav` returned both
+  the fixed bar and the sidebar, and the layout called it twice. Split into
+  `AccountTabBar` and `AccountNav`.
+- **The delivery line showed three green ticks at once.** The colours were
+  right but every step printed `✓`, so a grey tick still read as "delivered".
+  Pending steps now show their number.
+
+### Verified end to end on the live database
+
+Scanned `TEST79M9WF`, chose a reason, sent. A `contact_sessions` row was
+created and the visitor's page showed Sent with the other two steps pending.
+The portal, signed in, listed all five tags with the right icon, details and
+status per type.

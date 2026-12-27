@@ -14,19 +14,28 @@ import { cn } from '@/lib/utils/cn';
 
 export type NavItem = { href: string; label: string; icon: string };
 
-export function AccountNav({ items, locale }: { items: NavItem[]; locale: string }) {
+/**
+ * Is this the page we are on?
+ *
+ * /account must not light up for /account/tags, but /account/tags must
+ * light up for /account/tags/ABC123.
+ */
+function useIsActive(locale: string) {
   const pathname = usePathname();
-
-  function active(href: string): boolean {
+  return (href: string): boolean => {
     const full = `/${locale}${href}`;
-    // /account must not light up for /account/tags, but /account/tags must
-    // light up for /account/tags/ABC123.
     return href === '/account' ? pathname === full : pathname.startsWith(full);
-  }
+  };
+}
+
+/**
+ * The phone tab bar. Rendered once, at the end of the layout, because it is
+ * fixed to the viewport and its position in the tree does not matter.
+ */
+export function AccountTabBar({ items, locale }: { items: NavItem[]; locale: string }) {
+  const active = useIsActive(locale);
 
   return (
-    <>
-      {/* Phone: fixed tab bar. */}
       <nav
         aria-label="Account"
         className="glass fixed inset-x-0 bottom-0 z-40 border-t border-line lg:hidden"
@@ -60,9 +69,15 @@ export function AccountNav({ items, locale }: { items: NavItem[]; locale: string
           })}
         </ul>
       </nav>
+  );
+}
 
-      {/* Desktop: sidebar. */}
-      <nav aria-label="Account" className="hidden lg:block">
+/** The sidebar, inside the layout's aside, which is itself desktop-only. */
+export function AccountNav({ items, locale }: { items: NavItem[]; locale: string }) {
+  const active = useIsActive(locale);
+
+  return (
+      <nav aria-label="Account">
         <ul className="space-y-1">
           {items.map((item) => {
             const on = active(item.href);
@@ -89,6 +104,5 @@ export function AccountNav({ items, locale }: { items: NavItem[]; locale: string
           })}
         </ul>
       </nav>
-    </>
   );
 }
