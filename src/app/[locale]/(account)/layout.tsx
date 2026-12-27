@@ -78,6 +78,13 @@ export default async function AccountLayout({
             ) : null}
             <AccountNav items={items} locale={locale} />
             <Link
+              href={`/${locale}/account/safety`}
+              className="flex h-11 items-center gap-3 rounded-[14px] px-4 text-[14px] font-semibold text-navy-800 transition-colors hover:bg-surface"
+            >
+              <Icon name="shield" className="size-[18px] text-ink-muted" />
+              {locale === 'en' ? 'Safety' : 'الأمان'}
+            </Link>
+            <Link
               href={`/${locale}/account/activate`}
               className="flex h-12 items-center justify-center gap-2 rounded-[14px] bg-gold-500 px-4 text-[15px] font-bold text-navy-900 transition-colors hover:bg-gold-600"
             >
