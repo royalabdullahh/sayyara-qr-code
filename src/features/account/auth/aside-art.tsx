@@ -1,4 +1,5 @@
 import { Icon } from '@/components/ui/icon';
+import { Wordmark } from '@/components/brand/wordmark';
 
 /**
  * The panel beside the sign-in form.
@@ -52,9 +53,7 @@ export function AsideArt({ locale }: { locale: string }) {
       />
 
       <div className="relative p-10 xl:p-12">
-        <span className="text-[17px] font-extrabold tracking-tight text-white">
-          SAYYARA<span className="text-gold-500">QR</span>
-        </span>
+        <Wordmark className="text-[17px] text-white" />
       </div>
 
       <div className="relative flex flex-1 items-center justify-center px-10">

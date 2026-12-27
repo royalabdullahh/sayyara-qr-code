@@ -49,7 +49,10 @@ export function Shell({
           }}
         />
         <header className="relative mx-auto flex w-full max-w-[32rem] items-center justify-between px-5 pb-10 pt-5">
-          <span className="text-[15px] font-bold tracking-tight text-white">
+          {/* dir=ltr, or bidi renders this as "QRSAYYARA" on the Arabic
+              page. Kept inline rather than importing the shared Wordmark:
+              this page's JavaScript budget is the tightest in the product. */}
+          <span dir="ltr" className="text-[15px] font-bold tracking-tight text-white">
             SAYYARA<span style={{ color: 'var(--color-gold-500)' }}>QR</span>
           </span>
           <span

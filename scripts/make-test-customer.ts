@@ -125,7 +125,21 @@ async function make() {
     userId = data.user.id;
   }
 
-  await sb.from('profiles').upsert(
+  /*
+   * Clear the phone off any other profile first.
+   *
+   * profiles.phone_e164 is unique. A profile row left behind by a deleted
+   * account still holds the number, so the upsert below fails with 23505
+   * and the name and phone silently never get written — which is exactly
+   * what happened once.
+   */
+  await sb
+    .from('profiles')
+    .update({ phone_e164: null })
+    .eq('phone_e164', phone)
+    .neq('id', userId);
+
+  const { error: profileErr } = await sb.from('profiles').upsert(
     {
       id: userId,
       full_name: 'عميل تجريبي',
@@ -135,6 +149,11 @@ async function make() {
     },
     { onConflict: 'id' },
   );
+
+  if (profileErr) {
+    console.error(`\n  Could not write the profile: ${profileErr.message}\n`);
+    process.exit(1);
+  }
 
   // 2. Consent, so the portal does not open on the welcome screen.
   const { data: consent } = await sb

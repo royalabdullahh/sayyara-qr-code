@@ -69,7 +69,15 @@ export const currentAccount = cache(async (): Promise<Account | null> => {
 
   return {
     userId: user.id,
-    phone: profile?.phone_e164 ?? user.phone ? `+${String(user.phone ?? '').replace(/^\+/, '')}` : null,
+    /*
+     * The profile's number wins; the auth user's is the fallback and needs
+     * its + put back, because Supabase stores it without one.
+     *
+     * Written out rather than chained: `a ?? b ? c : d` parses as
+     * `(a ?? b) ? c : d`, which quietly threw the profile number away and
+     * rendered a bare "+".
+     */
+    phone: profile?.phone_e164 ?? (user.phone ? `+${user.phone.replace(/^\+/, '')}` : null),
     name: profile?.full_name ?? null,
     email: profile?.email ?? null,
     locale: profile?.locale ?? 'ar',

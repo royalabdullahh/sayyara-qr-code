@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Field, PhoneInput, Input } from '@/components/ui/input';
 import { Icon } from '@/components/ui/icon';
+import { Wordmark } from '@/components/brand/wordmark';
 import { sendCode, verifyCode } from './actions';
 
 /**
@@ -139,9 +140,7 @@ export function LoginForm({
       {/* The mark is shown here only on a phone; the art panel carries it
           on a wide screen, and two would be one too many. */}
       <div className="mb-7">
-        <span className="mb-5 inline-block text-[17px] font-extrabold tracking-tight text-navy-900 lg:hidden">
-          SAYYARA<span className="text-navy-500">QR</span>
-        </span>
+        <Wordmark accent="navy" className="mb-5 inline-block text-[17px] text-navy-900 lg:hidden" />
         <h1 className="text-[28px] font-extrabold leading-tight text-navy-900">
           {sentTo ? t.codeTitle : t.title}
         </h1>

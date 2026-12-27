@@ -307,3 +307,40 @@ Scanned `TEST79M9WF`, chose a reason, sent. A `contact_sessions` row was
 created and the visitor's page showed Sent with the other two steps pending.
 The portal, signed in, listed all five tags with the right icon, details and
 status per type.
+
+## Portal frame rebuilt: a real fixed sidebar
+
+The old navigation was a list of links sitting on the page background with
+no panel of its own, scrolling away with the content. Replaced with a proper
+app frame in `src/features/account/components/sidebar.tsx`:
+
+- A **fixed navy column**, 17rem, pinned to the inline-start edge and
+  scrolling independently. The page body is offset with `lg:ps-[17rem]`.
+- **Right in Arabic, left in English**, with no second set of rules: the
+  whole thing uses logical properties (`start-0`, `ps-`, `inset-y-`), so the
+  mirror comes free.
+- A **gold marker** on the start edge of the active item, which reads more
+  clearly than colour alone and costs nothing in contrast.
+- The nav list scrolls; the wordmark above and the **account strip** below
+  stay put. The strip is always rendered — a new account with no name yet is
+  no reason for the column to end in mid-air.
+- A sticky header beside it, and the phone tab bar unchanged.
+
+### Four bugs found by looking at the screens
+
+- **The wordmark read "QRSAYYARA" in Arabic.** Latin text in an RTL
+  container is reordered by the bidi algorithm, and the mark was two spans.
+  It was wrong in five places, so it is now one `Wordmark` component with
+  `dir="ltr"`. The scan page keeps its own inline copy on purpose: importing
+  from `@/components` would pull Tailwind utilities into its JS budget.
+- **The account strip never appeared.** It was behind `name || phone` and
+  both were null.
+- **`profiles.full_name` and `phone_e164` were never written** by
+  `customer:make-test`. `phone_e164` is unique, an orphaned profile row from
+  a deleted account still held the number, and the upsert failed with 23505
+  — unchecked, so it failed silently on every run. The script now clears the
+  number off any other row first and checks the error.
+- **The sidebar showed a bare `+` instead of the number.** A precedence
+  mistake of mine in `currentAccount`: `a ?? b ? c : d` parses as
+  `(a ?? b) ? c : d`, so the profile's number was discarded and the string
+  was built from the auth user's empty one. Written out explicitly now.
