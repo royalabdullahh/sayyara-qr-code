@@ -7,6 +7,13 @@ loadEnv({ path: '.env.local' });
 loadEnv();
 
 import { mockWhatsApp, mockSms, mockEmail } from './providers/mock';
+import {
+  sendOnce,
+  sendWithFallback,
+  ownerOf,
+  alertContacts,
+  type Db,
+} from './messages';
 
 /**
  * The worker.
@@ -90,36 +97,249 @@ async function handle(event: OutboxEvent): Promise<void> {
     }
 
     case 'contact.opened': {
-      // Quiet hours: hold the alert rather than wake someone at 3am.
+      const sessionId = String(event.payload.session_id);
+
+      /*
+       * Quiet hours are decided by open_contact_session, in SQL, against the
+       * owner's own timezone-aware window. The flag is read here rather than
+       * recomputed, so the two can never disagree.
+       */
       if (event.payload.quiet === true) {
         console.info(`[worker] ${event.topic} held for quiet hours`);
         return;
       }
-      await mockWhatsApp.send({
-        to: '+966500000000',
+
+      const { data: session } = await sb
+        .from('contact_sessions')
+        .select('id, tag_id, reason, scanner_locale')
+        .eq('id', sessionId)
+        .maybeSingle();
+
+      const s = session as {
+        id: string;
+        tag_id: string;
+        reason: string;
+        scanner_locale: 'ar' | 'en';
+      } | null;
+      if (!s) return;
+
+      const owner = await ownerOf(sb as Db, s.tag_id);
+      if (!owner) return;
+
+      const { data: reason } = await sb
+        .from('contact_reasons')
+        .select('message')
+        .eq('key', s.reason)
+        .maybeSingle();
+
+      const text =
+        (reason as { message: { ar: string; en: string } } | null)?.message?.[owner.locale] ??
+        s.reason;
+
+      const { data: tag } = await sb
+        .from('tags')
+        .select('code')
+        .eq('id', s.tag_id)
+        .maybeSingle();
+      const code = (tag as { code: string } | null)?.code ?? '';
+
+      const variables = { reason: text, code, session_id: s.id };
+      const link = `${process.env.SITE_URL ?? 'http://localhost:3000'}/${owner.locale}/account/alerts/${s.id}`;
+
+      await sendWithFallback(sb as Db, {
+        dedupeKey: `contact:${s.id}`,
+        userId: owner.userId,
+        sessionId: s.id,
         templateKey: 'contact_opened',
-        locale: 'ar',
-        variables: { session_id: String(event.payload.session_id) },
+        locale: owner.locale,
+        to: owner.phone,
+        variables,
+        body:
+          owner.locale === 'ar'
+            ? `${text}\n\nالرد: ${link}`
+            : `${text}\n\nReply: ${link}`,
       });
+
+      // Anyone who agreed to normal alerts, such as a spouse who drives it.
+      for (const contact of await alertContacts(sb as Db, owner.userId, false)) {
+        await sendOnce(sb as Db, {
+          dedupeKey: `contact:${s.id}:contact:${contact.phone}`,
+          userId: owner.userId,
+          sessionId: s.id,
+          channel: 'whatsapp',
+          templateKey: 'contact_opened_contact',
+          locale: owner.locale,
+          to: contact.phone,
+          variables,
+        });
+      }
+
+      await sb
+        .from('contact_sessions')
+        .update({ status: 'delivered', delivered_at: new Date().toISOString() })
+        .eq('id', s.id)
+        .eq('status', 'open');
       return;
     }
 
     case 'emergency.raised': {
-      // Priority 1: every channel at once, quiet hours ignored.
-      await Promise.all([
-        mockWhatsApp.send({
-          to: '+966500000000',
-          templateKey: 'emergency',
-          locale: 'ar',
-          variables: { alert_id: String(event.payload.alert_id) },
-        }),
-        mockSms.send({
-          to: '+966500000000',
-          templateKey: 'emergency',
-          locale: 'ar',
-          variables: { alert_id: String(event.payload.alert_id) },
-        }),
-      ]);
+      const sessionId = String(event.payload.session_id);
+      const alertId = String(event.payload.alert_id);
+
+      const { data: alert } = await sb
+        .from('emergency_alerts')
+        .select('id, tag_id, lat, lng, note')
+        .eq('id', alertId)
+        .maybeSingle();
+
+      const a = alert as {
+        id: string;
+        tag_id: string;
+        lat: number | null;
+        lng: number | null;
+        note: string | null;
+      } | null;
+      if (!a) return;
+
+      const owner = await ownerOf(sb as Db, a.tag_id);
+      if (!owner) return;
+
+      const where =
+        a.lat != null && a.lng != null
+          ? `https://www.google.com/maps/search/?api=1&query=${a.lat},${a.lng}`
+          : null;
+
+      const body =
+        owner.locale === 'ar'
+          ? ['حالة طارئة بخصوص ملصقك.', a.note, where].filter(Boolean).join('\n')
+          : ['Emergency reported on your tag.', a.note, where].filter(Boolean).join('\n');
+
+      const variables = { alert_id: a.id, has_location: String(Boolean(where)) };
+
+      /*
+       * Both channels at once, quiet hours ignored, and every agreed contact
+       * in parallel. An emergency is the one case where the cost of a
+       * duplicate buzz is clearly lower than the cost of a missed one.
+       */
+      const targets: { phone: string; key: string }[] = [
+        { phone: owner.phone, key: 'owner' },
+        ...(await alertContacts(sb as Db, owner.userId, true)).map((c) => ({
+          phone: c.phone,
+          key: `contact:${c.phone}`,
+        })),
+      ];
+
+      await Promise.all(
+        targets.flatMap((target) =>
+          (['whatsapp', 'sms'] as const).map((channel) =>
+            sendOnce(sb as Db, {
+              dedupeKey: `emergency:${a.id}:${target.key}:${channel}`,
+              userId: owner.userId,
+              sessionId,
+              channel,
+              templateKey: 'emergency',
+              locale: owner.locale,
+              to: target.phone,
+              variables,
+              body,
+            }),
+          ),
+        ),
+      );
+      return;
+    }
+
+    case 'contact.consent_requested': {
+      const contactId = String(event.payload.contact_id);
+
+      const { data: contact } = await sb
+        .from('emergency_contacts')
+        .select('id, name, phone_e164, owner_id')
+        .eq('id', contactId)
+        .maybeSingle();
+
+      const c = contact as {
+        id: string;
+        name: string;
+        phone_e164: string;
+        owner_id: string;
+      } | null;
+      if (!c) return;
+
+      const { data: profile } = await sb
+        .from('profiles')
+        .select('full_name, locale')
+        .eq('id', c.owner_id)
+        .maybeSingle();
+
+      const p = profile as { full_name: string | null; locale: 'ar' | 'en' } | null;
+      const who = p?.full_name ?? '';
+      const locale = p?.locale ?? 'ar';
+
+      // Asking, not telling: the contact has to agree before they are ever
+      // messaged about an emergency.
+      await sendOnce(sb as Db, {
+        dedupeKey: `contact-consent:${c.id}`,
+        userId: c.owner_id,
+        sessionId: null,
+        channel: 'whatsapp',
+        templateKey: 'contact_consent',
+        locale,
+        to: c.phone_e164,
+        variables: { owner: who, contact_id: c.id },
+        body:
+          locale === 'ar'
+            ? `أضافك ${who} كجهة طوارئ في SAYYARAQR. هل توافق؟ للرفض أرسل: إيقاف`
+            : `${who} added you as an emergency contact on SAYYARAQR. Do you agree? Reply STOP to decline.`,
+      });
+      return;
+    }
+
+    case 'reminder.due': {
+      const reminderId = String(event.payload.reminder_id);
+
+      const { data: reminder } = await sb
+        .from('reminders')
+        .select('id, owner_id, asset_id, kind, due_on')
+        .eq('id', reminderId)
+        .maybeSingle();
+
+      const r = reminder as {
+        id: string;
+        owner_id: string;
+        asset_id: string;
+        kind: string;
+        due_on: string;
+      } | null;
+      if (!r) return;
+
+      const { data: profile } = await sb
+        .from('profiles')
+        .select('phone_e164, locale')
+        .eq('id', r.owner_id)
+        .maybeSingle();
+
+      const p = profile as { phone_e164: string | null; locale: 'ar' | 'en' } | null;
+      if (!p?.phone_e164) return;
+
+      const { data: asset } = await sb
+        .from('assets')
+        .select('nickname')
+        .eq('id', r.asset_id)
+        .maybeSingle();
+
+      const name = (asset as { nickname: string } | null)?.nickname ?? '';
+
+      await sendOnce(sb as Db, {
+        dedupeKey: `reminder:${r.id}:${r.due_on}`,
+        userId: r.owner_id,
+        sessionId: null,
+        channel: 'whatsapp',
+        templateKey: `reminder_${r.kind}`,
+        locale: p.locale ?? 'ar',
+        to: p.phone_e164,
+        variables: { asset: name, kind: r.kind, due_on: r.due_on },
+      });
       return;
     }
 

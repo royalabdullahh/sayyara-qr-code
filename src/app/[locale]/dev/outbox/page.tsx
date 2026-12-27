@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { adminClient } from '@/lib/supabase/server';
 import { hasServiceRole, hasSupabase } from '@/lib/env';
+import { DevReplyButtons } from '@/features/scan/dev-inbox';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,6 +33,52 @@ export default async function OutboxPage() {
     events = data ?? [];
   }
 
+  // Open conversations, so the owner's reply buttons can be pressed here.
+  let sessions: {
+    id: string;
+    reason: string;
+    status: string;
+    tag_code: string;
+  }[] = [];
+
+  if (hasSupabase() && hasServiceRole()) {
+    const { data } = await adminClient()
+      .from('contact_sessions')
+      .select('id, reason, status, tags(code)')
+      .in('status', ['open', 'delivered'])
+      .order('created_at', { ascending: false })
+      .limit(10)
+      .overrideTypes<
+        { id: string; reason: string; status: string; tags: { code: string } | null }[]
+      >();
+
+    sessions = (data ?? []).map((r) => ({
+      id: r.id,
+      reason: r.reason,
+      status: r.status,
+      tag_code: r.tags?.code ?? '',
+    }));
+  }
+
+  let notifications: {
+    id: string;
+    dedupe_key: string;
+    channel: string;
+    template_key: string;
+    status: string;
+    last_error: string | null;
+  }[] = [];
+
+  if (hasSupabase() && hasServiceRole()) {
+    const { data } = await adminClient()
+      .from('notifications')
+      .select('id, dedupe_key, channel, template_key, status, last_error')
+      .order('created_at', { ascending: false })
+      .limit(25)
+      .overrideTypes<typeof notifications>();
+    notifications = data ?? [];
+  }
+
   return (
     <div className="mx-auto max-w-4xl p-6" dir="ltr">
       <h1 className="text-2xl font-extrabold text-navy-900">Outbox</h1>
@@ -39,6 +86,71 @@ export default async function OutboxPage() {
         Events written by the database, claimed by the worker. Development only.
       </p>
 
+      <section className="mt-8">
+        <h2 className="text-lg font-bold text-navy-900">Mock WhatsApp inbox</h2>
+        <p className="mt-1 text-sm text-ink-muted">
+          Open conversations. Press a reply button and watch it appear on the
+          scan page in another window.
+        </p>
+
+        {sessions.length === 0 ? (
+          <p className="mt-3 rounded-[14px] border border-dashed border-line p-6 text-center text-sm text-ink-muted">
+            No open conversations. Scan a tag at /t/CODE and send a message.
+          </p>
+        ) : (
+          <div className="mt-3 space-y-3">
+            {sessions.map((s) => (
+              <DevReplyButtons
+                key={s.id}
+                sessionId={s.id}
+                reason={s.reason}
+                tagCode={s.tag_code}
+              />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-lg font-bold text-navy-900">Messages sent</h2>
+        <p className="mt-1 text-sm text-ink-muted">
+          Read from notifications, not from the provider&apos;s memory: the
+          worker is a separate process, so its in-memory log is not visible
+          from here. Payloads never hold a phone number.
+        </p>
+        {notifications.length === 0 ? (
+          <p className="mt-3 rounded-[14px] border border-dashed border-line p-6 text-center text-sm text-ink-muted">
+            Nothing sent yet.
+          </p>
+        ) : (
+          <ul className="mt-3 space-y-2">
+            {notifications.map((m) => (
+              <li key={m.id} className="rounded-[12px] border border-line bg-white p-3 text-sm">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="font-semibold text-navy-900">
+                    {m.channel} · {m.template_key}
+                  </span>
+                  <span
+                    className={
+                      m.status === 'failed'
+                        ? 'rounded-full bg-danger/10 px-2 py-0.5 text-xs font-bold text-danger'
+                        : 'rounded-full bg-success/15 px-2 py-0.5 text-xs font-bold text-[#0f7a3d]'
+                    }
+                  >
+                    {m.status}
+                  </span>
+                </div>
+                <code className="mt-1 block text-xs text-ink-muted">{m.dedupe_key}</code>
+                {m.last_error ? (
+                  <p className="mt-1 text-xs font-semibold text-danger">{m.last_error}</p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <h2 className="mt-10 text-lg font-bold text-navy-900">Events</h2>
       {events.length === 0 ? (
         <p className="mt-8 rounded-[14px] border border-dashed border-line p-8 text-center text-sm text-ink-muted">
           No events yet. Place an order to see one appear.
