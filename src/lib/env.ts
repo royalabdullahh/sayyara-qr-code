@@ -32,6 +32,11 @@ const serverSchema = z.object({
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().default('1x00000000000000000000AA'),
 
   LOG_LEVEL: z.enum(['trace', 'debug', 'info', 'warn', 'error', 'fatal']).default('info'),
+
+  // Admin dashboard. APP_ENV is compared against the literal 'development',
+  // so anything else — including unset — leaves MFA switched on.
+  APP_ENV: z.string().default('production'),
+  TAG_BASE_URL: z.string().url().default('http://localhost:3000'),
 });
 
 export type ServerEnv = z.infer<typeof serverSchema>;
