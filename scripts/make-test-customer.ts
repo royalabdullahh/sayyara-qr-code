@@ -174,7 +174,29 @@ async function make() {
     await sb.from('tags').delete().in('id', oldIds);
   }
   await sb.from('assets').delete().eq('owner_id', userId);
-  await sb.from('tags').delete().like('code', `${MARK}%`).is('owner_id', null);
+
+  /*
+   * Every other test tag goes too, whoever owns it.
+   *
+   * Deleting the account cascades its profile and assets but leaves the
+   * tags behind, pointing at an owner that no longer exists. Those orphans
+   * then show up in nobody's portal and clutter the list, so they are swept
+   * here rather than left for someone to find later.
+   */
+  const { data: strays } = await sb
+    .from('tags')
+    .select('id, asset_id')
+    .like('code', `${MARK}%`)
+    .overrideTypes<{ id: string; asset_id: string | null }[]>();
+
+  const strayIds = (strays ?? []).map((t) => t.id);
+  if (strayIds.length) {
+    const strayAssets = (strays ?? []).map((t) => t.asset_id).filter(Boolean) as string[];
+    await sb.from('tag_settings').delete().in('tag_id', strayIds);
+    await sb.from('scan_events').delete().in('tag_id', strayIds);
+    await sb.from('tags').delete().in('id', strayIds);
+    if (strayAssets.length) await sb.from('assets').delete().in('id', strayAssets);
+  }
 
   // 4. One asset and one activated tag per type, so every form and every
   //    scan screen can be seen without making five accounts.
