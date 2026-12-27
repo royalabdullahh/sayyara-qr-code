@@ -285,10 +285,13 @@ ${rows}
 
   Sign in — easiest first:
 
-    1. Magic link (no SMS needed, works once, expires in an hour):
-       ${link?.properties?.action_link ?? '(could not generate; use option 2)'}
+    1. Open this, as many times as you like (development only):
+       ${site}/api/dev/signin
 
-    2. Phone code at ${site}/ar/login
+    2. Magic link — works ONCE and expires in an hour:
+       ${link?.properties?.action_link ?? '(could not generate; use option 1)'}
+
+    3. Phone code at ${site}/ar/login
        Supabase sends the code itself until the SMS hook is switched on.
        Add ${phone} as a test number under
        Authentication → Sign In / Up → Phone → Test phone numbers,
