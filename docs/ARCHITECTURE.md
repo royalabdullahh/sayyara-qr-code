@@ -71,3 +71,53 @@ browser that closes mid-batch changes nothing.
 
 Files live in the private `print` bucket. Staff never get a bucket URL, only a
 60-second signed link, and every link issued is written to `audit_logs`.
+
+---
+
+# Where each part lives
+
+Decided when the customer portal and scan page were added. One repo, one
+deploy, one domain; the alternative was copying the design system, login,
+database types, security rules and message code into other repos and fixing
+every bug more than once.
+
+| Path | URL | Audience | Login |
+|---|---|---|---|
+| `src/app/[locale]/(site)` | `/ar` | anyone | no |
+| `src/app/[locale]/(account)` | `/ar/account` | tag owners | every page |
+| `src/app/t/[code]` | `/t/CODE` | anyone who scans | never |
+| `src/app/[locale]/admin` | `/ar/admin` | staff | yes, plus MFA |
+
+They share the shop's cart and orders, the Supabase clients, the design
+tokens, the database types and the message code. The portal inbox and the
+scan page are two ends of one `contact_sessions` row, so they cannot sensibly
+live apart.
+
+## Why the scan page sits outside `[locale]`
+
+A printed sticker cannot be reissued, so its URL has to be short and
+permanent: `sayaraqr.com/t/CODE`. Putting it under `[locale]` would print
+`/ar/t/CODE` and tie a physical object to a language choice made once at the
+factory. The page reads the phone's language instead and offers a switch.
+
+That also keeps it out of the site layout entirely, which is what lets it
+ship without the menu, the footer, the fonts the marketing pages load, or any
+analytics.
+
+## Serving it from another host later
+
+`my.sayaraqr.com` or `admin.sayaraqr.com` is a rewrite in `next.config.ts`
+plus a DNS record. Nothing in this layout stands in the way, and no code
+moves. The decision to split hosts can be taken after launch, on evidence,
+rather than now on a guess.
+
+## Boundaries that must hold
+
+- The portal requires a session on **every** page, enforced in one guard, not
+  page by page.
+- The scan page requires a session **nowhere**, and must never import from
+  `(account)` or `admin`.
+- Anything both need goes in `src/features/scan` or `src/lib` — never
+  imported across route groups.
+- Creating and printing QR codes belongs to the admin area. The portal may
+  print a tag the owner already holds; it may not mint one.
