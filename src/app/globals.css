@@ -102,6 +102,10 @@
 @keyframes tally-up {
   to { --tally: var(--tally-to); }
 }
+/* Road centre lines crawling along, so the asphalt reads as moving. */
+@keyframes road-crawl {
+  to { stroke-dashoffset: -340; }
+}
 
 /* ------------------------------------------------------------------ */
 /* Base                                                                */
@@ -508,6 +512,85 @@
       color-mix(in oklab, var(--color-page) 55%, transparent) 70%,
       var(--color-page)
     );
+  }
+}
+
+/*
+ * The hero's traffic.
+ *
+ * Vehicles ride <animateMotion>, which the browser runs on the compositor.
+ * SMIL does not obey CSS animation rules, so reduced motion cannot pause
+ * it from here — the whole traffic layer is hidden instead, and the roads
+ * stay as a still graphic.
+ */
+.road-dashes {
+  animation: road-crawl 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .road-dashes {
+    animation: none;
+  }
+  .road-vehicle {
+    display: none;
+  }
+}
+
+/*
+ * The car that rides the "how it works" flow line.
+ *
+ * offset-path repeats the spine's own curve. The SVG that draws the spine
+ * is stretched with preserveAspectRatio="none" to fill its column, so a
+ * shape placed inside it would be squashed; this sits outside instead and
+ * is positioned in the same coordinate space by hand.
+ *
+ * offset-rotate: auto turns the car to face along the curve.
+ */
+.flow-rider {
+  position: absolute;
+  top: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  /*
+   * offset-path positions the element's anchor, which defaults to its
+   * centre, so no negative margin is needed — one was shifting the car off
+   * the line by half its own width.
+   */
+  offset-rotate: auto 90deg;
+  transition: offset-distance 0.3s ease-out;
+  pointer-events: none;
+  z-index: 1;
+
+  /* Without offset-path support the car would pile up at the top left. */
+  @supports not (offset-path: path('M0 0 L1 1')) {
+    display: none;
+  }
+}
+
+/*
+ * Desktop: the spine's curve.
+ *
+ * The spine's SVG is 200 units wide and stretched to a 13rem column, so
+ * its own coordinates do not match CSS pixels. The path here is rewritten
+ * around x=0 and scaled to that column width (208px / 200 units ≈ 1.04),
+ * and the element is centred on the column, so the two line up.
+ */
+.flow-rider--desktop {
+  left: 50%;
+  offset-path: path(
+    'M0 0 C0 73, -47 99, -47 172 C-47 260, 47 281, 47 390 C47 489, -47 510, -47 609 C-47 707, 0 749, 0 1000'
+  );
+}
+
+/* Phone: a straight spine, offset to the start edge like the line. */
+.flow-rider--mobile {
+  inset-inline-start: 1.5rem;
+  offset-path: path('M0 0 L0 1000');
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-rider {
+    transition: none;
   }
 }
 

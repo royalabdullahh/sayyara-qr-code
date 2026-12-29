@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { TagSticker } from '@/components/brand/tag-sticker';
 import { Skyline } from '@/components/brand/skyline';
 import { WindscreenScene } from '@/components/brand/windscreen-scene';
+import { RoadTraffic } from '@/components/brand/road-traffic';
 
 export async function Hero() {
   const t = await getTranslations('hero');
@@ -35,6 +36,10 @@ export async function Hero() {
         aria-hidden
         className="absolute start-[-6%] top-[40%] size-[26rem] rounded-full bg-[radial-gradient(circle,rgb(47_93_150_/_0.35),transparent_65%)] blur-3xl"
       />
+      {/* Traffic on little roads, between the wash and the skyline, so the
+          city reads as alive rather than as a flat backdrop. */}
+      <RoadTraffic className="pointer-events-none absolute inset-0 h-full w-full opacity-80" />
+
       <Skyline className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] w-full text-navy-950/80" />
 
       <div className="container-site relative grid items-center gap-10 pb-20 pt-32 md:gap-12 md:pb-28 md:pt-40 lg:grid-cols-[1.05fr_0.95fr] lg:pb-32 lg:pt-44">
@@ -42,7 +47,9 @@ export async function Hero() {
           {/* Eyebrow pill */}
           <span className="glass-dark inline-flex animate-[rise_0.6s_var(--ease-out-soft)_both] items-center gap-2 rounded-full px-4 py-1.5 text-[13px] font-semibold text-white/90">
             <Sparkles className="size-3.5 text-gold-400" aria-hidden />
-            {locale === 'ar' ? 'مصمم لطرق السعودية' : 'Built for Saudi roads'}
+            {locale === 'ar'
+              ? 'بدون تطبيق. بدون رقم. امسح فقط.'
+              : 'No app. No number shared. Just scan.'}
           </span>
 
           <h1

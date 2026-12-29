@@ -11,6 +11,54 @@ const STEPS: { n: 1 | 2 | 3 | 4; Icon: LucideIcon; tint: string }[] = [
   { n: 4, Icon: CheckCircle2, tint: 'from-[#e8eaf9] to-white/80' },
 ];
 
+/**
+ * The car that travels along the flow line as the section scrolls.
+ *
+ * Positioned with CSS `offset-path`, not inside the SVG: the spine's SVG
+ * is stretched with preserveAspectRatio="none" to fill the column, which
+ * would squash any shape drawn in it.
+ *
+ * The two paths differ because the spine does: a curve on desktop, a
+ * straight line on a phone where there is no room to bend.
+ */
+function FlowRider({ progress }: { progress: number }) {
+  // The same 1.25 the stroke uses, so car and line end together.
+  const travelled = Math.min(progress * 1.25, 1);
+
+  return (
+    <>
+      <span
+        aria-hidden
+        className="flow-rider flow-rider--desktop hidden md:block"
+        style={{ offsetDistance: `${travelled * 100}%` }}
+      >
+        <CarGlyph />
+      </span>
+      <span
+        aria-hidden
+        className="flow-rider flow-rider--mobile md:hidden"
+        style={{ offsetDistance: `${travelled * 100}%` }}
+      >
+        <CarGlyph />
+      </span>
+    </>
+  );
+}
+
+/** A small car, drawn to point along its path of travel. */
+function CarGlyph() {
+  return (
+    <svg viewBox="0 0 40 22" className="size-9 drop-shadow-[0_6px_14px_rgb(11_26_46_/_0.35)]">
+      <rect x="1" y="8" width="38" height="11" rx="4.5" fill="var(--color-navy-900)" />
+      <path d="M9 8 L13 2 H27 L31 8 Z" fill="var(--color-navy-700)" />
+      <rect x="13.5" y="3" width="13" height="4.5" rx="1.5" fill="var(--color-gold-400)" opacity=".9" />
+      <circle cx="11" cy="19" r="3" fill="var(--color-navy-950)" />
+      <circle cx="29" cy="19" r="3" fill="var(--color-navy-950)" />
+      <circle cx="38" cy="13" r="2" fill="var(--color-gold-500)" />
+    </svg>
+  );
+}
+
 /** One step: a card on one side, a node on the spine. */
 function Step({
   n,
@@ -171,6 +219,17 @@ export function HowItWorks() {
               strokeDashoffset={offset}
               className="transition-[stroke-dashoffset] duration-300 ease-out md:hidden"
             />
+            {/*
+             * A car riding the drawn tip of the line.
+             *
+             * offsetPath follows the same curve the stroke draws, and
+             * offsetDistance is tied to the same progress, so the car sits
+             * exactly where the line currently ends.
+             *
+             * It lives outside the stretched SVG: that one uses
+             * preserveAspectRatio="none", which would squash the car along
+             * with it.
+             */}
             <defs>
               <linearGradient id="flow-gradient" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="var(--color-gold-500)" />
@@ -179,6 +238,8 @@ export function HowItWorks() {
               </linearGradient>
             </defs>
           </svg>
+
+          <FlowRider progress={progress} />
 
           <ol className="relative space-y-12 md:space-y-16">
             {STEPS.map(({ n, Icon, tint }, i) => (
