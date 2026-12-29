@@ -1,4 +1,5 @@
 import { getTranslations, getLocale } from 'next-intl/server';
+import { RevealStagger } from '@/components/ui/reveal';
 import { Section, SectionHeader } from '@/components/ui/section';
 import { ProductCard } from '@/features/shop/components/product-card';
 import { getProducts } from '@/lib/data/catalogue';
@@ -19,11 +20,11 @@ export async function Packs() {
         title={t('title')}
         subtitle={t('subtitle')}
       />
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <RevealStagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {packs.map((p) => (
           <ProductCard key={p.id} product={p} />
         ))}
-      </div>
+      </RevealStagger>
     </Section>
   );
 }

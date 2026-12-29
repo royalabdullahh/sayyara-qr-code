@@ -501,13 +501,20 @@
     position: absolute;
     inset-inline: 0;
     bottom: 0;
-    height: 10rem;
+    /*
+     * Short and weighted to the very bottom.
+     *
+     * A tall, early fade turns into a grey wash across the lower third of
+     * a dark section — the page colour is light enough that it reads as
+     * fog rather than as a join.
+     */
+    height: 5rem;
     pointer-events: none;
     background: linear-gradient(
       to bottom,
-      transparent,
-      color-mix(in oklab, var(--color-page) 55%, transparent) 70%,
-      var(--color-page)
+      transparent 0%,
+      color-mix(in oklab, var(--color-page) 30%, transparent) 72%,
+      var(--color-page) 100%
     );
   }
 }
@@ -518,14 +525,14 @@
     position: absolute;
     inset-inline: 0;
     top: 0;
-    height: 8rem;
+    height: 4.5rem;
     pointer-events: none;
     z-index: 1;
     background: linear-gradient(
       to top,
-      transparent,
-      color-mix(in oklab, var(--color-page) 55%, transparent) 70%,
-      var(--color-page)
+      transparent 0%,
+      color-mix(in oklab, var(--color-page) 30%, transparent) 72%,
+      var(--color-page) 100%
     );
   }
 }

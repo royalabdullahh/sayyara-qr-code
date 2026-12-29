@@ -1,6 +1,6 @@
 import { getTranslations, getLocale } from 'next-intl/server';
 import { Icon } from '@/components/ui/icon';
-import { Reveal } from '@/components/ui/reveal';
+import { Reveal, RevealStagger } from '@/components/ui/reveal';
 import { getContactReasons } from '@/lib/data/catalogue';
 import { cn } from '@/lib/utils/cn';
 
@@ -133,7 +133,7 @@ export async function Situations() {
           </div>
 
           {/* Second row: three across. */}
-          <div className="grid gap-3 sm:grid-cols-3 lg:gap-4">
+          <RevealStagger className="grid gap-3 sm:grid-cols-3 lg:gap-4">
           {row.map((r, i) => {
             const a = ACCENTS[(i + 2) % ACCENTS.length]!;
             return (
@@ -165,7 +165,7 @@ export async function Situations() {
               </Reveal>
             );
           })}
-          </div>
+          </RevealStagger>
         </div>
       </div>
     </section>

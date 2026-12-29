@@ -1,5 +1,6 @@
 import { getTranslations, getLocale } from 'next-intl/server';
 import { Star } from 'lucide-react';
+import { RevealStagger } from '@/components/ui/reveal';
 import { Section, SectionHeader } from '@/components/ui/section';
 import { Badge } from '@/components/ui/badge';
 import { getReviews } from '@/lib/data/catalogue';
@@ -25,7 +26,7 @@ export async function Reviews() {
         subtitle={t('subtitle')}
       />
 
-      <ul className="grid gap-4 md:grid-cols-3">
+      <RevealStagger as="ul" className="grid gap-4 md:grid-cols-3">
         {reviews.slice(0, 6).map((r) => (
           <li
             key={r.id}
@@ -58,7 +59,7 @@ export async function Reviews() {
             </footer>
           </li>
         ))}
-      </ul>
+      </RevealStagger>
     </Section>
   );
 }
