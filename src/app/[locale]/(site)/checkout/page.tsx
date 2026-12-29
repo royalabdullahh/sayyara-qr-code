@@ -4,6 +4,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { CheckoutForm } from '@/features/checkout/components/checkout-form';
 import { getCart } from '@/features/cart/cart-store';
 import { getShippingZones, getSettings } from '@/lib/data/catalogue';
+import { availableMethods } from '@/features/payments/methods';
 
 export const dynamic = 'force-dynamic';
 
@@ -50,6 +51,12 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
 
   const t = await getTranslations('checkout');
   const settings = await getSettings();
+
+  // Switched on by staff, but with no gateway wired up: checkout shows
+  // these as "coming soon" rather than hiding the client's own settings.
+  const pendingMethods = availableMethods(settings)
+    .filter((m) => m.enabled && !m.connected)
+    .map((m) => m.method);
   const zones = await getShippingZones();
 
   // Cities named in a zone first, then the rest of the served list.
@@ -65,7 +72,12 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
     <div className="section">
       <div className="container-site">
         <h1 className="mb-8 text-[28px] text-navy-900 md:text-[36px]">{t('title')}</h1>
-        <CheckoutForm cart={cart} cities={cities} vatPercent={vatPercent} />
+        <CheckoutForm
+          cart={cart}
+          cities={cities}
+          vatPercent={vatPercent}
+          pendingMethods={pendingMethods}
+        />
       </div>
     </div>
   );

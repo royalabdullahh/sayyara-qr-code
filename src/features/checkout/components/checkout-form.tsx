@@ -10,6 +10,7 @@ import { formatPrice } from '@/lib/utils/money';
 import { isValidSaudiMobile } from '@/lib/utils/phone';
 import { cn } from '@/lib/utils/cn';
 import type { Cart } from '@/features/cart/cart-store';
+import { METHOD_LABELS, type PaymentMethod } from '@/features/payments/methods';
 
 type Quote = {
   feeHalalas: number;
@@ -24,11 +25,17 @@ export function CheckoutForm({
   cart,
   cities,
   vatPercent,
+  pendingMethods = [],
 }: {
   cart: Cart;
   /** Cities the courier serves, from shipping_zones. */
   cities: { value: string; label: string }[];
   vatPercent: number;
+  /**
+   * Methods switched on in the admin that have no provider behind them
+   * yet. Shown greyed out, never selectable.
+   */
+  pendingMethods?: PaymentMethod[];
 }) {
   const t = useTranslations('checkout');
   const tc = useTranslations('cart');
@@ -313,6 +320,40 @@ export function CheckoutForm({
               <span className="mt-0.5 block text-[13px] text-ink-muted">{t('codBody')}</span>
             </span>
           </label>
+
+          {/*
+           * Methods that are prepared but have no provider behind them.
+           *
+           * Shown greyed rather than hidden: the client wants to see the
+           * shape of the finished checkout, and a visitor learns that
+           * online payment is coming. They cannot be selected, so nobody
+           * can start an order we could not take money for.
+           */}
+          {pendingMethods.length > 0 ? (
+            <div className="mt-3 space-y-2">
+              {pendingMethods.map((m) => (
+                <div
+                  key={m}
+                  className="flex items-center gap-3 rounded-[14px] border border-dashed border-line bg-surface/50 p-4 opacity-70"
+                >
+                  <input
+                    type="radio"
+                    name="payment"
+                    value={m}
+                    disabled
+                    className="size-4"
+                    aria-label={METHOD_LABELS[m][locale]}
+                  />
+                  <span className="flex-1 text-[15px] font-semibold text-ink-muted">
+                    {METHOD_LABELS[m][locale]}
+                  </span>
+                  <span className="rounded-full bg-surface-2 px-2.5 py-1 text-[12px] font-semibold text-ink-muted">
+                    {locale === 'ar' ? 'قريبًا' : 'Coming soon'}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : null}
         </fieldset>
       </div>
 

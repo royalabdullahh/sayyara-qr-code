@@ -234,9 +234,15 @@ export const getSettings = cache(async (): Promise<Record<string, unknown>> => {
 
 /** Section order and visibility for a page, from page_sections. */
 export const getPageSections = cache(async (page = 'home') => {
+  /*
+   * Products sit high on purpose: someone who already wants a tag should
+   * not have to scroll past four explainer sections to buy one. The real
+   * order comes from page_sections, which staff can change; this is only
+   * the fallback when the database is unreachable.
+   */
   const DEFAULT_HOME = [
-    'hero', 'trust_bar', 'how_it_works', 'live_demo', 'situations', 'privacy',
-    'products', 'packs', 'dashboard_preview', 'reviews', 'bulk', 'faq', 'final_cta',
+    'hero', 'trust_bar', 'products', 'how_it_works', 'live_demo', 'packs',
+    'situations', 'privacy', 'dashboard_preview', 'reviews', 'bulk', 'faq', 'final_cta',
   ];
   if (!hasSupabase()) return DEFAULT_HOME;
   try {
