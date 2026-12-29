@@ -11,7 +11,10 @@ export async function PrivacyBlock() {
   const points = ['point1', 'point2', 'point3', 'point4'] as const;
 
   return (
-    <section id="privacy" className="section relative overflow-hidden bg-navy-950 text-white">
+    <section
+      id="privacy"
+      className="section fade-down relative overflow-hidden bg-navy-950 text-white"
+    >
       {/* Deep gradient ground with two coloured blooms */}
       <div
         aria-hidden

@@ -58,15 +58,19 @@ export function LiveDemo({
   const alertText = picked ? messages[picked]?.[locale] : null;
 
   return (
-    <section id="demo" className="section relative overflow-hidden bg-navy-950 text-white">
+    <section
+      id="demo"
+      className="section fade-down relative overflow-hidden bg-navy-950 text-white"
+    >
       <div
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(100%_80%_at_50%_0%,#16304f_0%,#0a1728_50%,#060f1d_100%)]"
       />
       <div
         aria-hidden
-        className="absolute start-1/2 top-1/3 size-[36rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgb(245_212_88_/_0.10),transparent_65%)] blur-3xl"
+        className="absolute start-1/2 top-1/3 size-[36rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgb(245_212_88_/_0.10),transparent_65%)] blur-3xl motion-safe:animate-[breathe_7s_ease-in-out_infinite]"
       />
+
       <div className="container-site relative">
         <div className="mb-12 text-center md:mb-16">
           <span className="glass-dark inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12px] font-bold uppercase tracking-[0.16em] text-gold-400">
@@ -147,9 +151,52 @@ export function LiveDemo({
           <PhoneFrame label={t('ownerLabel')} tone="dark">
             <div className="flex h-full flex-col gap-3 p-4">
               {stage === 'idle' ? (
-                <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-                  <BellRing className="size-9 text-white/35" aria-hidden />
-                  <p className="text-[13px] text-white/70">{t('subtitle')}</p>
+                /*
+                 * A waiting lock screen rather than an empty box.
+                 *
+                 * PhoneFrame holds a 380px minimum, so an idle phone with a
+                 * single icon in it read as a large void on a narrow screen.
+                 * This fills the space with something that looks like the
+                 * thing it is about to become.
+                 */
+                <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
+                  <span className="relative grid size-16 place-items-center">
+                    {/* Two rings pulsing outwards: the clearest "waiting"
+                        there is, and it costs one element each. */}
+                    <span
+                      aria-hidden
+                      className="absolute inset-0 rounded-full border border-gold-500/30 motion-safe:animate-[pulse-ring_2.4s_ease-out_infinite]"
+                    />
+                    <span
+                      aria-hidden
+                      className="absolute inset-0 rounded-full border border-gold-500/20 motion-safe:animate-[pulse-ring_2.4s_ease-out_infinite_800ms]"
+                    />
+                    <span className="grid size-12 place-items-center rounded-full bg-white/10">
+                      <BellRing className="size-6 text-gold-500" aria-hidden />
+                    </span>
+                  </span>
+
+                  <p className="max-w-[16rem] text-[13px] leading-relaxed text-white/70">
+                    {t('subtitle')}
+                  </p>
+
+                  {/* Placeholder rows, so the panel has the shape of an
+                      inbox before anything arrives. */}
+                  <div aria-hidden className="w-full space-y-2 px-1 pt-1">
+                    {[0, 1, 2].map((i) => (
+                      <div
+                        key={i}
+                        className="flex items-center gap-2.5 rounded-[14px] border border-white/5 bg-white/[0.03] p-2.5"
+                        style={{ opacity: 1 - i * 0.28 }}
+                      >
+                        <span className="size-7 shrink-0 rounded-full bg-white/10" />
+                        <span className="flex-1 space-y-1.5">
+                          <span className="block h-2 w-2/3 rounded-full bg-white/10" />
+                          <span className="block h-2 w-1/3 rounded-full bg-white/[0.07]" />
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ) : (
                 <>

@@ -5,6 +5,7 @@ import { Section, SectionHeader } from '@/components/ui/section';
 import { Button } from '@/components/ui/button';
 import { ProductCard } from '@/features/shop/components/product-card';
 import { EmptyState } from '@/components/ui/states';
+import { Reveal, RevealStagger } from '@/components/ui/reveal';
 import { getProducts } from '@/lib/data/catalogue';
 
 /** The four single tags. Packs get their own section below. */
@@ -24,19 +25,19 @@ export async function Products() {
 
       {singles.length ? (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <RevealStagger className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {singles.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
-          </div>
-          <div className="mt-10 text-center">
+          </RevealStagger>
+          <Reveal className="mt-10 text-center">
             <Button asChild variant="outline" size="lg">
               <Link href="/shop">
                 <span>{t('viewAll')}</span>
                 <ArrowRight className="flip-rtl size-5" aria-hidden />
               </Link>
             </Button>
-          </div>
+          </Reveal>
         </>
       ) : (
         <EmptyState title={t('empty')} />

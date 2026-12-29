@@ -25,6 +25,7 @@ export function Header() {
   const pathname = usePathname();
   const [openAt, setOpenAt] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
 
   // The menu is open only while we are still on the page it was opened
   // from, so navigating closes it without an effect.
@@ -56,16 +57,49 @@ export function Header() {
     };
   }, [pathname]);
 
+  /*
+   * Two things are tracked, not one.
+   *
+   * `scrolled` decides whether the bar has a background at all. `pastHero`
+   * decides whether that background is dark or light — measured against the
+   * hero's real height, because "is this the homepage" is not the same
+   * question as "is the bar still over something dark", and using it meant
+   * the dark bar stayed all the way down a light page.
+   */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const hero = document.querySelector('[data-dark-hero]');
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      // 72px is the bar's own height: it leaves the hero that much early.
+      setPastHero(hero ? y > hero.getBoundingClientRect().height - 72 : true);
+    };
+
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [pathname]);
 
   // Transparent with white type over the hero; frosted with navy type
   // once the page scrolls.
   const overDark = onDarkHero && !scrolled && !open;
+
+  /** Over the hero, whether transparent or frosted. */
+  const overHero = onDarkHero && !pastHero && !open;
+
+  /*
+   * Whether the bar's own contents must be light.
+   *
+   * True both when the bar is transparent over the hero and when it is dark
+   * glass over it. Everything inside keys off this rather than overDark, or
+   * navy text would land on a navy bar once the page is scrolled.
+   */
+  const lightOnBar = overHero;
 
   return (
     <>
@@ -79,14 +113,22 @@ export function Header() {
       <header
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-[var(--ease-out-soft)]',
+          /*
+           * Three states, not two: transparent on the hero, dark glass once
+           * scrolled while still over it, light glass everywhere else. The
+           * old middle state tinted with the page colour, which read as a
+           * grey wash sitting on top of the dark sections.
+           */
           overDark
             ? 'bg-transparent'
-            : 'border-b border-line/60 bg-[color-mix(in_oklab,var(--color-page)_80%,transparent)] backdrop-blur-xl',
+            : overHero
+              ? 'glass-bar-dark border-b border-white/10'
+              : 'glass-bar',
         )}
       >
         <div className="container-site flex h-[72px] items-center gap-4 md:h-20">
           <Link href="/" aria-label="SAYYARAQR" className="shrink-0">
-            <Logo tone={overDark ? 'white' : 'navy'} />
+            <Logo tone={lightOnBar ? 'white' : 'navy'} />
           </Link>
 
           <nav aria-label="Main" className="mx-auto hidden items-center gap-0.5 lg:flex">
@@ -96,7 +138,7 @@ export function Header() {
                 href={item.href}
                 className={cn(
                   'flex h-11 items-center rounded-full px-3.5 text-[15px] font-semibold transition-colors duration-200',
-                  overDark
+                  lightOnBar
                     ? 'text-white/85 hover:bg-white/10 hover:text-white'
                     : 'text-navy-800 hover:bg-surface hover:text-navy-900',
                 )}
@@ -110,14 +152,14 @@ export function Header() {
             <div
               className={cn(
                 'hidden items-center overflow-hidden rounded-full border text-sm font-semibold transition-colors sm:flex',
-                overDark ? 'border-white/25' : 'border-line',
+                lightOnBar ? 'border-white/25' : 'border-line',
               )}
             >
               <LanguageSwitch
                 label={t('switchTo')}
                 className={cn(
                   'flex h-11 items-center px-3.5 transition-colors',
-                  overDark ? 'text-white/90 hover:bg-white/10' : 'text-navy-800 hover:bg-surface',
+                  lightOnBar ? 'text-white/90 hover:bg-white/10' : 'text-navy-800 hover:bg-surface',
                 )}
               />
             </div>
@@ -127,7 +169,7 @@ export function Header() {
               aria-label={`${t('cart')}${cartCount ? ` (${cartCount})` : ''}`}
               className={cn(
                 'relative grid size-11 place-items-center rounded-full transition-colors',
-                overDark ? 'text-white hover:bg-white/10' : 'text-navy-800 hover:bg-surface',
+                lightOnBar ? 'text-white hover:bg-white/10' : 'text-navy-800 hover:bg-surface',
               )}
             >
               <ShoppingBag className="size-5" aria-hidden />
@@ -152,7 +194,7 @@ export function Header() {
               aria-expanded={open}
               className={cn(
                 'grid size-11 place-items-center rounded-full transition-colors lg:hidden',
-                overDark ? 'text-white hover:bg-white/10' : 'text-navy-900 hover:bg-surface',
+                lightOnBar ? 'text-white hover:bg-white/10' : 'text-navy-900 hover:bg-surface',
               )}
             >
               {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}

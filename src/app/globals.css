@@ -59,6 +59,8 @@
   --animate-draw: draw 1.6s var(--ease-out-soft) forwards;
   --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
   --animate-shimmer: shimmer 2.6s linear infinite;
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-breathe: breathe 7s ease-in-out infinite;
 }
 
 @keyframes float {
@@ -80,6 +82,25 @@
 @keyframes shimmer {
   from { background-position: 200% 0; }
   to { background-position: -200% 0; }
+}
+/* A gradient that drifts, for headline accents and borders. */
+@keyframes drift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+/* A soft bloom that breathes behind a focal element. */
+@keyframes breathe {
+  0%, 100% { opacity: .55; transform: scale(1); }
+  50% { opacity: .9; transform: scale(1.08); }
+}
+/* Counts a number up without JavaScript, on browsers that support it. */
+@property --tally {
+  syntax: '<integer>';
+  initial-value: 0;
+  inherits: false;
+}
+@keyframes tally-up {
+  to { --tally: var(--tally-to); }
 }
 
 /* ------------------------------------------------------------------ */
@@ -190,19 +211,53 @@
 
 /* Frosted panel over a light background. */
 @utility glass {
-  background: color-mix(in oklab, white 72%, transparent);
-  backdrop-filter: blur(18px) saturate(1.3);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  border: 1px solid color-mix(in oklab, white 70%, var(--color-line));
-  box-shadow: var(--shadow-soft);
+  background: color-mix(in oklab, white 62%, transparent);
+  /* -webkit- first: written the other way the compiler collapses the pair
+     and keeps only the prefixed one, which Chrome ignores. */
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid color-mix(in oklab, white 75%, var(--color-line));
+  box-shadow:
+    var(--shadow-soft),
+    inset 0 1px 0 color-mix(in oklab, white 70%, transparent);
+}
+
+/*
+ * A bar that floats over whatever it is above — dark hero or light page.
+ *
+ * Tinted with the ink colour rather than the page colour, so it reads as
+ * frosted glass on both instead of a grey wash on dark sections. Falls back
+ * to a near-opaque panel where backdrop-filter is unsupported, because a
+ * see-through bar with no blur is unreadable.
+ */
+@utility glass-bar {
+  background: color-mix(in oklab, var(--color-page) 86%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-line) 70%, transparent);
+
+  @supports (backdrop-filter: blur(1px)) {
+    background: color-mix(in oklab, var(--color-page) 64%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+  }
 }
 
 /* Frosted panel over navy. */
 @utility glass-dark {
   background: color-mix(in oklab, white 9%, transparent);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
   border: 1px solid color-mix(in oklab, white 16%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, white 14%, transparent);
+}
+
+/* The dark bar over the hero: the same idea as glass-bar, inverted. */
+@utility glass-bar-dark {
+  background: color-mix(in oklab, var(--color-navy-950) 30%, transparent);
+  @supports (backdrop-filter: blur(1px)) {
+    background: color-mix(in oklab, var(--color-navy-950) 18%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+  }
 }
 
 /* A hairline gradient border, drawn with two layers so the fill stays flat. */
@@ -313,5 +368,178 @@
   @media (prefers-reduced-motion: reduce) {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/*
+ * Reveal, with a stagger.
+ *
+ * Children come in one after another. The delay is a custom property so a
+ * component can set it per item without a class for every number.
+ */
+@utility reveal-stagger {
+  & > * {
+    transition:
+      opacity 0.65s var(--ease-out-soft),
+      transform 0.65s var(--ease-out-soft);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  &[data-reveal='armed'] > * {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  &[data-reveal='shown'] > * {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & > * {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* A reveal that scales in rather than rising. For cards and images. */
+@utility reveal-pop {
+  transition:
+    opacity 0.6s var(--ease-out-soft),
+    transform 0.6s var(--ease-spring);
+  &[data-reveal='armed'] {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  &[data-reveal='shown'] {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* A card that lifts towards the pointer. Pointer devices only. */
+@utility lift {
+  transition:
+    transform 0.25s var(--ease-out-soft),
+    box-shadow 0.25s var(--ease-out-soft),
+    border-color 0.25s var(--ease-out-soft);
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+    }
+  }
+}
+
+/* A headline accent whose gradient drifts. */
+@utility text-drift {
+  background-image: linear-gradient(
+    110deg,
+    var(--color-gold-500),
+    var(--color-gold-300) 30%,
+    var(--color-teal) 55%,
+    var(--color-gold-500) 85%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-drift);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-position: 0% 50%;
+  }
+}
+
+/* A bloom that breathes behind a focal element. Decorative only. */
+@utility bloom {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  pointer-events: none;
+  animation: var(--animate-breathe);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/*
+ * The join between a dark section and the light page.
+ *
+ * Put on a dark section, it fades its bottom edge into the page colour, so
+ * the two meet in a gradient rather than on a hard line that reads as a
+ * dead band. `fade-up` does the same at the top edge.
+ */
+@utility fade-down {
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 10rem;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in oklab, var(--color-page) 55%, transparent) 70%,
+      var(--color-page)
+    );
+  }
+}
+
+@utility fade-up {
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 8rem;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(
+      to top,
+      transparent,
+      color-mix(in oklab, var(--color-page) 55%, transparent) 70%,
+      var(--color-page)
+    );
+  }
+}
+
+/* A border that is a moving gradient rather than a flat line. */
+@utility ring-live {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      120deg,
+      color-mix(in oklab, var(--color-gold-500) 80%, transparent),
+      color-mix(in oklab, var(--color-teal) 60%, transparent) 45%,
+      color-mix(in oklab, var(--color-navy-500) 70%, transparent) 75%,
+      color-mix(in oklab, var(--color-gold-500) 80%, transparent)
+    );
+    background-size: 220% auto;
+    animation: var(--animate-drift);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::before { animation: none; }
   }
 }

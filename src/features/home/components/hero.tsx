@@ -12,7 +12,11 @@ export async function Hero() {
   const locale = (await getLocale()) as 'ar' | 'en';
 
   return (
-    <section className="relative isolate overflow-hidden bg-navy-950 text-white">
+    <section
+      /* The header measures this to know when it has left the dark area. */
+      data-dark-hero
+      className="relative isolate overflow-hidden bg-navy-950 text-white"
+    >
       {/* Layered night sky: a cool wash, a warm horizon, and a gold bloom
           behind the car so the subject separates from the background. */}
       <div
