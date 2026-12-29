@@ -38,7 +38,20 @@ export async function Hero() {
       />
       {/* Traffic on little roads, between the wash and the skyline, so the
           city reads as alive rather than as a flat backdrop. */}
-      <RoadTraffic className="pointer-events-none absolute inset-0 h-full w-full opacity-80" />
+      <RoadTraffic className="pointer-events-none absolute inset-0 h-full w-full" />
+
+      {/*
+       * A scrim over the roads, heaviest where the headline sits.
+       *
+       * The network has to be clearly visible — it is the point — but text
+       * on top of dashed asphalt is unreadable, and contrast is not
+       * negotiable. This dims it behind the copy and leaves it bright on
+       * the far side.
+       */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgb(7_15_29_/_0.88)_0%,rgb(7_15_29_/_0.72)_38%,rgb(7_15_29_/_0.25)_70%,transparent_100%)] rtl:bg-[linear-gradient(to_left,rgb(7_15_29_/_0.88)_0%,rgb(7_15_29_/_0.72)_38%,rgb(7_15_29_/_0.25)_70%,transparent_100%)]"
+      />
 
       <Skyline className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] w-full text-navy-950/80" />
 
