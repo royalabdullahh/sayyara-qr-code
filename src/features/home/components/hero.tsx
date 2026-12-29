@@ -64,12 +64,20 @@ export async function Hero() {
             style={{ animationDelay: '240ms' }}
             className="mt-9 flex animate-[rise_0.7s_var(--ease-out-soft)_both] flex-wrap items-center gap-x-5 gap-y-3"
           >
-            <Button asChild size="lg" className="shadow-[var(--shadow-gold)]">
+            {/* A halo that breathes behind the main action, so the eye
+                lands on it before anything else on the hero. */}
+            <span className="relative inline-flex">
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -inset-2 rounded-full bg-gold-500/30 blur-xl motion-safe:animate-[breathe_5s_ease-in-out_infinite]"
+              />
+            <Button asChild size="lg" className="relative shadow-[var(--shadow-gold)]">
               <Link href="/shop">
                 <span>{t('primaryCta')}</span>
                 <ArrowRight className="flip-rtl size-5" aria-hidden />
               </Link>
             </Button>
+            </span>
 
             <Link
               href="/demo"
