@@ -64,7 +64,7 @@ export async function Hero() {
       </div>
 
       {/* Traffic, kept faint on a light ground so it reads as texture. */}
-      <RoadTraffic className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]" />
+      <RoadTraffic className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.85]" />
 
       <div className="container-site relative grid items-center gap-10 pb-16 pt-32 md:pb-20 md:pt-40 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pb-24 lg:pt-44">
         {/* Copy */}
@@ -169,54 +169,66 @@ function CarPanel({ locale, alt }: { locale: 'ar' | 'en'; alt: string }) {
   const ar = locale === 'ar';
 
   return (
-    <div className="relative mx-auto w-full max-w-[32rem]">
-      <div className="ring-gradient relative overflow-hidden rounded-[28px] shadow-[var(--shadow-float)]">
+    <div className="relative mx-auto w-full max-w-[34rem]">
+      {/* A soft pool under the car, so it is standing rather than floating. */}
+      <div
+        aria-hidden
+        className="absolute inset-x-[12%] bottom-[8%] h-10 rounded-[50%] bg-navy-900/20 blur-2xl"
+      />
+
+      {/*
+       * The car, tilted so its bonnet turns towards the headline.
+       *
+       * The photo is cut out, and its windscreen glass came away with the
+       * background — which is what lets the tag sit BEHIND the car and
+       * read as being inside the screen rather than stuck on top of it.
+       */}
+      {/*
+       * The car, tilted so its bonnet turns towards the headline.
+       *
+       * The photo is cut out and its windscreen glass came away with the
+       * background, so a tag placed behind the car shows THROUGH the
+       * glass rather than sitting on top of it.
+       *
+       * The image comes first and the tag second: the wrapper takes its
+       * height from the image, and an absolutely-positioned child placed
+       * before it would resolve against a box that has no height yet.
+       */}
+      <div className="relative rotate-[-6deg] rtl:rotate-[6deg]">
         <Image
-          src="/hero/car.png"
+          src="/hero/car-tag.png"
           alt={alt}
-          width={500}
-          height={750}
+          width={377}
+          height={247}
           priority
-          sizes="(max-width: 1024px) 90vw, 32rem"
-          className="h-[26rem] w-full object-cover object-center md:h-[32rem]"
+          sizes="(max-width: 1024px) 85vw, 34rem"
+          // h-auto, or the width-only class keeps the intrinsic height and
+          // the image is stretched past its aspect ratio.
+          className="h-auto w-full drop-shadow-[0_30px_50px_rgb(11_26_46_/_0.28)]"
         />
 
-        {/* Ties the photo's own dark corners into the light page. */}
+        {/* The tag, in the windscreen. Behind the car in the stack. */}
         <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(11_26_46_/_0.55),transparent_42%)]"
-        />
-
-        {/*
-         * The tag on the windscreen.
-         *
-         * Placed over the glass, with a leader line down to it, so it
-         * reads as a sticker on this car rather than a badge on the photo.
-         */}
-        <div className="absolute start-[40%] top-[30%] w-[4.5rem] md:w-[5.25rem]">
-          <div className="rotate-[-7deg] rounded-[10px] bg-white/95 p-2 shadow-[0_14px_34px_-10px_rgb(0_0_0_/_0.65)] ring-1 ring-white/60">
-            <span className="mb-1 block text-center text-[7px] font-extrabold tracking-[0.1em] text-navy-900">
-              SAYYARA<span className="text-gold-600">QR</span>
-            </span>
-            <TagQr className="w-full" />
-            <span className="mt-1 block text-center text-[6px] font-bold uppercase tracking-[0.08em] text-ink-muted">
-              {ar ? 'امسح للتواصل' : 'Scan to contact'}
-            </span>
-          </div>
-        </div>
-
-        {/* The model chip, as in the reference. */}
-        <div className="glass absolute bottom-5 start-5 flex items-center gap-3 rounded-[14px] px-4 py-3">
-          <span>
-            <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-ink-muted">
-              {ar ? 'ملصق السيارة' : 'Car tag'}
-            </span>
-            <span className="mt-0.5 block text-[15px] font-bold text-navy-900">
-              {ar ? 'جاهز خلال دقيقة' : 'Ready in a minute'}
-            </span>
+          className="absolute start-[37%] top-[9%] -z-10 w-[13%] rotate-[4deg] rounded-[4px] bg-white p-[2px] shadow-[0_4px_12px_-4px_rgb(11_26_46_/_0.5)]"
+        >
+          <span className="block text-center text-[5px] font-extrabold leading-tight tracking-[0.06em] text-navy-900">
+            SAYYARA<span className="text-gold-600">QR</span>
           </span>
-          <ArrowRight className="flip-rtl size-4 text-navy-700" aria-hidden />
+          <TagQr className="mt-[2px] w-full" />
         </div>
+      </div>
+
+      {/* The chip, as in the reference. */}
+      <div className="glass absolute bottom-[4%] end-0 flex items-center gap-3 rounded-[14px] px-4 py-3">
+        <span>
+          <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-ink-muted">
+            {ar ? 'ملصق السيارة' : 'Car tag'}
+          </span>
+          <span className="mt-0.5 block text-[15px] font-bold text-navy-900">
+            {ar ? 'جاهز خلال دقيقة' : 'Ready in a minute'}
+          </span>
+        </span>
+        <ArrowRight className="flip-rtl size-4 text-navy-700" aria-hidden />
       </div>
     </div>
   );

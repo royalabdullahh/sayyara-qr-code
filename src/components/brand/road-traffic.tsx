@@ -84,18 +84,21 @@ export function RoadTraffic({ className }: { className?: string }) {
       <g mask="url(#rt-mask)">
         {ROADS.map((r) => (
           <g key={r.id}>
-            {/* Asphalt: a wide stroke, with a darker edge under it so the
-                road has a kerb rather than floating. */}
-            <use href={`#${r.id}`} stroke="#0a1526" strokeWidth="30" strokeLinecap="round" />
-            <use href={`#${r.id}`} stroke="#8e97a8" strokeWidth="24" strokeLinecap="round" opacity=".30" />
+            {/*
+             * Asphalt in a soft blue rather than grey, so it belongs to
+             * the palette instead of reading as a neutral smudge. The
+             * kerb underneath is a deeper shade of the same blue.
+             */}
+            <use href={`#${r.id}`} stroke="#2f5d96" strokeWidth="30" strokeLinecap="round" opacity=".16" />
+            <use href={`#${r.id}`} stroke="#4a7cb8" strokeWidth="24" strokeLinecap="round" opacity=".18" />
             {/* The dashed centre line, crawling. */}
             <use
               href={`#${r.id}`}
-              stroke="#e8eefb"
+              stroke="#2f5d96"
               strokeWidth="2.5"
               strokeDasharray="16 22"
               strokeLinecap="round"
-              opacity=".55"
+              opacity=".40"
               className="road-dashes"
             />
           </g>
@@ -135,59 +138,103 @@ function Vehicle({ kind }: { kind: 'car' | 'taxi' | 'van' | 'bike' }) {
 
 function Car() {
   return (
-    <g transform="translate(-19 -10)">
-      <rect x="0" y="6" width="38" height="13" rx="5" fill="#59c9a5" />
-      <path d="M8 6 L13 -1 H27 L32 6 Z" fill="#7fd9bc" />
-      <rect x="14" y="0.5" width="12" height="5" rx="1.5" fill="#eaf4f1" />
-      <circle cx="10" cy="19" r="3.4" fill="#111c2e" />
-      <circle cx="28" cy="19" r="3.4" fill="#111c2e" />
-      <rect x="34" y="10" width="4" height="3" rx="1.5" fill="#fde9a8" />
+    <g transform="translate(-21 -11)">
+      {/* Shadow on the road, so it sits in the scene. */}
+      <ellipse cx="21" cy="21" rx="19" ry="3" fill="#0b1a2e" opacity=".14" />
+      {/* Lower body */}
+      <path
+        d="M1 13 Q1 8 6 7.5 L13 7 L17 1.5 Q18 0 20 0 H28 Q30 0 31 1.5 L35 7 L39 8 Q42 8.5 42 13 V17 Q42 19 40 19 H3 Q1 19 1 17 Z"
+        fill="#59c9a5"
+      />
+      {/* Cabin glass */}
+      <path d="M14 7 L17.5 2.5 H28 L31 7 Z" fill="#dff5ee" opacity=".92" />
+      <path d="M21.5 2.5 V7" stroke="#59c9a5" strokeWidth=".7" />
+      {/* Side crease, which is what makes a flat shape read as a car. */}
+      <path d="M3 12.5 H40" stroke="#3faa88" strokeWidth=".8" opacity=".7" />
+      {/* Wheels with hubs */}
+      <circle cx="11" cy="19" r="3.8" fill="#16243a" />
+      <circle cx="11" cy="19" r="1.5" fill="#9fb4cc" />
+      <circle cx="32" cy="19" r="3.8" fill="#16243a" />
+      <circle cx="32" cy="19" r="1.5" fill="#9fb4cc" />
+      {/* Lamps */}
+      <rect x="39.5" y="10.5" width="3" height="2.6" rx="1.3" fill="#fff3c4" />
+      <rect x="0.6" y="10.5" width="2.4" height="2.4" rx="1.2" fill="#e8705f" />
     </g>
   );
 }
 
 function Taxi() {
   return (
-    <g transform="translate(-19 -11)">
-      <rect x="0" y="7" width="38" height="13" rx="5" fill="#f5d458" />
-      <path d="M8 7 L13 0 H27 L32 7 Z" fill="#fae08a" />
-      <rect x="14" y="1.5" width="12" height="5" rx="1.5" fill="#fffaf0" />
-      {/* The roof sign: what makes it read as a taxi at this size. */}
-      <rect x="15" y="-3.5" width="9" height="4" rx="1.5" fill="#0b1a2e" />
-      <circle cx="10" cy="20" r="3.4" fill="#111c2e" />
-      <circle cx="28" cy="20" r="3.4" fill="#111c2e" />
-      <rect x="34" y="11" width="4" height="3" rx="1.5" fill="#fff6d9" />
+    <g transform="translate(-21 -13)">
+      <ellipse cx="21" cy="23" rx="19" ry="3" fill="#0b1a2e" opacity=".14" />
+      <path
+        d="M1 15 Q1 10 6 9.5 L13 9 L17 3.5 Q18 2 20 2 H28 Q30 2 31 3.5 L35 9 L39 9.5 Q42 10 42 15 V19 Q42 21 40 21 H3 Q1 21 1 19 Z"
+        fill="#f5d458"
+      />
+      <path d="M14 9 L17.5 4.5 H28 L31 9 Z" fill="#fffaf0" opacity=".95" />
+      <path d="M21.5 4.5 V9" stroke="#f5d458" strokeWidth=".7" />
+      {/* Roof sign and chequer band: what says "taxi" at this size. */}
+      <rect x="17" y="-0.5" width="9" height="3.4" rx="1.4" fill="#0b1a2e" />
+      <g fill="#0b1a2e" opacity=".85">
+        <rect x="6" y="13" width="2.6" height="2" />
+        <rect x="11.2" y="13" width="2.6" height="2" />
+        <rect x="16.4" y="13" width="2.6" height="2" />
+        <rect x="21.6" y="13" width="2.6" height="2" />
+        <rect x="26.8" y="13" width="2.6" height="2" />
+        <rect x="32" y="13" width="2.6" height="2" />
+      </g>
+      <circle cx="11" cy="21" r="3.8" fill="#16243a" />
+      <circle cx="11" cy="21" r="1.5" fill="#9fb4cc" />
+      <circle cx="32" cy="21" r="3.8" fill="#16243a" />
+      <circle cx="32" cy="21" r="1.5" fill="#9fb4cc" />
+      <rect x="39.5" y="12.5" width="3" height="2.6" rx="1.3" fill="#fff8de" />
     </g>
   );
 }
 
 function Van() {
   return (
-    <g transform="translate(-23 -11)">
-      <rect x="0" y="0" width="30" height="19" rx="4" fill="#d9734a" />
-      <path d="M30 6 H38 L44 12 V19 H30 Z" fill="#e58a63" />
-      <rect x="32" y="7.5" width="7" height="5" rx="1.5" fill="#fdf1ea" />
-      <rect x="3" y="3" width="24" height="3" rx="1.5" fill="#fdf1ea" opacity=".55" />
-      <circle cx="10" cy="19.5" r="3.6" fill="#111c2e" />
-      <circle cx="36" cy="19.5" r="3.6" fill="#111c2e" />
+    <g transform="translate(-25 -12)">
+      <ellipse cx="25" cy="23" rx="22" ry="3" fill="#0b1a2e" opacity=".14" />
+      {/* Box body */}
+      <rect x="1" y="2" width="31" height="19" rx="3" fill="#d9734a" />
+      {/* Cab */}
+      <path d="M32 8 H40 Q42 8 43 9.5 L46 14 Q47 15 47 17 V21 H32 Z" fill="#e58a63" />
+      <path d="M33.5 9.5 H39.5 L43 14 H33.5 Z" fill="#fdeee6" opacity=".92" />
+      {/* A band across the box, where a livery would go. */}
+      <rect x="3" y="7" width="27" height="3.4" rx="1.7" fill="#fdf1ea" opacity=".6" />
+      <rect x="3" y="12.5" width="18" height="2.2" rx="1.1" fill="#fdf1ea" opacity=".35" />
+      <circle cx="11" cy="21" r="4" fill="#16243a" />
+      <circle cx="11" cy="21" r="1.6" fill="#9fb4cc" />
+      <circle cx="39" cy="21" r="4" fill="#16243a" />
+      <circle cx="39" cy="21" r="1.6" fill="#9fb4cc" />
+      <rect x="44.6" y="15" width="2.6" height="2.4" rx="1.2" fill="#fff3c4" />
     </g>
   );
 }
 
 function Bike() {
   return (
-    <g transform="translate(-13 -8)">
-      <circle cx="5" cy="13" r="4.6" stroke="#4a7cb8" strokeWidth="2" fill="none" />
-      <circle cx="22" cy="13" r="4.6" stroke="#4a7cb8" strokeWidth="2" fill="none" />
+    <g transform="translate(-15 -10)">
+      <ellipse cx="15" cy="19" rx="12" ry="2.2" fill="#0b1a2e" opacity=".12" />
+      {/* Wheels */}
+      <circle cx="5.5" cy="15" r="4.8" stroke="#4a7cb8" strokeWidth="1.8" fill="none" />
+      <circle cx="24.5" cy="15" r="4.8" stroke="#4a7cb8" strokeWidth="1.8" fill="none" />
+      <circle cx="5.5" cy="15" r="1.2" fill="#4a7cb8" />
+      <circle cx="24.5" cy="15" r="1.2" fill="#4a7cb8" />
+      {/* Frame, fairing and bars */}
       <path
-        d="M5 13 L12 6 H17 L22 13 M12 6 L15.5 13"
+        d="M5.5 15 L12 8 H18 L24.5 15 M12 8 L16 15 M18 8 L21 4.5"
         stroke="#4a7cb8"
-        strokeWidth="2"
+        strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
         fill="none"
       />
-      <circle cx="14.5" cy="2.5" r="2.8" fill="#4a7cb8" />
+      <path d="M17 7 Q22 6 23 10 L20 11 Z" fill="#4a7cb8" opacity=".55" />
+      {/* Rider */}
+      <circle cx="14.5" cy="3" r="2.9" fill="#1a3154" />
+      <path d="M14.5 6 Q13 9 15 11" stroke="#1a3154" strokeWidth="2.2" strokeLinecap="round" fill="none" />
     </g>
   );
 }
