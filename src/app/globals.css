@@ -616,6 +616,40 @@
   }
 }
 
+/*
+ * The hero's dot field.
+ *
+ * A grid of small dots that fades out across the panel, as on the
+ * reference. Two layers at different scales so it reads as depth rather
+ * than as wallpaper, and masked so it never ends on a hard edge.
+ */
+@utility dot-field {
+  background-image:
+    radial-gradient(circle at center, color-mix(in oklab, var(--color-navy-500) 34%, transparent) 1px, transparent 1.2px),
+    radial-gradient(circle at center, color-mix(in oklab, var(--color-navy-500) 18%, transparent) 1px, transparent 1.2px);
+  background-size:
+    18px 18px,
+    34px 34px;
+  background-position:
+    0 0,
+    9px 9px;
+}
+
+/*
+ * The diagonal sweep behind the car.
+ *
+ * clip-path rather than a rotated box: a rotated element needs an
+ * overflow guard and still bleeds at some widths. The shape mirrors
+ * itself in Arabic, so the sweep always runs from the headline outwards.
+ */
+@utility sweep {
+  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+
+  &:dir(rtl) {
+    clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%);
+  }
+}
+
 /* A border that is a moving gradient rather than a flat line. */
 @utility ring-live {
   position: relative;
