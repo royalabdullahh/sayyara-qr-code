@@ -7,6 +7,20 @@ import { getFaqs } from '@/lib/data/catalogue';
 
 export const revalidate = 300;
 
+/**
+ * Category names.
+ *
+ * faqs.category holds a fixed key, not display text, so printing it put
+ * "GENERAL" and "PRODUCT" in English at the top of the Arabic page. An
+ * unknown key falls back to the key itself rather than disappearing.
+ */
+const CATEGORY: Record<string, { ar: string; en: string }> = {
+  general: { ar: 'عام', en: 'General' },
+  product: { ar: 'المنتج', en: 'Product' },
+  orders: { ar: 'الطلبات والشحن', en: 'Orders and delivery' },
+  privacy: { ar: 'الخصوصية', en: 'Privacy' },
+};
+
 export async function generateMetadata({
   params,
 }: {
@@ -43,8 +57,8 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
           {Object.entries(groups).map(([category, items]) => (
             <section key={category}>
               {Object.keys(groups).length > 1 ? (
-                <h2 className="mb-3 text-[15px] font-bold uppercase tracking-wide text-ink-muted">
-                  {category}
+                <h2 className="mb-3 text-[15px] font-bold text-navy-800">
+                  {CATEGORY[category]?.[l] ?? category}
                 </h2>
               ) : null}
               <Accordion
