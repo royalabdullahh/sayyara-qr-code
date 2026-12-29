@@ -4,11 +4,17 @@ import { QrCode, MessageCircle, BellRing, CheckCircle2, type LucideIcon } from '
 import { useScrollProgress, useReveal } from '@/hooks/use-reveal';
 import { cn } from '@/lib/utils/cn';
 
+/*
+ * Each step has its own tint, strong enough to tell the cards apart.
+ *
+ * They used to end in `to-white/80`, which washed the colour straight out
+ * and left four near-identical pale cards.
+ */
 const STEPS: { n: 1 | 2 | 3 | 4; Icon: LucideIcon; tint: string }[] = [
-  { n: 1, Icon: QrCode, tint: 'from-[#e4ecfb] to-white/80' },
-  { n: 2, Icon: MessageCircle, tint: 'from-[#fdf3dc] to-white/80' },
-  { n: 3, Icon: BellRing, tint: 'from-[#ddf0ee] to-white/80' },
-  { n: 4, Icon: CheckCircle2, tint: 'from-[#e8eaf9] to-white/80' },
+  { n: 1, Icon: QrCode, tint: 'from-[#c9dcfb]/90 via-[#e4ecfb]/70 to-white/55' },
+  { n: 2, Icon: MessageCircle, tint: 'from-[#fbe6b4]/90 via-[#fdf3dc]/70 to-white/55' },
+  { n: 3, Icon: BellRing, tint: 'from-[#bfe6e1]/90 via-[#ddf0ee]/70 to-white/55' },
+  { n: 4, Icon: CheckCircle2, tint: 'from-[#d2cdf7]/90 via-[#e8eaf9]/70 to-white/55' },
 ];
 
 /**
@@ -97,8 +103,10 @@ function Step({
       >
         <div
           className={cn(
-            'ring-gradient group relative overflow-hidden rounded-[26px] bg-gradient-to-br p-6 backdrop-blur-sm md:p-7',
-            'shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]',
+            'ring-gradient group relative overflow-hidden rounded-[26px] bg-gradient-to-br p-6 md:p-7',
+            // Real glass: the blur has to be strong enough to see.
+            'backdrop-blur-xl',
+            'shadow-[var(--shadow-lift)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-float)]',
             tint,
           )}
         >
