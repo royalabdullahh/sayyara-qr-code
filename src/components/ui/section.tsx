@@ -91,7 +91,23 @@ export function Section({
           aria-hidden
           className="absolute inset-0 bg-[radial-gradient(100%_80%_at_50%_0%,#16304f_0%,#0a1728_55%,#060f1d_100%)]"
         />
-      ) : null}
+      ) : (
+        /*
+         * Two blooms that breathe, so a light section is never a flat
+         * expanse. They are purely decorative, sit behind the content, and
+         * stop moving when the visitor has asked for less motion.
+         */
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <span
+            className="bloom start-[-12%] top-[-10%] size-[26rem] opacity-70"
+            style={{ background: 'rgb(47 93 150 / .16)' }}
+          />
+          <span
+            className="bloom end-[-14%] bottom-[-12%] size-[22rem] opacity-60"
+            style={{ background: 'rgb(245 212 88 / .14)', animationDelay: '2.5s' }}
+          />
+        </div>
+      )}
       <div className="container-site relative">{children}</div>
     </section>
   );
