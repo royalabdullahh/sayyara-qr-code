@@ -3,19 +3,17 @@ import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { ArrowRight, Play, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { RoadTraffic } from '@/components/brand/road-traffic';
 
 /**
  * The hero.
  *
- * A light panel with a dot field and a diagonal sweep, as in the
- * reference: headline on the reading side, the car on the other, stats
- * along the bottom. Navy and gold rather than the reference's orange, so
- * it belongs to the rest of the site.
+ * Built around the photograph: a real tag on a windscreen in Riyadh, with
+ * the mud-brick walls and the Kingdom Centre behind it. The palette is
+ * sampled from that photograph — sand, clay and bronze — so the panel
+ * sits with the image instead of fighting it.
  *
- * The car is a photograph with its own background, so it sits inside a
- * shaped, masked frame rather than floating as a cut-out — a rectangular
- * photo dropped on a light panel would read as a mistake.
+ * It is the only warm part of the site. Everything below returns to navy
+ * and gold, and the join is handled by the gradient at the foot.
  */
 export async function Hero() {
   const t = await getTranslations('hero');
@@ -29,62 +27,77 @@ export async function Hero() {
   ];
 
   return (
-    <section className="relative isolate overflow-hidden bg-page">
-      {/* The ground: light, with warm and cool blooms rather than flat grey. */}
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(130%_100%_at_78%_6%,#ffffff_0%,#eef3fc_45%,#dfe8f7_100%)]"
-      />
-      <div
-        aria-hidden
-        className="absolute end-[-10%] top-[-18%] size-[46rem] rounded-full bg-[radial-gradient(circle,rgb(245_212_88_/_0.22),transparent_62%)] blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="absolute start-[-14%] bottom-[-20%] size-[38rem] rounded-full bg-[radial-gradient(circle,rgb(107_92_231_/_0.16),transparent_62%)] blur-3xl"
-      />
-
-      {/*
-       * The diagonal sweep with the dot field on it.
-       *
-       * Masked twice: the clip-path cuts the diagonal, and the gradient
-       * mask fades the dots out so the field never ends on a visible line.
-       */}
-      <div aria-hidden className="sweep absolute inset-0">
-        <div
-          className="dot-field absolute inset-0 opacity-90"
-          style={{
-            WebkitMaskImage:
-              'radial-gradient(120% 90% at 70% 40%, #000 0%, #000 42%, transparent 78%)',
-            maskImage:
-              'radial-gradient(120% 90% at 70% 40%, #000 0%, #000 42%, transparent 78%)',
-          }}
+    <section className="relative isolate overflow-hidden bg-sand-50">
+      {/* The photograph, bled to the edge on the far side. */}
+      <div aria-hidden className="absolute inset-y-0 end-0 w-full lg:w-[58%]">
+        <Image
+          src="/hero/riyadh-car.png"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 58vw"
+          className="object-cover object-[62%_center]"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_0%,rgb(255_255_255_/_0.55)_38%,rgb(255_255_255_/_0.2)_100%)]" />
+
+        {/*
+         * Two scrims, not one.
+         *
+         * The first fades the photo into the panel on the reading side so
+         * the headline has a quiet ground; the second lifts the whole
+         * image slightly towards the sand tone so it belongs to the
+         * palette rather than sitting on top of it.
+         */}
+        {/*
+         * On a phone the photo is behind the text, so the scrim runs top
+         * to bottom and is heavy where the copy sits. On a wide screen
+         * the photo is beside the text instead, so it runs side to side.
+         * A single side-to-side scrim left the Arabic headline sitting on
+         * a sunlit windscreen, which was unreadable.
+         */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-sand-50)_94%,transparent)_0%,color-mix(in_oklab,var(--color-sand-50)_80%,transparent)_52%,color-mix(in_oklab,var(--color-sand-50)_30%,transparent)_78%,transparent_100%)] lg:bg-[linear-gradient(to_right,var(--color-sand-50)_0%,color-mix(in_oklab,var(--color-sand-50)_92%,transparent)_18%,color-mix(in_oklab,var(--color-sand-50)_35%,transparent)_46%,transparent_72%)] lg:rtl:bg-[linear-gradient(to_left,var(--color-sand-50)_0%,color-mix(in_oklab,var(--color-sand-50)_92%,transparent)_18%,color-mix(in_oklab,var(--color-sand-50)_35%,transparent)_46%,transparent_72%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--color-clay-900)_30%,transparent),transparent_38%)]" />
       </div>
 
-      {/* Traffic, kept faint on a light ground so it reads as texture. */}
-      <RoadTraffic className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.85]" />
+      {/* Warm blooms on the panel side. */}
+      <div
+        aria-hidden
+        className="absolute start-[-14%] top-[-10%] size-[42rem] rounded-full bg-[radial-gradient(circle,rgb(240_181_122_/_0.35),transparent_64%)] blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="absolute start-[6%] bottom-[-18%] size-[32rem] rounded-full bg-[radial-gradient(circle,rgb(165_106_54_/_0.18),transparent_64%)] blur-3xl"
+      />
 
-      <div className="container-site relative grid items-center gap-10 pb-16 pt-32 md:pb-20 md:pt-40 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pb-24 lg:pt-44">
-        {/* Copy */}
+      {/* The dot field, carried over from the reference. */}
+      <div
+        aria-hidden
+        className="dot-field absolute inset-0 opacity-30"
+        style={{
+          WebkitMaskImage:
+            'radial-gradient(90% 80% at 18% 45%, #000 0%, #000 38%, transparent 76%)',
+          maskImage:
+            'radial-gradient(90% 80% at 18% 45%, #000 0%, #000 38%, transparent 76%)',
+        }}
+      />
+
+      <div className="container-site relative grid items-center gap-10 pb-10 pt-32 md:pt-40 lg:min-h-[44rem] lg:grid-cols-[1fr_0.92fr] lg:pb-14 lg:pt-44">
         <div className="max-w-xl">
-          <span className="inline-flex animate-[rise_0.6s_var(--ease-out-soft)_both] items-center gap-2 rounded-full border border-line bg-white/70 px-4 py-1.5 text-[13px] font-semibold text-navy-800 backdrop-blur">
-            <Sparkles className="size-3.5 text-gold-600" aria-hidden />
+          <span className="inline-flex animate-[rise_0.6s_var(--ease-out-soft)_both] items-center gap-2 rounded-full border border-sand-300/70 bg-sand-50/80 px-4 py-1.5 text-[13px] font-semibold text-clay-800 backdrop-blur">
+            <Sparkles className="size-3.5 text-clay-600" aria-hidden />
             {ar ? 'بدون تطبيق. بدون رقم. امسح فقط.' : 'No app. No number shared. Just scan.'}
           </span>
 
           <h1
             style={{ animationDelay: '80ms' }}
-            className="mt-5 animate-[rise_0.7s_var(--ease-out-soft)_both] text-[38px] font-extrabold uppercase leading-[1.04] tracking-[-0.02em] text-navy-900 md:text-[56px] lg:text-[64px]"
+            className="mt-5 animate-[rise_0.7s_var(--ease-out-soft)_both] text-[38px] font-extrabold uppercase leading-[1.04] tracking-[-0.02em] text-clay-900 md:text-[56px] lg:text-[62px]"
           >
             <span className="block">{t('titleLine1')}</span>
-            <span className="block text-gold-600">{t('titleLine2')}</span>
+            <span className="block text-clay-600">{t('titleLine2')}</span>
           </h1>
 
           <p
             style={{ animationDelay: '160ms' }}
-            className="mt-5 max-w-md animate-[rise_0.7s_var(--ease-out-soft)_both] text-[16px] leading-relaxed text-ink-muted md:text-[17px]"
+            className="mt-5 max-w-md animate-[rise_0.7s_var(--ease-out-soft)_both] text-[16px] leading-relaxed text-clay-800/80 md:text-[17px]"
           >
             {t('subtitle')}
           </p>
@@ -93,12 +106,10 @@ export async function Hero() {
             style={{ animationDelay: '240ms' }}
             className="mt-8 flex animate-[rise_0.7s_var(--ease-out-soft)_both] flex-wrap items-center gap-4"
           >
-            {/* Square, like the reference's "FIND YOUR EV". */}
             <Button
               asChild
               size="lg"
-              variant="secondary"
-              className="rounded-none px-10 uppercase tracking-wide"
+              className="rounded-none bg-clay-900 px-10 uppercase tracking-wide text-sand-50 shadow-[0_14px_34px_-12px_rgb(58_38_21_/_0.6)] hover:bg-clay-800"
             >
               <Link href="/shop">
                 <span>{t('primaryCta')}</span>
@@ -108,44 +119,56 @@ export async function Hero() {
 
             <Link
               href="/demo"
-              className="group flex items-center gap-3 text-[15px] font-semibold text-navy-800"
+              className="group flex items-center gap-3 text-[15px] font-semibold text-clay-800"
             >
-              <span className="relative grid size-11 place-items-center rounded-full border border-navy-900/25 transition-colors group-hover:border-navy-900/60">
+              <span className="relative grid size-11 place-items-center rounded-full border border-clay-700/30 transition-colors group-hover:border-clay-700/70">
                 <span
                   aria-hidden
-                  className="absolute inset-0 rounded-full border border-navy-900/15 motion-safe:animate-[pulse-ring_2.4s_ease-out_infinite]"
+                  className="absolute inset-0 rounded-full border border-clay-700/20 motion-safe:animate-[pulse-ring_2.4s_ease-out_infinite]"
                 />
-                <Play className="flip-rtl size-4 fill-navy-900 text-navy-900" aria-hidden />
+                <Play className="flip-rtl size-4 fill-clay-800 text-clay-800" aria-hidden />
               </span>
               {t('secondaryCta')}
             </Link>
           </div>
+
+          {/* The callout, pointing at the sticker in the photograph. */}
+          <div
+            style={{ animationDelay: '320ms' }}
+            className="mt-10 inline-flex animate-[rise_0.7s_var(--ease-out-soft)_both] items-center gap-3 rounded-[16px] border border-sand-300/70 bg-sand-50/85 px-4 py-3 backdrop-blur"
+          >
+            <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-clay-900">
+              <TagQr className="size-6" />
+            </span>
+            <span>
+              <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-clay-700/80">
+                {ar ? 'على الزجاج' : 'On the glass'}
+              </span>
+              <span className="mt-0.5 block text-[14px] font-bold text-clay-900">
+                {ar ? 'امسح، وتواصل خلال ثوانٍ' : 'Scan, and reach them in seconds'}
+              </span>
+            </span>
+          </div>
         </div>
 
-        {/* The car */}
-        <div
-          style={{ animationDelay: '200ms' }}
-          className="relative animate-[rise_0.9s_var(--ease-out-soft)_both]"
-        >
-          <CarPanel locale={locale} alt={t('imageAlt')} />
-        </div>
+        <div aria-hidden className="hidden lg:block" />
       </div>
 
-      {/* Stats, along the bottom as in the reference. */}
+      {/* Stats, along the foot. */}
       <div className="container-site relative pb-14 md:pb-20">
-        <dl className="flex flex-wrap items-start gap-x-10 gap-y-6 border-t border-line pt-7 sm:gap-x-16">
+        <dl className="flex flex-wrap items-start gap-x-10 gap-y-6 border-t border-sand-300/60 pt-7 sm:gap-x-16">
           {stats.map((s, i) => (
             <div
               key={s.label}
-              style={{ animationDelay: `${320 + i * 70}ms` }}
+              style={{ animationDelay: `${380 + i * 70}ms` }}
               className="animate-[rise_0.7s_var(--ease-out-soft)_both]"
             >
               <dt className="sr-only">{s.label}</dt>
               <dd>
-                <span className="numeric block text-[34px] font-extrabold leading-none text-navy-900 md:text-[40px]">
+                <span className="numeric block text-[34px] font-extrabold leading-none text-clay-900 md:text-[40px]">
                   {s.value}
                 </span>
-                <span className="mt-2 block text-[13px] font-medium uppercase tracking-wide text-ink-muted">
+                <span className="mt-2 block text-[13px] font-medium uppercase tracking-wide text-clay-700/75">
                   {s.label}
                 </span>
               </dd>
@@ -153,84 +176,13 @@ export async function Hero() {
           ))}
         </dl>
       </div>
-    </section>
-  );
-}
 
-/**
- * The car photograph, in a shaped frame with the tag called out on it.
- *
- * The photo carries its own dark background, so it is framed rather than
- * floated: a rectangular picture dropped straight onto the light panel
- * would look unfinished. The frame's own edge fades into the page, which
- * is what the reference achieves with a cut-out.
- */
-function CarPanel({ locale, alt }: { locale: 'ar' | 'en'; alt: string }) {
-  const ar = locale === 'ar';
-
-  return (
-    <div className="relative mx-auto w-full max-w-[34rem]">
-      {/* A soft pool under the car, so it is standing rather than floating. */}
+      {/* The join back to the cool palette the rest of the site uses. */}
       <div
         aria-hidden
-        className="absolute inset-x-[12%] bottom-[8%] h-10 rounded-[50%] bg-navy-900/20 blur-2xl"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_bottom,transparent,var(--color-page))]"
       />
-
-      {/*
-       * The car, tilted so its bonnet turns towards the headline.
-       *
-       * The photo is cut out, and its windscreen glass came away with the
-       * background — which is what lets the tag sit BEHIND the car and
-       * read as being inside the screen rather than stuck on top of it.
-       */}
-      {/*
-       * The car, tilted so its bonnet turns towards the headline.
-       *
-       * The photo is cut out and its windscreen glass came away with the
-       * background, so a tag placed behind the car shows THROUGH the
-       * glass rather than sitting on top of it.
-       *
-       * The image comes first and the tag second: the wrapper takes its
-       * height from the image, and an absolutely-positioned child placed
-       * before it would resolve against a box that has no height yet.
-       */}
-      <div className="relative rotate-[-6deg] rtl:rotate-[6deg]">
-        <Image
-          src="/hero/car-tag.png"
-          alt={alt}
-          width={377}
-          height={247}
-          priority
-          sizes="(max-width: 1024px) 85vw, 34rem"
-          // h-auto, or the width-only class keeps the intrinsic height and
-          // the image is stretched past its aspect ratio.
-          className="h-auto w-full drop-shadow-[0_30px_50px_rgb(11_26_46_/_0.28)]"
-        />
-
-        {/* The tag, in the windscreen. Behind the car in the stack. */}
-        <div
-          className="absolute start-[37%] top-[9%] -z-10 w-[13%] rotate-[4deg] rounded-[4px] bg-white p-[2px] shadow-[0_4px_12px_-4px_rgb(11_26_46_/_0.5)]"
-        >
-          <span className="block text-center text-[5px] font-extrabold leading-tight tracking-[0.06em] text-navy-900">
-            SAYYARA<span className="text-gold-600">QR</span>
-          </span>
-          <TagQr className="mt-[2px] w-full" />
-        </div>
-      </div>
-
-      {/* The chip, as in the reference. */}
-      <div className="glass absolute bottom-[4%] end-0 flex items-center gap-3 rounded-[14px] px-4 py-3">
-        <span>
-          <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-ink-muted">
-            {ar ? 'ملصق السيارة' : 'Car tag'}
-          </span>
-          <span className="mt-0.5 block text-[15px] font-bold text-navy-900">
-            {ar ? 'جاهز خلال دقيقة' : 'Ready in a minute'}
-          </span>
-        </span>
-        <ArrowRight className="flip-rtl size-4 text-navy-700" aria-hidden />
-      </div>
-    </div>
+    </section>
   );
 }
 
@@ -243,11 +195,17 @@ function TagQr({ className }: { className?: string }) {
 
   return (
     <svg viewBox="0 0 15 15" className={className} aria-hidden focusable="false">
-      <rect width="15" height="15" fill="#fff" />
       {cells.flatMap((row, y) =>
         Array.from({ length: 13 }, (_, x) =>
           (row >> x) & 1 ? (
-            <rect key={`${x}-${y}`} x={x + 1} y={y} width="1" height="1" fill="#0b1a2e" />
+            <rect
+              key={`${x}-${y}`}
+              x={x + 1}
+              y={y}
+              width="1"
+              height="1"
+              fill="var(--color-sand-100)"
+            />
           ) : null,
         ),
       )}

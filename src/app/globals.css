@@ -39,6 +39,25 @@
   --color-line-strong: #b4c5e3;
   /* A violet accent, so the palette is not only blue and gold. */
   --color-iris: #6b5ce7;
+
+  /*
+   * The hero's own palette, sampled from the photograph: Riyadh mud-brick
+   * walls, palm shade and the car's beige paint.
+   *
+   * Scoped to the hero on purpose. The rest of the site stays navy and
+   * gold; this warm set exists so the hero sits WITH its photograph
+   * instead of fighting it.
+   */
+  --color-sand-50: #fdf6ed;
+  --color-sand-100: #f8e9d6;
+  --color-sand-200: #f0d4b4;
+  --color-sand-300: #e6bb8c;
+  --color-sand-400: #d8a878;
+  --color-sand-500: #c08a54;
+  --color-clay-600: #a56a36;
+  --color-clay-700: #804f29;
+  --color-clay-800: #5c3a1f;
+  --color-clay-900: #3a2615;
   --color-success: #19b86a;
   --color-danger: #d64545;
   --color-teal: #1d9c9c;
