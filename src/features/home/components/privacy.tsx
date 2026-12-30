@@ -13,7 +13,7 @@ export async function PrivacyBlock() {
   return (
     <section
       id="privacy"
-      className="section fade-down relative overflow-hidden bg-navy-950 text-white"
+      className="section relative overflow-hidden bg-navy-950 text-white"
     >
       {/* Deep gradient ground with two coloured blooms */}
       <div

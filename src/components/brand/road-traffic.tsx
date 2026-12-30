@@ -55,10 +55,23 @@ const ROADS = [
   },
 ] as const;
 
-export function RoadTraffic({ className }: { className?: string }) {
+export function RoadTraffic({
+  className,
+  /**
+   * A narrower window on the same network.
+   *
+   * The viewBox is wide, and `slice` crops it hard on a phone — only one
+   * road survived, at a scale far too large. A narrower window keeps
+   * three or four of them and shrinks everything to suit the screen.
+   */
+  compact = false,
+}: {
+  className?: string;
+  compact?: boolean;
+}) {
   return (
     <svg
-      viewBox="0 0 1200 740"
+      viewBox={compact ? '120 0 900 740' : '0 0 1200 740'}
       className={className}
       fill="none"
       aria-hidden

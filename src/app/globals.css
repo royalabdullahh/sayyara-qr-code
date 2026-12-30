@@ -117,6 +117,87 @@
 @keyframes tally-up {
   to { --tally: var(--tally-to); }
 }
+/* The dot inside the scroll cue, falling and fading. */
+@keyframes scroll-hint {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 1; }
+  75% { transform: translateY(12px); opacity: 0; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
+
+/*
+ * The live demo's wires.
+ *
+ * The paths are written by the component from measured boxes, so only
+ * their look lives here. `.ld-in` draws from the pressed button to the
+ * hub; `.ld-out` carries on to the owner's phone once it arrives.
+ */
+.ld-wires .ld-base {
+  stroke: #3f506e;
+  stroke-width: 2.5;
+}
+.ld-wires .ld-live {
+  stroke: #efd46c;
+  stroke-width: 5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  visibility: hidden;
+}
+@media (width >= 860px) {
+  .ld-wires .ld-live { stroke-width: 6; }
+}
+
+.ld-stage[data-phase='travel'] .ld-live,
+.ld-stage[data-phase='done'] .ld-live {
+  visibility: visible;
+  stroke-dashoffset: 0;
+}
+.ld-stage[data-phase='travel'] .ld-in {
+  animation: ld-draw 522ms ease-in-out both;
+}
+.ld-stage[data-phase='travel'] .ld-out {
+  animation: ld-draw 378ms 522ms ease-out both;
+}
+
+.ld-stage[data-phase='travel'] .ld-hub,
+.ld-stage[data-phase='done'] .ld-hub {
+  border-color: #efd46c;
+  color: #efd46c;
+  transition-delay: 360ms;
+}
+
+.ld-stage[data-phase='done'] .ld-card {
+  animation: ld-land 400ms ease-out both;
+}
+.ld-stage[data-phase='done'] .ld-bell svg {
+  animation: ld-ring 600ms ease-in-out;
+  transform-origin: 50% 10%;
+}
+
+@keyframes ld-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ld-land {
+  from { transform: translateY(-14px); opacity: 0.1; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes ld-ring {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(14deg); }
+  60% { transform: rotate(-10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ld-wires .ld-live,
+  .ld-hub,
+  .ld-card,
+  .ld-bell svg {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* Road centre lines crawling along, so the asphalt reads as moving. */
 @keyframes road-crawl {
   to { stroke-dashoffset: -340; }

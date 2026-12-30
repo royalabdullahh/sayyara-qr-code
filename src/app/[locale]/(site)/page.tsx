@@ -13,8 +13,7 @@ import { BulkBlock } from '@/features/home/components/bulk';
 import { FaqBlock } from '@/features/home/components/faq';
 import { FinalCta } from '@/features/home/components/final-cta';
 
-import { getPageSections, getReasonsForType } from '@/lib/data/catalogue';
-import type { I18nText } from '@/lib/supabase/types';
+import { getPageSections } from '@/lib/data/catalogue';
 
 /** Rebuilt at most once a minute, so admin edits appear without a deploy. */
 export const revalidate = 60;
@@ -27,22 +26,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   // hide a section without a developer.
   const order = await getPageSections('home');
 
-  // The demo needs the car reasons and the message each one sends.
-  const carReasons = await getReasonsForType('car');
-  const demoMessages: Record<string, I18nText> = Object.fromEntries(
-    carReasons.map((r) => [r.key, r.message]),
-  );
-
   const sections: Record<string, ReactNode> = {
     hero: <Hero key="hero" />,
     how_it_works: <HowItWorks key="how_it_works" />,
-    live_demo: (
-      <LiveDemo
-        key="live_demo"
-        reasons={carReasons.map((r) => ({ key: r.key, label: r.label, icon: r.icon }))}
-        messages={demoMessages}
-      />
-    ),
+    live_demo: <LiveDemo key="live_demo" />,
     situations: <Situations key="situations" />,
     privacy: <PrivacyBlock key="privacy" />,
     products: <Products key="products" />,

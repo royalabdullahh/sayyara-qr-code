@@ -53,7 +53,10 @@ export async function Hero() {
           maskImage: 'linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%)',
         }}
       >
-        <RoadTraffic className="h-full w-full opacity-[0.85]" />
+        {/* Two views of the same network: a wide one, and a zoomed one
+            for phones where the wide view crops down to a single road. */}
+        <RoadTraffic compact className="h-full w-full opacity-[0.85] lg:hidden" />
+        <RoadTraffic className="hidden h-full w-full opacity-[0.85] lg:block" />
       </div>
 
       {/*
@@ -61,7 +64,14 @@ export async function Hero() {
        * the `section` utility (4.5rem, 7rem from md) so the gap to the
        * next section is the same as every other gap on the page.
        */}
-      <div className="container-site relative grid items-center gap-10 pb-[4.5rem] pt-32 md:pb-28 md:pt-40 lg:min-h-[44rem] lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pt-44">
+      {/*
+       * Nearly a full screen, but not quite.
+       *
+       * min-h-[88svh] leaves the next section peeking over the fold, so
+       * the page reads as having more below it. svh rather than vh
+       * because a mobile browser's toolbar makes vh overflow.
+       */}
+      <div className="container-site relative grid items-center gap-10 pb-[4.5rem] pt-32 md:pb-28 md:pt-40 lg:min-h-[88svh] lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pt-44">
         {/* Copy */}
         <div className="max-w-xl">
           <span className="inline-flex animate-[rise_0.6s_var(--ease-out-soft)_both] items-center gap-2 rounded-full border border-line bg-white/70 px-4 py-1.5 text-[13px] font-semibold text-navy-800 backdrop-blur">
@@ -126,6 +136,26 @@ export async function Hero() {
         </div>
       </div>
 
+
+      {/*
+       * The scroll cue.
+       *
+       * A link to the next section rather than decoration, so a keyboard
+       * reaches it too. The dot stops falling under reduced motion.
+       */}
+      <a
+        href="#products"
+        aria-label={ar ? 'انتقل لأسفل' : 'Scroll down'}
+        className="absolute inset-x-0 bottom-8 z-10 mx-auto hidden w-11 justify-center text-navy-700/50 transition-colors hover:text-navy-900 lg:flex"
+      >
+        <span className="grid h-9 w-[1.35rem] place-items-start rounded-full border border-current pt-1.5">
+          <span
+            aria-hidden
+            className="mx-auto block size-1 rounded-full bg-current motion-safe:animate-[scroll-hint_1.8s_ease-in-out_infinite]"
+          />
+        </span>
+      </a>
+
     </section>
   );
 }
@@ -141,8 +171,10 @@ export async function Hero() {
 function CarPanel({ locale, alt }: { locale: 'ar' | 'en'; alt: string }) {
   const ar = locale === 'ar';
 
+  // Narrower on a phone: at full width the car crowded the copy and left
+  // no air above the next section.
   return (
-    <div className="relative mx-auto w-full max-w-[38rem]">
+    <div className="relative mx-auto w-[72%] max-w-[38rem] sm:w-[62%] lg:w-full">
       {/* A soft pool under the car, so it is standing rather than floating. */}
       <div
         aria-hidden
