@@ -39,7 +39,7 @@ export async function Situations() {
   return (
     <section
       id="situations"
-      className="section band-panel rule-soft relative overflow-hidden"
+      className="section rule-soft relative overflow-hidden bg-page"
     >
       <div
         aria-hidden

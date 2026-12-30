@@ -14,7 +14,7 @@ export async function FaqBlock() {
   if (!faqs.length) return null;
 
   return (
-    <Section id="faq" tone="panel">
+    <Section id="faq" tone="band">
       <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <span className="grid size-14 place-items-center rounded-2xl bg-[linear-gradient(135deg,#17304f,#0a1728)] shadow-[var(--shadow-lift)]">

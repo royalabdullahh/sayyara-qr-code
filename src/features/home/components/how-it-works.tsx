@@ -242,7 +242,7 @@ export function HowItWorks() {
   const offset = LEN * (1 - Math.min(progress * 1.25, 1));
 
   return (
-    <section id="how" className="section rule-soft relative overflow-hidden">
+    <section id="how" className="section rule-soft relative overflow-hidden bg-page">
       <div
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(48rem_32rem_at_50%_0%,rgb(47_93_150_/_0.13),transparent_65%)]"

@@ -8,7 +8,7 @@ export async function BulkBlock() {
   const t = await getTranslations('bulk');
 
   return (
-    <Section id="bulk">
+    <Section id="bulk" tone="page">
       <div className="grid gap-4 md:grid-cols-2">
         <div className="ring-gradient flex flex-col gap-4 rounded-[26px] bg-gradient-to-br from-white to-surface p-7 transition-all duration-400 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] md:p-9">
           <span className="grid size-12 place-items-center rounded-2xl bg-navy-900/[0.06] text-navy-700">

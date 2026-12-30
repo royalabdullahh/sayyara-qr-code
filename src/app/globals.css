@@ -317,17 +317,18 @@
 }
 
 /* A light section: a blue band that lifts off the page ground. */
+/*
+ * A tinted band.
+ *
+ * Solid rather than fading at the edges: the page alternates plain and
+ * tinted sections, and a band that dissolves at both ends reads as a
+ * smudge instead of a step.
+ */
 @utility band-light {
+  background-color: var(--color-surface);
   background-image:
-    radial-gradient(42rem 28rem at 12% 0%, rgb(107 92 231 / 0.10), transparent 62%),
-    radial-gradient(38rem 26rem at 90% 100%, rgb(245 212 88 / 0.13), transparent 62%),
-    linear-gradient(
-      to bottom,
-      transparent,
-      color-mix(in oklab, var(--color-surface) 88%, transparent) 18%,
-      color-mix(in oklab, var(--color-surface) 88%, transparent) 82%,
-      transparent
-    );
+    radial-gradient(42rem 28rem at 12% 0%, rgb(107 92 231 / 0.09), transparent 62%),
+    radial-gradient(38rem 26rem at 90% 100%, rgb(245 212 88 / 0.12), transparent 62%);
 }
 
 /* A section that reads as its own panel, with a visible top and bottom. */

@@ -14,7 +14,7 @@ export async function Packs() {
   if (!packs.length) return null;
 
   return (
-    <Section id="packs" tone="panel">
+    <Section id="packs" tone="band">
       <SectionHeader
         eyebrow={locale === 'ar' ? 'وفّر أكثر' : 'Save more'}
         title={t('title')}
