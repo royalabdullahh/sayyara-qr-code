@@ -28,36 +28,24 @@
    * here is a visible step, so a card on a surface on the page reads as
    * three layers rather than one.
    */
-  --color-page: #eef2fb;
-  --color-page-2: #e3eaf8;
+  /*
+   * The ground.
+   *
+   * Nearly white, so a page does not read as a block of colour. The steps
+   * below it are small and from the same hue, so a card on a surface on
+   * the page is three clear layers without any of them shouting.
+   */
+  --color-page: #f7fafe;
+  --color-page-2: #eef4fc;
   --color-cream: #fdf8ec;
-  --color-surface: #dde6f7;
-  --color-surface-2: #cdd9f0;
+  --color-surface: #e7f2fe;
+  --color-surface-2: #d8e8fa;
   --color-ink: #0b1a2e;
   --color-ink-muted: #4e5c7d;
-  --color-line: #cfdaef;
-  --color-line-strong: #b4c5e3;
+  --color-line: #dce8f6;
+  --color-line-strong: #c3d6ec;
   /* A violet accent, so the palette is not only blue and gold. */
   --color-iris: #6b5ce7;
-
-  /*
-   * The hero's own palette, sampled from the photograph: Riyadh mud-brick
-   * walls, palm shade and the car's beige paint.
-   *
-   * Scoped to the hero on purpose. The rest of the site stays navy and
-   * gold; this warm set exists so the hero sits WITH its photograph
-   * instead of fighting it.
-   */
-  --color-sand-50: #fdf6ed;
-  --color-sand-100: #f8e9d6;
-  --color-sand-200: #f0d4b4;
-  --color-sand-300: #e6bb8c;
-  --color-sand-400: #d8a878;
-  --color-sand-500: #c08a54;
-  --color-clay-600: #a56a36;
-  --color-clay-700: #804f29;
-  --color-clay-800: #5c3a1f;
-  --color-clay-900: #3a2615;
   --color-success: #19b86a;
   --color-danger: #d64545;
   --color-teal: #1d9c9c;
@@ -565,7 +553,8 @@
  * stay as a still graphic.
  */
 .road-dashes {
-  animation: road-crawl 7s linear infinite;
+  /* Slow, so the texture moves without pulling the eye off the copy. */
+  animation: road-crawl 12s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -574,98 +563,6 @@
   }
   .road-vehicle {
     display: none;
-  }
-}
-
-/*
- * The car that rides the "how it works" flow line.
- *
- * offset-path repeats the spine's own curve. The SVG that draws the spine
- * is stretched with preserveAspectRatio="none" to fill its column, so a
- * shape placed inside it would be squashed; this sits outside instead and
- * is positioned in the same coordinate space by hand.
- *
- * offset-rotate: auto turns the car to face along the curve.
- */
-.flow-rider {
-  position: absolute;
-  top: 0;
-  width: 2.25rem;
-  height: 2.25rem;
-  /*
-   * offset-path positions the element's anchor, which defaults to its
-   * centre, so no negative margin is needed — one was shifting the car off
-   * the line by half its own width.
-   */
-  offset-rotate: auto 90deg;
-  transition: offset-distance 0.3s ease-out;
-  pointer-events: none;
-  z-index: 1;
-
-  /* Without offset-path support the car would pile up at the top left. */
-  @supports not (offset-path: path('M0 0 L1 1')) {
-    display: none;
-  }
-}
-
-/*
- * Desktop: the spine's curve.
- *
- * The spine's SVG is 200 units wide and stretched to a 13rem column, so
- * its own coordinates do not match CSS pixels. The path here is rewritten
- * around x=0 and scaled to that column width (208px / 200 units ≈ 1.04),
- * and the element is centred on the column, so the two line up.
- */
-.flow-rider--desktop {
-  left: 50%;
-  offset-path: path(
-    'M0 0 C0 73, -47 99, -47 172 C-47 260, 47 281, 47 390 C47 489, -47 510, -47 609 C-47 707, 0 749, 0 1000'
-  );
-}
-
-/* Phone: a straight spine, offset to the start edge like the line. */
-.flow-rider--mobile {
-  inset-inline-start: 1.5rem;
-  offset-path: path('M0 0 L0 1000');
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flow-rider {
-    transition: none;
-  }
-}
-
-/*
- * The hero's dot field.
- *
- * A grid of small dots that fades out across the panel, as on the
- * reference. Two layers at different scales so it reads as depth rather
- * than as wallpaper, and masked so it never ends on a hard edge.
- */
-@utility dot-field {
-  background-image:
-    radial-gradient(circle at center, color-mix(in oklab, var(--color-navy-500) 34%, transparent) 1px, transparent 1.2px),
-    radial-gradient(circle at center, color-mix(in oklab, var(--color-navy-500) 18%, transparent) 1px, transparent 1.2px);
-  background-size:
-    18px 18px,
-    34px 34px;
-  background-position:
-    0 0,
-    9px 9px;
-}
-
-/*
- * The diagonal sweep behind the car.
- *
- * clip-path rather than a rotated box: a rotated element needs an
- * overflow guard and still bleeds at some widths. The shape mirrors
- * itself in Arabic, so the sweep always runs from the headline outwards.
- */
-@utility sweep {
-  clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
-
-  &:dir(rtl) {
-    clip-path: polygon(0 0, 78% 0, 100% 100%, 0 100%);
   }
 }
 

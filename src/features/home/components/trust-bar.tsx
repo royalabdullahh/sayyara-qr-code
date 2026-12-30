@@ -23,8 +23,15 @@ const TONE = {
 export async function TrustBar() {
   const t = await getTranslations('trust');
 
+  /*
+   * Its own band, with equal space above and below.
+   *
+   * It used to be pulled up with a negative margin, which left it
+   * straddling the line between the hero and the next section — half on
+   * each ground and centred on neither.
+   */
   return (
-    <div className="container-site relative z-20 -mt-12 md:-mt-16">
+    <div className="container-site relative z-20 py-14 md:py-20">
       <ul className="glass ring-gradient grid grid-cols-2 gap-1 rounded-[26px] p-2 shadow-[var(--shadow-float)] sm:grid-cols-3 lg:grid-cols-5">
         {ITEMS.map(({ key, Icon, tone }) => (
           <li

@@ -3,101 +3,78 @@ import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { ArrowRight, Play, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { RoadTraffic } from '@/components/brand/road-traffic';
 
 /**
  * The hero.
  *
- * Built around the photograph: a real tag on a windscreen in Riyadh, with
- * the mud-brick walls and the Kingdom Centre behind it. The palette is
- * sampled from that photograph — sand, clay and bronze — so the panel
- * sits with the image instead of fighting it.
+ * A light panel with a dot field and a diagonal sweep, as in the
+ * reference: headline on the reading side, the car on the other. Navy and gold rather than the reference's orange, so
+ * it belongs to the rest of the site.
  *
- * It is the only warm part of the site. Everything below returns to navy
- * and gold, and the join is handled by the gradient at the foot.
+ * The car is a photograph with its own background, so it sits inside a
+ * shaped, masked frame rather than floating as a cut-out — a rectangular
+ * photo dropped on a light panel would read as a mistake.
  */
 export async function Hero() {
   const t = await getTranslations('hero');
   const locale = (await getLocale()) as 'ar' | 'en';
   const ar = locale === 'ar';
 
-  const stats = [
-    { value: '15', label: ar ? 'ثانية للتواصل' : 'Seconds to reach you' },
-    { value: '5', label: ar ? 'أنواع ملصقات' : 'Tag types' },
-    { value: '0', label: ar ? 'أرقام مكشوفة' : 'Numbers revealed' },
-  ];
 
   return (
-    <section className="relative isolate overflow-hidden bg-sand-50">
-      {/* The photograph, bled to the edge on the far side. */}
-      <div aria-hidden className="absolute inset-y-0 end-0 w-full lg:w-[58%]">
-        <Image
-          src="/hero/riyadh-car.png"
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 1024px) 100vw, 58vw"
-          className="object-cover object-[62%_center]"
-        />
+    <section className="relative isolate overflow-hidden bg-page">
+      {/* The ground: light, with warm and cool blooms rather than flat grey. */}
+      <div
+        aria-hidden
+        // Built from the page colour, so the hero and the sections below
+        // it are the same blue rather than two near-misses.
+        className="absolute inset-0 bg-[radial-gradient(130%_100%_at_78%_6%,#f6fbff_0%,#e7f2fe_46%,#d7e8fa_100%)]"
+      />
+      <div
+        aria-hidden
+        className="absolute end-[-10%] top-[-18%] size-[46rem] rounded-full bg-[radial-gradient(circle,rgb(245_212_88_/_0.22),transparent_62%)] blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="absolute start-[-14%] bottom-[-20%] size-[38rem] rounded-full bg-[radial-gradient(circle,rgb(107_92_231_/_0.16),transparent_62%)] blur-3xl"
+      />
 
-        {/*
-         * Two scrims, not one.
-         *
-         * The first fades the photo into the panel on the reading side so
-         * the headline has a quiet ground; the second lifts the whole
-         * image slightly towards the sand tone so it belongs to the
-         * palette rather than sitting on top of it.
-         */}
-        {/*
-         * On a phone the photo is behind the text, so the scrim runs top
-         * to bottom and is heavy where the copy sits. On a wide screen
-         * the photo is beside the text instead, so it runs side to side.
-         * A single side-to-side scrim left the Arabic headline sitting on
-         * a sunlit windscreen, which was unreadable.
-         */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,color-mix(in_oklab,var(--color-sand-50)_94%,transparent)_0%,color-mix(in_oklab,var(--color-sand-50)_80%,transparent)_52%,color-mix(in_oklab,var(--color-sand-50)_30%,transparent)_78%,transparent_100%)] lg:bg-[linear-gradient(to_right,var(--color-sand-50)_0%,color-mix(in_oklab,var(--color-sand-50)_92%,transparent)_18%,color-mix(in_oklab,var(--color-sand-50)_35%,transparent)_46%,transparent_72%)] lg:rtl:bg-[linear-gradient(to_left,var(--color-sand-50)_0%,color-mix(in_oklab,var(--color-sand-50)_92%,transparent)_18%,color-mix(in_oklab,var(--color-sand-50)_35%,transparent)_46%,transparent_72%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--color-clay-900)_30%,transparent),transparent_38%)]" />
+      {/* Traffic, kept faint on a light ground so it reads as texture. */}
+      {/*
+       * The traffic is masked away towards the foot, so no road runs
+       * across the section's closing edge.
+       */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%)',
+          maskImage: 'linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%)',
+        }}
+      >
+        <RoadTraffic className="h-full w-full opacity-[0.85]" />
       </div>
 
-      {/* Warm blooms on the panel side. */}
-      <div
-        aria-hidden
-        className="absolute start-[-14%] top-[-10%] size-[42rem] rounded-full bg-[radial-gradient(circle,rgb(240_181_122_/_0.35),transparent_64%)] blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="absolute start-[6%] bottom-[-18%] size-[32rem] rounded-full bg-[radial-gradient(circle,rgb(165_106_54_/_0.18),transparent_64%)] blur-3xl"
-      />
-
-      {/* The dot field, carried over from the reference. */}
-      <div
-        aria-hidden
-        className="dot-field absolute inset-0 opacity-30"
-        style={{
-          WebkitMaskImage:
-            'radial-gradient(90% 80% at 18% 45%, #000 0%, #000 38%, transparent 76%)',
-          maskImage:
-            'radial-gradient(90% 80% at 18% 45%, #000 0%, #000 38%, transparent 76%)',
-        }}
-      />
-
-      <div className="container-site relative grid items-center gap-10 pb-10 pt-32 md:pt-40 lg:min-h-[44rem] lg:grid-cols-[1fr_0.92fr] lg:pb-14 lg:pt-44">
+      <div className="container-site relative grid items-center gap-10 pb-24 pt-36 md:pb-32 md:pt-44 lg:min-h-[46rem] lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pb-36 lg:pt-48">
+        {/* Copy */}
         <div className="max-w-xl">
-          <span className="inline-flex animate-[rise_0.6s_var(--ease-out-soft)_both] items-center gap-2 rounded-full border border-sand-300/70 bg-sand-50/80 px-4 py-1.5 text-[13px] font-semibold text-clay-800 backdrop-blur">
-            <Sparkles className="size-3.5 text-clay-600" aria-hidden />
+          <span className="inline-flex animate-[rise_0.6s_var(--ease-out-soft)_both] items-center gap-2 rounded-full border border-line bg-white/70 px-4 py-1.5 text-[13px] font-semibold text-navy-800 backdrop-blur">
+            <Sparkles className="size-3.5 text-gold-600" aria-hidden />
             {ar ? 'بدون تطبيق. بدون رقم. امسح فقط.' : 'No app. No number shared. Just scan.'}
           </span>
 
           <h1
             style={{ animationDelay: '80ms' }}
-            className="mt-5 animate-[rise_0.7s_var(--ease-out-soft)_both] text-[38px] font-extrabold uppercase leading-[1.04] tracking-[-0.02em] text-clay-900 md:text-[56px] lg:text-[62px]"
+            className="mt-5 animate-[rise_0.7s_var(--ease-out-soft)_both] text-[38px] font-extrabold uppercase leading-[1.04] tracking-[-0.02em] text-navy-900 md:text-[56px] lg:text-[64px]"
           >
             <span className="block">{t('titleLine1')}</span>
-            <span className="block text-clay-600">{t('titleLine2')}</span>
+            <span className="block text-gold-600">{t('titleLine2')}</span>
           </h1>
 
           <p
             style={{ animationDelay: '160ms' }}
-            className="mt-5 max-w-md animate-[rise_0.7s_var(--ease-out-soft)_both] text-[16px] leading-relaxed text-clay-800/80 md:text-[17px]"
+            className="mt-5 max-w-md animate-[rise_0.7s_var(--ease-out-soft)_both] text-[16px] leading-relaxed text-ink-muted md:text-[17px]"
           >
             {t('subtitle')}
           </p>
@@ -106,10 +83,12 @@ export async function Hero() {
             style={{ animationDelay: '240ms' }}
             className="mt-8 flex animate-[rise_0.7s_var(--ease-out-soft)_both] flex-wrap items-center gap-4"
           >
+            {/* Square, like the reference's "FIND YOUR EV". */}
             <Button
               asChild
               size="lg"
-              className="rounded-none bg-clay-900 px-10 uppercase tracking-wide text-sand-50 shadow-[0_14px_34px_-12px_rgb(58_38_21_/_0.6)] hover:bg-clay-800"
+              variant="secondary"
+              className="rounded-none px-10 uppercase tracking-wide"
             >
               <Link href="/shop">
                 <span>{t('primaryCta')}</span>
@@ -119,70 +98,82 @@ export async function Hero() {
 
             <Link
               href="/demo"
-              className="group flex items-center gap-3 text-[15px] font-semibold text-clay-800"
+              className="group flex items-center gap-3 text-[15px] font-semibold text-navy-800"
             >
-              <span className="relative grid size-11 place-items-center rounded-full border border-clay-700/30 transition-colors group-hover:border-clay-700/70">
+              <span className="relative grid size-11 place-items-center rounded-full border border-navy-900/25 transition-colors group-hover:border-navy-900/60">
                 <span
                   aria-hidden
-                  className="absolute inset-0 rounded-full border border-clay-700/20 motion-safe:animate-[pulse-ring_2.4s_ease-out_infinite]"
+                  className="absolute inset-0 rounded-full border border-navy-900/15 motion-safe:animate-[pulse-ring_2.4s_ease-out_infinite]"
                 />
-                <Play className="flip-rtl size-4 fill-clay-800 text-clay-800" aria-hidden />
+                <Play className="flip-rtl size-4 fill-navy-900 text-navy-900" aria-hidden />
               </span>
               {t('secondaryCta')}
             </Link>
           </div>
-
-          {/* The callout, pointing at the sticker in the photograph. */}
-          <div
-            style={{ animationDelay: '320ms' }}
-            className="mt-10 inline-flex animate-[rise_0.7s_var(--ease-out-soft)_both] items-center gap-3 rounded-[16px] border border-sand-300/70 bg-sand-50/85 px-4 py-3 backdrop-blur"
-          >
-            <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-clay-900">
-              <TagQr className="size-6" />
-            </span>
-            <span>
-              <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-clay-700/80">
-                {ar ? 'على الزجاج' : 'On the glass'}
-              </span>
-              <span className="mt-0.5 block text-[14px] font-bold text-clay-900">
-                {ar ? 'امسح، وتواصل خلال ثوانٍ' : 'Scan, and reach them in seconds'}
-              </span>
-            </span>
-          </div>
         </div>
 
-        <div aria-hidden className="hidden lg:block" />
+        {/* The car */}
+        <div
+          style={{ animationDelay: '200ms' }}
+          className="relative animate-[rise_0.9s_var(--ease-out-soft)_both]"
+        >
+          <CarPanel locale={locale} alt={t('imageAlt')} />
+        </div>
       </div>
 
-      {/* Stats, along the foot. */}
-      <div className="container-site relative pb-14 md:pb-20">
-        <dl className="flex flex-wrap items-start gap-x-10 gap-y-6 border-t border-sand-300/60 pt-7 sm:gap-x-16">
-          {stats.map((s, i) => (
-            <div
-              key={s.label}
-              style={{ animationDelay: `${380 + i * 70}ms` }}
-              className="animate-[rise_0.7s_var(--ease-out-soft)_both]"
-            >
-              <dt className="sr-only">{s.label}</dt>
-              <dd>
-                <span className="numeric block text-[34px] font-extrabold leading-none text-clay-900 md:text-[40px]">
-                  {s.value}
-                </span>
-                <span className="mt-2 block text-[13px] font-medium uppercase tracking-wide text-clay-700/75">
-                  {s.label}
-                </span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+    </section>
+  );
+}
 
-      {/* The join back to the cool palette the rest of the site uses. */}
+/**
+ * The car photograph, in a shaped frame with the tag called out on it.
+ *
+ * The photo carries its own dark background, so it is framed rather than
+ * floated: a rectangular picture dropped straight onto the light panel
+ * would look unfinished. The frame's own edge fades into the page, which
+ * is what the reference achieves with a cut-out.
+ */
+function CarPanel({ locale, alt }: { locale: 'ar' | 'en'; alt: string }) {
+  const ar = locale === 'ar';
+
+  return (
+    <div className="relative mx-auto w-full max-w-[38rem]">
+      {/* A soft pool under the car, so it is standing rather than floating. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(to_bottom,transparent,var(--color-page))]"
+        className="absolute inset-x-[10%] bottom-[10%] h-12 rounded-[50%] bg-navy-900/18 blur-2xl"
       />
-    </section>
+
+      {/*
+       * The car already carries its tag on the windscreen and arrives with
+       * a transparent background, so nothing is overlaid on it — the
+       * photograph is the product shot.
+       */}
+      <Image
+        src="/hero/car-dark.png"
+        alt={alt}
+        width={1398}
+        height={819}
+        priority
+        sizes="(max-width: 1024px) 92vw, 38rem"
+        className="relative h-auto w-full drop-shadow-[0_34px_54px_rgb(11_26_46_/_0.26)]"
+      />
+
+      {/* A quiet marker pointing at the tag in the photograph. */}
+      <div className="glass absolute end-[2%] top-[22%] hidden items-center gap-2.5 rounded-[13px] px-3.5 py-2.5 sm:flex">
+        <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-navy-900">
+          <TagQr className="size-5" />
+        </span>
+        <span>
+          <span className="block text-[10px] font-bold uppercase tracking-[0.13em] text-ink-muted">
+            {ar ? 'على الزجاج' : 'On the glass'}
+          </span>
+          <span className="mt-0.5 block text-[13px] font-bold text-navy-900">
+            {ar ? 'جاهز خلال دقيقة' : 'Ready in a minute'}
+          </span>
+        </span>
+      </div>
+    </div>
   );
 }
 
@@ -195,17 +186,11 @@ function TagQr({ className }: { className?: string }) {
 
   return (
     <svg viewBox="0 0 15 15" className={className} aria-hidden focusable="false">
+      <rect width="15" height="15" fill="#fff" />
       {cells.flatMap((row, y) =>
         Array.from({ length: 13 }, (_, x) =>
           (row >> x) & 1 ? (
-            <rect
-              key={`${x}-${y}`}
-              x={x + 1}
-              y={y}
-              width="1"
-              height="1"
-              fill="var(--color-sand-100)"
-            />
+            <rect key={`${x}-${y}`} x={x + 1} y={y} width="1" height="1" fill="#0b1a2e" />
           ) : null,
         ),
       )}

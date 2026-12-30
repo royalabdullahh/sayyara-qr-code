@@ -15,43 +15,43 @@
 const ROADS = [
   {
     id: 'r1',
-    d: 'M-80 108 C 120 108, 180 24, 360 24 S 620 170, 790 170 S 1020 70, 1280 70',
+    d: 'M-80 128 C 120 128, 180 36, 360 36 S 620 196, 790 196 S 1020 84, 1280 84',
     traffic: [
-      { kind: 'taxi', dur: 24, begin: 0 },
-      { kind: 'bike', dur: 17, begin: -9 },
+      { kind: 'taxi', dur: 41, begin: 0 },
+      { kind: 'bike', dur: 29, begin: -9 },
     ],
   },
   {
     id: 'r2',
-    d: 'M-80 300 C 90 300, 150 210, 330 210 S 540 360, 700 360 S 900 250, 1060 250 S 1210 320, 1280 320',
+    d: 'M-80 338 C 90 338, 150 240, 330 240 S 540 404, 700 404 S 900 282, 1060 282 S 1210 358, 1280 358',
     traffic: [
-      { kind: 'van', dur: 30, begin: -5 },
-      { kind: 'car', dur: 21, begin: -14 },
+      { kind: 'van', dur: 51, begin: -5 },
+      { kind: 'car', dur: 36, begin: -14 },
     ],
   },
   {
     id: 'r3',
-    d: 'M-80 470 C 160 470, 240 560, 450 560 S 700 430, 900 430 S 1120 520, 1280 520',
+    d: 'M-80 530 C 160 530, 240 628, 450 628 S 700 486, 900 486 S 1120 584, 1280 584',
     traffic: [
-      { kind: 'car', dur: 27, begin: -3 },
-      { kind: 'taxi', dur: 19, begin: -12 },
+      { kind: 'car', dur: 46, begin: -3 },
+      { kind: 'taxi', dur: 32, begin: -12 },
     ],
   },
   {
     id: 'r4',
-    d: 'M-80 640 C 200 640, 300 700, 540 700 S 840 620, 1050 620 S 1220 660, 1280 660',
-    traffic: [{ kind: 'van', dur: 33, begin: -17 }],
+    d: 'M-80 700 C 200 700, 300 772, 540 772 S 840 682, 1050 682 S 1220 726, 1280 726',
+    traffic: [{ kind: 'van', dur: 56, begin: -17 }],
   },
   // Two vertical connectors, so it reads as a network rather than stripes.
   {
     id: 'r5',
     d: 'M250 -40 C 250 80, 210 140, 210 260 S 265 400, 265 520 S 230 640, 230 760',
-    traffic: [{ kind: 'bike', dur: 23, begin: -7 }],
+    traffic: [{ kind: 'bike', dur: 39, begin: -7 }],
   },
   {
     id: 'r6',
     d: 'M940 -40 C 940 90, 985 150, 985 280 S 930 420, 930 560 S 970 680, 970 780',
-    traffic: [{ kind: 'car', dur: 29, begin: -15 }],
+    traffic: [{ kind: 'car', dur: 49, begin: -15 }],
   },
 ] as const;
 
@@ -89,8 +89,8 @@ export function RoadTraffic({ className }: { className?: string }) {
              * the palette instead of reading as a neutral smudge. The
              * kerb underneath is a deeper shade of the same blue.
              */}
-            <use href={`#${r.id}`} stroke="#2f5d96" strokeWidth="30" strokeLinecap="round" opacity=".16" />
-            <use href={`#${r.id}`} stroke="#4a7cb8" strokeWidth="24" strokeLinecap="round" opacity=".18" />
+            <use href={`#${r.id}`} stroke="#2f5d96" strokeWidth="30" strokeLinecap="round" opacity=".085" />
+            <use href={`#${r.id}`} stroke="#4a7cb8" strokeWidth="24" strokeLinecap="round" opacity=".10" />
             {/* The dashed centre line, crawling. */}
             <use
               href={`#${r.id}`}
@@ -98,7 +98,7 @@ export function RoadTraffic({ className }: { className?: string }) {
               strokeWidth="2.5"
               strokeDasharray="16 22"
               strokeLinecap="round"
-              opacity=".40"
+              opacity=".22"
               className="road-dashes"
             />
           </g>
