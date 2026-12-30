@@ -11,7 +11,7 @@ export async function FinalCta() {
 
   return (
     // A clear gap below, so the CTA never collides with the footer.
-    <section className="section pb-24 md:pb-32">
+    <section className="section">
       <div className="container-site">
         <Reveal>
           <div className="ring-gradient relative overflow-hidden rounded-[34px] px-7 py-12 md:px-14 md:py-16">

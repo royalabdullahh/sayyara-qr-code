@@ -241,7 +241,7 @@ export const getPageSections = cache(async (page = 'home') => {
    * the fallback when the database is unreachable.
    */
   const DEFAULT_HOME = [
-    'hero', 'trust_bar', 'products', 'how_it_works', 'live_demo', 'packs',
+    'hero', 'products', 'how_it_works', 'live_demo', 'packs',
     'situations', 'privacy', 'dashboard_preview', 'reviews', 'bulk', 'faq', 'final_cta',
   ];
   if (!hasSupabase()) return DEFAULT_HOME;

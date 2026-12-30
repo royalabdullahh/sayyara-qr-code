@@ -127,7 +127,13 @@ export function Header() {
         )}
       >
         <div className="container-site flex h-[72px] items-center gap-4 md:h-20">
-          <Link href="/" aria-label="SAYYARAQR" className="shrink-0">
+          {/* flex + min-h so the tap target clears 44px, which the
+              logo's own height alone does not. */}
+          <Link
+            href="/"
+            aria-label="SAYYARAQR"
+            className="flex min-h-11 shrink-0 items-center"
+          >
             <Logo tone={lightOnBar ? 'white' : 'navy'} />
           </Link>
 

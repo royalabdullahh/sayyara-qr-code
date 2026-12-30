@@ -56,7 +56,12 @@ export async function Hero() {
         <RoadTraffic className="h-full w-full opacity-[0.85]" />
       </div>
 
-      <div className="container-site relative grid items-center gap-10 pb-24 pt-36 md:pb-32 md:pt-44 lg:min-h-[46rem] lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pb-36 lg:pt-48">
+      {/*
+       * The hero's top padding clears the fixed header; its foot matches
+       * the `section` utility (4.5rem, 7rem from md) so the gap to the
+       * next section is the same as every other gap on the page.
+       */}
+      <div className="container-site relative grid items-center gap-10 pb-[4.5rem] pt-32 md:pb-28 md:pt-40 lg:min-h-[44rem] lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pt-44">
         {/* Copy */}
         <div className="max-w-xl">
           <span className="inline-flex animate-[rise_0.6s_var(--ease-out-soft)_both] items-center gap-2 rounded-full border border-line bg-white/70 px-4 py-1.5 text-[13px] font-semibold text-navy-800 backdrop-blur">
@@ -66,7 +71,7 @@ export async function Hero() {
 
           <h1
             style={{ animationDelay: '80ms' }}
-            className="mt-5 animate-[rise_0.7s_var(--ease-out-soft)_both] text-[38px] font-extrabold uppercase leading-[1.04] tracking-[-0.02em] text-navy-900 md:text-[56px] lg:text-[64px]"
+            className="mt-5 animate-[rise_0.7s_var(--ease-out-soft)_both] text-[30px] font-extrabold uppercase leading-[1.06] tracking-[-0.02em] text-navy-900 min-[400px]:text-[36px] sm:text-[44px] md:text-[56px] lg:text-[62px]"
           >
             <span className="block">{t('titleLine1')}</span>
             <span className="block text-gold-600">{t('titleLine2')}</span>
@@ -74,21 +79,21 @@ export async function Hero() {
 
           <p
             style={{ animationDelay: '160ms' }}
-            className="mt-5 max-w-md animate-[rise_0.7s_var(--ease-out-soft)_both] text-[16px] leading-relaxed text-ink-muted md:text-[17px]"
+            className="mt-4 max-w-md animate-[rise_0.7s_var(--ease-out-soft)_both] text-[15px] leading-relaxed text-ink-muted sm:mt-5 sm:text-[16px] md:text-[17px]"
           >
             {t('subtitle')}
           </p>
 
           <div
             style={{ animationDelay: '240ms' }}
-            className="mt-8 flex animate-[rise_0.7s_var(--ease-out-soft)_both] flex-wrap items-center gap-4"
+            className="mt-7 flex animate-[rise_0.7s_var(--ease-out-soft)_both] flex-col items-stretch gap-3 min-[400px]:flex-row min-[400px]:items-center min-[400px]:gap-4 sm:mt-8"
           >
             {/* Square, like the reference's "FIND YOUR EV". */}
             <Button
               asChild
               size="lg"
               variant="secondary"
-              className="rounded-none px-10 uppercase tracking-wide"
+              className="w-full justify-center rounded-none px-6 uppercase tracking-wide min-[400px]:w-auto min-[400px]:px-10"
             >
               <Link href="/shop">
                 <span>{t('primaryCta')}</span>
@@ -98,7 +103,7 @@ export async function Hero() {
 
             <Link
               href="/demo"
-              className="group flex items-center gap-3 text-[15px] font-semibold text-navy-800"
+              className="group flex items-center justify-center gap-3 text-[15px] font-semibold text-navy-800 min-[400px]:justify-start"
             >
               <span className="relative grid size-11 place-items-center rounded-full border border-navy-900/25 transition-colors group-hover:border-navy-900/60">
                 <span

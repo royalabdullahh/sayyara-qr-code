@@ -2,7 +2,6 @@ import { setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
 import { Hero } from '@/features/home/components/hero';
-import { TrustBar } from '@/features/home/components/trust-bar';
 import { HowItWorks } from '@/features/home/components/how-it-works';
 import { LiveDemo } from '@/features/home/components/live-demo';
 import { Situations } from '@/features/home/components/situations';
@@ -36,7 +35,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   const sections: Record<string, ReactNode> = {
     hero: <Hero key="hero" />,
-    trust_bar: <TrustBar key="trust_bar" />,
     how_it_works: <HowItWorks key="how_it_works" />,
     live_demo: (
       <LiveDemo

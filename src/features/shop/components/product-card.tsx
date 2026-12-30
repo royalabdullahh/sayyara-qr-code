@@ -41,15 +41,18 @@ export async function ProductCard({
   return (
     <article
       className={cn(
-        'ring-gradient group relative flex flex-col overflow-hidden rounded-[24px] bg-white',
-        'shadow-[var(--shadow-soft)] transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-float)]',
+        'group relative flex flex-col overflow-hidden rounded-[18px] border border-line bg-white',
+        // A small, quick lift. The old card rose 6px over half a second
+        // with a gradient ring, which read as a toy rather than a product.
+        'transition-[transform,box-shadow,border-color] duration-200 ease-out',
+        'hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[var(--shadow-lift)]',
         className,
       )}
     >
       {badge ? (
         <Badge
           tone="navy"
-          className="absolute start-1/2 top-3 z-10 -translate-x-1/2 shadow-sm rtl:translate-x-1/2"
+          className="absolute end-3 top-3 z-10 text-[11px] shadow-sm"
         >
           <Star className="size-3 fill-gold-500 text-gold-500" aria-hidden />
           {badge}
@@ -72,7 +75,7 @@ export async function ProductCard({
           strokeWidth={1.1}
         />
         <TagSticker
-          className="absolute left-1/2 top-1/2 w-[42%] -translate-x-1/2 -translate-y-1/2 rotate-[-6deg] transition-transform duration-320 group-hover:rotate-0 group-hover:scale-105"
+          className="absolute left-1/2 top-1/2 w-[44%] -translate-x-1/2 -translate-y-1/2 transition-transform duration-200 ease-out group-hover:scale-[1.03]"
           label=""
         />
         {isPack && packTags ? (
@@ -82,7 +85,7 @@ export async function ProductCard({
         ) : null}
       </Link>
 
-      <div className="flex flex-1 flex-col gap-3 p-4 text-center md:p-5">
+      <div className="flex flex-1 flex-col gap-3 border-t border-line p-4 text-start md:p-5">
         <div className="flex-1">
           <h3 className="text-[15px] font-bold leading-snug text-navy-900">
             <Link href={`/shop/${product.slug}`} className="after:absolute after:inset-0">
@@ -90,23 +93,22 @@ export async function ProductCard({
             </Link>
           </h3>
           {product.summary ? (
-            <p className="mt-1 text-[13px] leading-snug text-ink-muted">
+            <p className="mt-1 line-clamp-2 text-[13px] leading-snug text-ink-muted">
               {pick(product.summary, locale)}
             </p>
           ) : null}
         </div>
 
-        <p className="mx-auto w-fit rounded-full bg-surface px-4 py-1.5">
-          <span className="numeric text-[17px] font-extrabold text-navy-900">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="numeric text-[19px] font-extrabold text-navy-900">
             {formatPrice(price, locale)}
           </span>
-        </p>
-
-        {low ? (
-          <p className="text-[12px] font-semibold text-danger">
-            {t('lowStock', { count: lowest!.stock_qty })}
-          </p>
-        ) : null}
+          {low ? (
+            <span className="text-[12px] font-semibold text-danger">
+              {t('lowStock', { count: lowest!.stock_qty })}
+            </span>
+          ) : null}
+        </div>
 
         <Button
           asChild
